@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPSC Group C Prelims — Modern History &amp; Maharashtra Social Reformers Atlas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+    .tl-node { cursor: pointer; transition: filter 0.15s ease; }
+    .tl-node:hover { filter: brightness(1.08) drop-shadow(0 3px 6px rgba(15, 23, 42, 0.22)); }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; break-after: page; margin-bottom: 18px; }
+      .tab-panel:last-child { page-break-after: auto; break-after: auto; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; color: #0f172a !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Sticky Header -->
+  <header class="bg-amber-950 text-white shadow-lg sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="../" class="text-xs font-semibold text-white underline underline-offset-2">All subjects</a>
+          <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40 rounded-full">MPSC Group C Prelims</span>
+          <span class="text-xs text-amber-200/90">Modern History &amp; MH Reformers • 60-Q CBT + 79-Q PYQ Engine</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5">Modern History &amp; Maharashtra Social Reformers Atlas</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-900 hover:bg-amber-800 border border-amber-700/60 transition">
+          🌙 Dark Mode
+        </button>
+        <button type="button" onclick="window.print()" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 shadow transition">
+          🖨️ Print / Save as PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-amber-900/95 border-t border-amber-800 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 py-1.5 min-w-max">
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-amber-950 shadow-sm" data-target="tab-1857">1. 1857 &amp; British Acts</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-amber-100 hover:bg-amber-800" data-target="tab-societies">2. Reform Movements</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-amber-100 hover:bg-amber-800" data-target="tab-reformers">3. MH Social Reformers</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-amber-100 hover:bg-amber-800" data-target="tab-inc">4. INC &amp; Freedom Move.</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-amber-100 hover:bg-amber-800" data-target="tab-rev">5. Rev., Press &amp; Samyukta MH</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-amber-100 hover:bg-amber-800" data-target="tab-grand">6. Grand CBT Mock (60 Qs)</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-amber-100 hover:bg-amber-800" data-target="tab-ancient">7. Ancient &amp; Medieval Patch</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-amber-100 hover:bg-amber-800" data-target="tab-pyq79">8. PYQ Mock (79 Qs)</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+    <!-- ================= TAB 1: 1857 REVOLT & BRITISH ACTS ================= -->
+    <section id="tab-1857" class="tab-panel active space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Module 1 • Chronology &amp; Constitutional Acts</span>
+        <h2 class="text-lg font-extrabold mt-0.5 mb-3">The Revolt of 1857 — Causes, Centers &amp; Maharashtra Uprisings</h2>
+
+        <!-- 4-Step Story-First 1857 Revolt Banner -->
+        <div class="mb-4 p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-rose-50 dark:from-amber-950/40 dark:via-slate-900 dark:to-rose-950/30 border border-amber-200 dark:border-amber-800/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900 dark:text-amber-300">🧭 Story-First 1857 Flow (Read the Chain Reaction Before Memorizing Keywords)</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-200/70 dark:bg-amber-900/60 text-amber-950 dark:text-amber-200">4-Step Mental Model</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-amber-200 dark:border-amber-800/50 shadow-sm">
+              <div class="font-extrabold text-amber-900 dark:text-amber-300">1. Political Shock</div>
+              <div class="text-[11px] font-bold italic text-amber-700 dark:text-amber-400">“They took our thrones”</div>
+              <p class="mt-1 text-slate-700 dark:text-slate-300">Doctrine of Lapse, Awadh misgovernance annexation, and Subsidiary Alliance turned royal families &amp; pensioners into bitter enemies.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-orange-200 dark:border-orange-800/50 shadow-sm">
+              <div class="font-extrabold text-orange-900 dark:text-orange-300">2. Economic Squeeze</div>
+              <div class="text-[11px] font-bold italic text-orange-700 dark:text-orange-400">“They broke our pockets”</div>
+              <p class="mt-1 text-slate-700 dark:text-slate-300">Permanent, Ryotwari &amp; Mahalwari taxes plus ruined Indian handicrafts left farmers, artisans, and zamindars ready to revolt.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-rose-200 dark:border-rose-800/50 shadow-sm">
+              <div class="font-extrabold text-rose-900 dark:text-rose-300">3. Social/Religious Spark</div>
+              <div class="text-[11px] font-bold italic text-rose-700 dark:text-rose-400">“They’re touching our faith”</div>
+              <p class="mt-1 text-slate-700 dark:text-slate-300">1856 overseas enlistment rule plus the Enfield greased-cartridge rumor ignited sepoy anger at Barrackpore and Meerut.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-emerald-200 dark:border-emerald-800/50 shadow-sm">
+              <div class="font-extrabold text-emerald-900 dark:text-emerald-300">4. Local MH Twist</div>
+              <div class="text-[11px] font-bold italic text-emerald-700 dark:text-emerald-400">“How Maharashtra fought”</div>
+              <p class="mt-1 text-slate-700 dark:text-slate-300">Rango Bapuji Gupte (Satara), Chimasaheb &amp; Ramji Shirsat (Kolhapur 27th NI), and Bhagoji Naik &amp; Kajarsingh Naik (Khandesh Bhils).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs mb-4">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-amber-800 dark:text-amber-300">Political Causes</div>
+            <p class="mt-1"><strong>Doctrine of Lapse</strong> (Dalhousie: Satara 1848, Jaitpur/Sambalpur 1849, Udaipur 1852, Jhansi 1853, Nagpur 1854). Annexation of Awadh (1856) on misgovernance. Subsidiary Alliance (Wellesley).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-amber-800 dark:text-amber-300">Economic &amp; Revenue</div>
+            <p class="mt-1">Heavy land taxes: <strong>Permanent Settlement</strong> (1793, Cornwallis), <strong>Ryotwari</strong> (Munro/Read), <strong>Mahalwari</strong> (Holt Mackenzie). Destruction of handicrafts &amp; drain of wealth.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-amber-800 dark:text-amber-300">Military &amp; Immediate</div>
+            <p class="mt-1"><strong>General Service Enlistment Act (1856)</strong> forced overseas travel. Immediate spark: <strong>Enfield rifle</strong> greased cartridges (cow/pig fat). <strong>Mangal Pandey</strong> (34th BNI, Barrackpore, 29 Mar 1857).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+            <div class="font-extrabold text-rose-800 dark:text-rose-300">Maharashtra in 1857</div>
+            <p class="mt-1"><strong>Satara:</strong> Rango Bapuji Gupte (Pratapsingh's lawyer). <strong>Kolhapur:</strong> Chimasaheb &amp; 27th Native Infantry (Ramji Shirsat). <strong>Nargund:</strong> Baba Saheb Bhave. <strong>Bhils:</strong> Bhagoji Naik &amp; Kajarsingh Naik.</p>
+          </div>
+        </div>
+
+        <!-- Centers & Suppression Table -->
+        <div class="overflow-x-auto mb-5">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-amber-900 text-white">
+                <th class="p-2 border border-amber-800">Center</th>
+                <th class="p-2 border border-amber-800">Indian Leader(s)</th>
+                <th class="p-2 border border-amber-800">British Suppressor</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-2 font-semibold">Delhi</td><td class="p-2">Bahadur Shah II &amp; Gen. Bakht Khan</td><td class="p-2">John Nicholson &amp; Hudson</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">Kanpur</td><td class="p-2">Nana Saheb (Dhondu Pant) &amp; Tatya Tope</td><td class="p-2">Sir Colin Campbell</td></tr>
+              <tr><td class="p-2 font-semibold">Lucknow (Awadh)</td><td class="p-2">Begum Hazrat Mahal &amp; Birjis Qadr</td><td class="p-2">Henry Lawrence &amp; Colin Campbell</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">Jhansi / Gwalior</td><td class="p-2">Rani Lakshmibai &amp; Tatya Tope</td><td class="p-2">Sir Hugh Rose</td></tr>
+              <tr><td class="p-2 font-semibold">Bihar (Jagdishpur)</td><td class="p-2">Kunwar Singh &amp; Amar Singh</td><td class="p-2">William Taylor &amp; Vincent Eyre</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">Bareilly</td><td class="p-2">Khan Bahadur Khan</td><td class="p-2">Colin Campbell</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive SVG Timeline (1773–1947) -->
+        <h3 class="text-sm font-extrabold mb-2">Interactive SVG Timeline: British Acts &amp; Viceroys (1773–1947)</h3>
+        <div class="svg-box bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
+          <svg viewBox="0 0 880 120" xmlns="http://www.w3.org/2000/svg">
+            <line x1="30" y1="55" x2="850" y2="55" stroke="#b45309" stroke-width="4" stroke-linecap="round" />
+            <g class="tl-node" data-tl="1773"><circle cx="55" cy="55" r="9" fill="#92400e" /><text x="55" y="34" font-size="10" font-weight="800" text-anchor="middle" fill="#78350f">1773</text><text x="55" y="80" font-size="8.5" text-anchor="middle" fill="#475569">Reg. Act</text></g>
+            <g class="tl-node" data-tl="1784"><circle cx="145" cy="55" r="9" fill="#92400e" /><text x="145" y="34" font-size="10" font-weight="800" text-anchor="middle" fill="#78350f">1784</text><text x="145" y="80" font-size="8.5" text-anchor="middle" fill="#475569">Pitt's India</text></g>
+            <g class="tl-node" data-tl="1833"><circle cx="240" cy="55" r="9" fill="#b45309" /><text x="240" y="34" font-size="10" font-weight="800" text-anchor="middle" fill="#78350f">1833</text><text x="240" y="80" font-size="8.5" text-anchor="middle" fill="#475569">GG of India</text></g>
+            <g class="tl-node" data-tl="1858"><circle cx="340" cy="55" r="9" fill="#dc2626" /><text x="340" y="34" font-size="10" font-weight="800" text-anchor="middle" fill="#991b1b">1858</text><text x="340" y="80" font-size="8.5" text-anchor="middle" fill="#475569">Crown Rule</text></g>
+            <g class="tl-node" data-tl="1882"><circle cx="440" cy="55" r="9" fill="#0d9488" /><text x="440" y="34" font-size="10" font-weight="800" text-anchor="middle" fill="#0f766e">1882</text><text x="440" y="80" font-size="8.5" text-anchor="middle" fill="#475569">Ripon Local</text></g>
+            <g class="tl-node" data-tl="1909"><circle cx="540" cy="55" r="9" fill="#1d4ed8" /><text x="540" y="34" font-size="10" font-weight="800" text-anchor="middle" fill="#1e40af">1909</text><text x="540" y="80" font-size="8.5" text-anchor="middle" fill="#475569">Morley-Minto</text></g>
+            <g class="tl-node" data-tl="1919"><circle cx="640" cy="55" r="9" fill="#1d4ed8" /><text x="640" y="34" font-size="10" font-weight="800" text-anchor="middle" fill="#1e40af">1919</text><text x="640" y="80" font-size="8.5" text-anchor="middle" fill="#475569">Dyarchy</text></g>
+            <g class="tl-node" data-tl="1935"><circle cx="740" cy="55" r="9" fill="#7c3aed" /><text x="740" y="34" font-size="10" font-weight="800" text-anchor="middle" fill="#5b21b6">1935</text><text x="740" y="80" font-size="8.5" text-anchor="middle" fill="#475569">GoI Act</text></g>
+            <g class="tl-node" data-tl="1947"><circle cx="835" cy="55" r="9" fill="#15803d" /><text x="835" y="34" font-size="10" font-weight="800" text-anchor="middle" fill="#166534">1947</text><text x="835" y="80" font-size="8.5" text-anchor="middle" fill="#475569">Indep. Act</text></g>
+          </svg>
+        </div>
+        <div id="tl-detail" class="mt-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs">
+          Click any year node on the timeline above to inspect exact Act provisions and the Governor-General / Viceroy.
+        </div>
+      </div>
+
+      <!-- Integrated CBT Mock Test Panel for Module 1 -->
+      <div id="cbt-m1" class="cbt-host bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm no-print"></div>
+    </section>
+
+    <!-- ================= TAB 2: REFORM MOVEMENTS & SOCIETIES ================= -->
+    <section id="tab-societies" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Module 2 • Socio-Religious Reforms</span>
+            <h2 class="text-lg font-extrabold">Searchable Reform Movements &amp; Societies Table</h2>
+          </div>
+          <input id="soc-search" type="text" placeholder="Search founder, year, place..." class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 no-print" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-amber-900 text-white">
+                <th class="p-2 border border-amber-800">Organization</th>
+                <th class="p-2 border border-amber-800">Year</th>
+                <th class="p-2 border border-amber-800">Founder(s)</th>
+                <th class="p-2 border border-amber-800">Place</th>
+                <th class="p-2 border border-amber-800">Key Objective / Note</th>
+              </tr>
+            </thead>
+            <tbody id="soc-tbody" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+          </table>
+        </div>
+
+        <!-- Look-Alike Trap Cards -->
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+            <div class="font-extrabold text-rose-800 dark:text-rose-300">Trap 1: Paramahansa Mandali (1849) vs. Prarthana Samaj (1867)</div>
+            <p class="mt-1"><strong>Paramahansa Mandali</strong> (Bombay, Dadoba Pandurang) was a <em>secret society</em> fighting caste rules. <strong>Prarthana Samaj</strong> (Bombay, Dr. Atmaram Pandurang, later Ranade &amp; Bhandarkar) was an <em>open</em> monotheistic reform body inspired by Brahmo Samaj.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+            <div class="font-extrabold text-amber-800 dark:text-amber-300">Trap 2: Manav Dharma Sabha (1844) vs. Brahmo Samaj (1828)</div>
+            <p class="mt-1"><strong>Manav Dharma Sabha</strong> (Surat, 1844) was founded by <strong>Dadoba Pandurang &amp; Durgaram Manchharam</strong> — focused on universal human religion. <strong>Brahmo Samaj</strong> (Calcutta, 1828) was founded by <strong>Raja Ram Mohan Roy</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="cbt-m2" class="cbt-host bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm no-print"></div>
+    </section>
+
+    <!-- ================= TAB 3: MAHARASHTRA SOCIAL REFORMERS ================= -->
+    <section id="tab-reformers" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Module 3 • Maharashtra Icons</span>
+        <h2 class="text-lg font-extrabold mb-3">15 Major Maharashtra Social Reformers — Works, Years &amp; Clashes</h2>
+        <div id="reformers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+
+      <div id="cbt-m3" class="cbt-host bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm no-print"></div>
+    </section>
+
+    <!-- ================= TAB 4: INC SESSIONS & FREEDOM MOVEMENT ================= -->
+    <section id="tab-inc" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Module 4 • National Movement</span>
+        <h2 class="text-lg font-extrabold mb-3">Major INC Sessions (Focus: Maharashtra)</h2>
+        <div class="overflow-x-auto mb-5">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-amber-900 text-white">
+                <th class="p-2 border border-amber-800">Year &amp; Place</th>
+                <th class="p-2 border border-amber-800">President</th>
+                <th class="p-2 border border-amber-800">Significance / Resolution</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-2 font-semibold">1885 • Bombay</td><td class="p-2">W.C. Bonnerjee</td><td class="p-2">1st session; 72 delegates (Gokuldas Tejpal Sanskrit College).</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">1889 • Bombay</td><td class="p-2">Sir William Wedderburn</td><td class="p-2">Notable participation of women delegates (Pandita Ramabai).</td></tr>
+              <tr><td class="p-2 font-semibold">1895 • Pune</td><td class="p-2">Surendranath Banerjee</td><td class="p-2">1st INC session in Pune.</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">1904 • Bombay</td><td class="p-2">Sir Henry Cotton</td><td class="p-2">Protested upcoming Bengal Partition proposals.</td></tr>
+              <tr><td class="p-2 font-semibold">1907 • Surat</td><td class="p-2">Rash Behari Ghosh</td><td class="p-2"><strong>Surat Split:</strong> Moderates vs. Extremists (Lal-Bal-Pal).</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">1915 • Bombay</td><td class="p-2">Satyendra Prasanna Sinha</td><td class="p-2">Allowed Extremists to re-enter INC.</td></tr>
+              <tr><td class="p-2 font-semibold">1920 • Nagpur</td><td class="p-2">C. Vijayaraghavachariar</td><td class="p-2">Non-Cooperation endorsed; linguistic Congress committees.</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">1929 • Lahore</td><td class="p-2">Jawaharlal Nehru</td><td class="p-2"><strong>Purna Swaraj</strong> resolution; 26 Jan 1930 Independence Day.</td></tr>
+              <tr><td class="p-2 font-semibold">1936 • Faizpur (MH)</td><td class="p-2">Jawaharlal Nehru</td><td class="p-2"><strong>1st Rural INC session</strong> (Jalgaon district); agrarian program.</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">1946 • Meerut</td><td class="p-2">J.B. Kripalani</td><td class="p-2">Last session before Independence.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-sm font-extrabold mb-2">Key National Movements &amp; Maharashtra Highlights</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>1905–08 Swadeshi:</strong> Partition of Bengal by Curzon (16 Oct 1905). Boycott &amp; Chatusutri (Tilak).</div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>1916 Home Rule:</strong> Tilak (Pune, Apr 1916 — MH/Karnataka/Berar) &amp; Annie Besant (Adyar, Sep 1916).</div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>1920–22 NCM:</strong> Ended after Chauri Chaura (5 Feb 1922). Mulshi Satyagraha (Senapati Bapat) in MH.</div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>1930 CDM &amp; Salt:</strong> Dandi March (12 Mar–6 Apr). <strong>Dharasana raid</strong> led by Sarojini Naidu. <strong>Sholapur</strong> Martial Law.</div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 md:col-span-2"><strong>1942 Quit India:</strong> Gowalia Tank, Bombay (8 Aug). <strong>Prati Sarkar (Satara Parallel Govt)</strong> led by <strong>Krantisinh Nana Patil</strong> (Toofan Sena, Nyaydan Mandals).</div>
+        </div>
+      </div>
+
+      <div id="cbt-m4" class="cbt-host bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm no-print"></div>
+    </section>
+
+    <!-- ================= TAB 5: REVOLUTIONARIES, PRESS & SAMYUKTA MH ================= -->
+    <section id="tab-rev" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Module 5 • Underground, Press &amp; Statehood</span>
+        <h2 class="text-lg font-extrabold mb-3">Revolutionary Secret Societies &amp; Actions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs mb-5">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>Vasudev Balwant Phadke (1879):</strong> "Father of Indian Armed Rebellion"; raised Ramoshi peasant army.</div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>Chapekar Brothers (1897):</strong> Damodar, Balkrishna, Vasudev assassinated Plague Commissioner <strong>W.C. Rand</strong> in Pune.</div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>Mitra Mela (1899) → Abhinav Bharat (1904):</strong> Founded by <strong>V.D. Savarkar</strong> &amp; Ganesh Savarkar in Nashik.</div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>Jackson Assassination (1909):</strong> <strong>Anant Kanhere</strong> shot Nashik Collector A.M.T. Jackson (Vijayanand Theatre).</div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>Anushilan Samiti (1902):</strong> Bengal secret society (Pramathanath Mitra, Barindra Ghosh).</div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"><strong>HSRA (1928):</strong> Feroz Shah Kotla, Delhi (Chandrashekhar Azad, Bhagat Singh).</div>
+        </div>
+
+        <h3 class="text-sm font-extrabold mb-2">Maharashtra Newspapers &amp; Journals (Match-the-Pairs Magnet)</h3>
+        <div class="overflow-x-auto mb-5">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-amber-900 text-white">
+                <th class="p-2 border border-amber-800">Newspaper / Journal</th>
+                <th class="p-2 border border-amber-800">Year</th>
+                <th class="p-2 border border-amber-800">Founder / Editor</th>
+                <th class="p-2 border border-amber-800">Language &amp; Place</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-2 font-semibold">Darpan</td><td class="p-2">1832</td><td class="p-2">Balshastri Jambhekar</td><td class="p-2">Marathi–English (1st Marathi) • Bombay</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">Prabhakar</td><td class="p-2">1841</td><td class="p-2">Bhau Mahajan</td><td class="p-2">Marathi • Bombay (<em>Shatapatre</em> published here)</td></tr>
+              <tr><td class="p-2 font-semibold">Dnyanodaya</td><td class="p-2">1842</td><td class="p-2">American Marathi Mission</td><td class="p-2">Marathi–English • Ahmednagar</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">Induprakash</td><td class="p-2">1862</td><td class="p-2">Vishnushastri Pandit / Ranade</td><td class="p-2">Marathi–English • Bombay</td></tr>
+              <tr><td class="p-2 font-semibold">Deenbandhu</td><td class="p-2">1877</td><td class="p-2">Krishnarao Bhalekar</td><td class="p-2">Marathi • Pune (Satyashodhak mouthpiece)</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">Kesari &amp; Maratha</td><td class="p-2">1881</td><td class="p-2">B.G. Tilak &amp; G.G. Agarkar</td><td class="p-2">Marathi (Kesari), English (Maratha) • Pune</td></tr>
+              <tr><td class="p-2 font-semibold">Sudharak</td><td class="p-2">1888</td><td class="p-2">G.G. Agarkar &amp; G.K. Gokhale</td><td class="p-2">Marathi–English • Pune</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">Mooknayak</td><td class="p-2">1920</td><td class="p-2">Dr. B.R. Ambedkar</td><td class="p-2">Marathi • Bombay (aided by Shahu Maharaj)</td></tr>
+              <tr><td class="p-2 font-semibold">Bahishkrit Bharat</td><td class="p-2">1927</td><td class="p-2">Dr. B.R. Ambedkar</td><td class="p-2">Marathi • Bombay</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-semibold">Janata → Prabuddha Bharat</td><td class="p-2">1930 / 1956</td><td class="p-2">Dr. B.R. Ambedkar</td><td class="p-2">Marathi • Bombay</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-sm font-extrabold mb-2">Interactive SVG: Samyukta Maharashtra Movement (1946–1960)</h3>
+        <div class="svg-box bg-emerald-50/40 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
+          <svg viewBox="0 0 820 110" xmlns="http://www.w3.org/2000/svg">
+            <line x1="30" y1="52" x2="790" y2="52" stroke="#059669" stroke-width="4" />
+            <g><circle cx="60" cy="52" r="8" fill="#047857" /><text x="60" y="32" font-size="9.5" font-weight="800" text-anchor="middle" fill="#064e3b">1948</text><text x="60" y="76" font-size="8" text-anchor="middle" fill="#334155">Dar Comm.</text></g>
+            <g><circle cx="195" cy="52" r="8" fill="#047857" /><text x="195" y="32" font-size="9.5" font-weight="800" text-anchor="middle" fill="#064e3b">1948–49</text><text x="195" y="76" font-size="8" text-anchor="middle" fill="#334155">JVP Comm.</text></g>
+            <g><circle cx="335" cy="52" r="8" fill="#047857" /><text x="335" y="32" font-size="9.5" font-weight="800" text-anchor="middle" fill="#064e3b">1953–55</text><text x="335" y="76" font-size="8" text-anchor="middle" fill="#334155">Fazl Ali SRC</text></g>
+            <g><circle cx="485" cy="52" r="8" fill="#dc2626" /><text x="485" y="32" font-size="9.5" font-weight="800" text-anchor="middle" fill="#991b1b">6 Feb 1956</text><text x="485" y="76" font-size="8" text-anchor="middle" fill="#334155">Samiti Formed</text></g>
+            <g><circle cx="630" cy="52" r="8" fill="#dc2626" /><text x="630" y="32" font-size="9.5" font-weight="800" text-anchor="middle" fill="#991b1b">106/107</text><text x="630" y="76" font-size="8" text-anchor="middle" fill="#334155">Martyrs</text></g>
+            <g><circle cx="765" cy="52" r="9" fill="#15803d" /><text x="765" y="32" font-size="9.5" font-weight="800" text-anchor="middle" fill="#166534">1 May 1960</text><text x="765" y="76" font-size="8" text-anchor="middle" fill="#334155">MH State!</text></g>
+          </svg>
+        </div>
+      </div>
+
+      <div id="cbt-m5" class="cbt-host bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm no-print"></div>
+    </section>
+
+    <!-- ================= TAB 6: GRAND CBT MOCK TEST & MASTERY HUB ================= -->
+    <section id="tab-grand" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">60 Deep Questions • Live Timer • -0.25 Negative Marking</span>
+            <h2 class="text-lg font-extrabold">Grand CBT Mock Test &amp; 5-Module Mastery Dashboard</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <span id="grand-timer" class="px-3 py-1.5 rounded-lg bg-slate-900 text-amber-300 font-mono text-xs font-bold">45:00</span>
+            <button id="grand-timer-btn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">Start Timer</button>
+            <button id="grand-timer-reset" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Reset Timer</button>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-[11px] font-bold text-rose-900 dark:text-rose-200 cursor-pointer">
+              <input id="grand-neg-toggle" type="checkbox" checked class="accent-rose-600" /> -0.25 Neg.
+            </label>
+            <button id="grand-reset-all" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold">Clear All 60</button>
+          </div>
+        </div>
+
+        <!-- 5-Module Mastery Grid -->
+        <div id="mastery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs"></div>
+
+        <!-- Scorecard Strip -->
+        <div id="grand-scorecard" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-center text-xs"></div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <select id="grand-mod-filter" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
+            <option value="all">All 5 Modules (60 Qs)</option>
+            <option value="m1">1. 1857 &amp; British Acts (12)</option>
+            <option value="m2">2. Reform Movements (12)</option>
+            <option value="m3">3. MH Social Reformers (12)</option>
+            <option value="m4">4. INC &amp; Freedom Move. (12)</option>
+            <option value="m5">5. Rev., Press &amp; Samyukta MH (12)</option>
+          </select>
+          <select id="grand-diff-filter" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
+            <option value="all">All Difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+          <button id="grand-flag-filter" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200">
+            🚩 Flagged Only (0)
+          </button>
+        </div>
+
+        <div id="grand-cbt-host" class="no-print"></div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 7: ANCIENT & MEDIEVAL CHEAT SHEET ================= -->
+    <section id="tab-ancient" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card space-y-5">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-3">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">PYQ Gap Patch • 2021–2026 High-Yield 1-Pager</span>
+          <h2 class="text-lg font-extrabold mt-0.5">Ancient &amp; Medieval India Cheat Sheet</h2>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Focused elimination sheet covering Sufism, Sultanate/Mughal judicial terms, Vijayanagar, Satavahana, Mahajanapadas, and chronicles asked in the 2021–2026 PDF.</p>
+        </div>
+
+        <!-- Ancient India -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-amber-800 dark:text-amber-300">A. Ancient India &amp; Early Dynasties</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-extrabold text-amber-900 dark:text-amber-300 mb-1">Mahajanapadas &amp; Kings</div>
+              <ul class="space-y-0.5">
+                <li><strong>Kashi:</strong> Ashwasena</li>
+                <li><strong>Kosal:</strong> Prasenjit</li>
+                <li><strong>Magadha:</strong> Bimbisara</li>
+                <li><strong>Vatsa:</strong> Udayan</li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-extrabold text-amber-900 dark:text-amber-300 mb-1">Vedic Trade &amp; Early MH Sites</div>
+              <p><strong>Vedic exchange:</strong> <em>Nishka, Krusnal, Shatman</em> (NOT Gan/Shreni).</p>
+              <p class="mt-1"><strong>Mesolithic Rajasthan:</strong> Bagor.</p>
+              <p class="mt-1"><strong>MH Stone/Copper Age:</strong> Patne (Jalgaon), Hatkhamba (Ratnagiri), Inamgaon (Pune).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-extrabold text-amber-900 dark:text-amber-300 mb-1">Satavahana &amp; Drama Links</div>
+              <p><strong>Simuka:</strong> Founder of the <strong>Satavahana</strong> dynasty.</p>
+              <p class="mt-1"><strong>Malavikagnimitra</strong> (Kalidasa): Matrimonial link between <strong>Shunga</strong> &amp; <strong>Vidarbha (Yadnyasen)</strong> family.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 md:col-span-2">
+              <div class="font-extrabold text-amber-900 dark:text-amber-300 mb-1">Early Medieval Dynasties &amp; Capitals</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-1">
+                <div><strong>Maitrakas:</strong> Valabhi</div>
+                <div><strong>Chahumanas:</strong> Sakambhari</div>
+                <div><strong>Gurjaras:</strong> Broach</div>
+                <div><strong>Paramaras:</strong> Dhara</div>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+              <div class="font-extrabold text-amber-900 dark:text-amber-300 mb-1">South Indian Kings</div>
+              <p><strong>Pallava:</strong> Aparajita</p>
+              <p><strong>Chola:</strong> Vijayalaya (Founder), Aditya-I</p>
+              <p><strong>Gurjara-Pratihara:</strong> Bhoja-I</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Medieval India -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-extrabold text-purple-800 dark:text-purple-300">B. Medieval India — Sultanate, Mughal &amp; Vijayanagar</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/60">
+              <div class="font-extrabold text-purple-900 dark:text-purple-300 mb-1">Delhi Sultanate Essentials</div>
+              <p><strong>Slave Dynasty (1206–90):</strong> Founded by <strong>Qutb-ud-Din Aibak</strong>.</p>
+              <p class="mt-1"><strong>Diwan-i-amir-i-kohi:</strong> Agriculture dept. created by <strong>Muhammad bin Tughlaq</strong>.</p>
+              <p class="mt-1"><strong>Taxes:</strong> <em>Jizya</em> (non-Muslim poll tax), <em>Khiraj</em> (land tax), <em>Zakat</em> (Muslim charity tax), <em>Khams</em> (war booty).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/60">
+              <div class="font-extrabold text-purple-900 dark:text-purple-300 mb-1">Mughal Judicial Punishments</div>
+              <ul class="space-y-0.5">
+                <li><strong>Hadd:</strong> Death penalty / amputation</li>
+                <li><strong>Tazir:</strong> Warning, admonish, banishment</li>
+                <li><strong>Qisas:</strong> Tit for tat (retaliation)</li>
+                <li><strong>Tashir:</strong> Defamation / public disgrace</li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/60">
+              <div class="font-extrabold text-purple-900 dark:text-purple-300 mb-1">Sufism &amp; Vijayanagar</div>
+              <p><strong>Sufism 3 Special Practices:</strong> <em>Zikr, Murakabah, Tawajjuh</em> (also note <em>Fana, Mujahada</em>).</p>
+              <p class="mt-1"><strong>Krishnadevaraya (Tuluva, NOT Sangama):</strong> Wrote <em>Amuktamalyada</em>; titles <em>Andhra Bhoja</em>, <em>Abhinava Bhoja</em>; court poet <strong>Peddana</strong>.</p>
+              <p class="mt-1"><strong>Abdul Razzaq:</strong> Persian envoy to <strong>Devrai II</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/60">
+              <div class="font-extrabold text-purple-900 dark:text-purple-300 mb-1">Akbar &amp; Hemu</div>
+              <p><strong>Khan-e-Khanan (1584):</strong> Akbar bestowed title to <strong>Abdul Rahim</strong>.</p>
+              <p class="mt-1"><strong>Hemu (Adil Shah’s Wazir):</strong> Title <em>Vikramjit</em>; started as Market Superintendent; undefeated in 22 battles; <em>lost</em> 2nd Battle of Panipat (1556) to Akbar’s army.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/60">
+              <div class="font-extrabold text-purple-900 dark:text-purple-300 mb-1">Mughal Royal Women</div>
+              <ul class="space-y-0.5">
+                <li><strong>Gulbadan Begam:</strong> <em>Humayunnamah</em></li>
+                <li><strong>Salima Sultana:</strong> Highly educated in Persian</li>
+                <li><strong>Jahanara Begam:</strong> Expert in Calligraphy / patronage</li>
+                <li><strong>Zeb-un-Nisa:</strong> Wrote poems in Persian</li>
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-xl bg-purple-50/50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/60">
+              <div class="font-extrabold text-purple-900 dark:text-purple-300 mb-1">Key Medieval Chronicles</div>
+              <ul class="space-y-0.5">
+                <li><strong>Al-Biruni:</strong> <em>Tahqiq-i-Hind</em></li>
+                <li><strong>Ziauddin Barani:</strong> <em>Fatwa-e-Jahandari</em></li>
+                <li><strong>Isami:</strong> <em>Fatuh-us-Salatin</em></li>
+                <li><strong>Ibn Battuta:</strong> <em>Kitab-ur-Rehla</em></li>
+                <li><strong>Ahmad Yadgar:</strong> <em>Tarikh-i-Salatin-i-Afghana</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trap Cards for Ancient & Medieval -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+            <div class="font-extrabold text-rose-800 dark:text-rose-300">Trap 1: Vijayanagar Dynasty &amp; Panipat 1556</div>
+            <p class="mt-1"><strong>Krishnadevaraya</strong> belonged to the <strong>Tuluva</strong> dynasty (not Sangama). In the 2nd Battle of Panipat (1556), <strong>Hemu</strong> was defeated by Mughal forces—so any option claiming he defeated Akbar is false.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+            <div class="font-extrabold text-amber-800 dark:text-amber-300">Trap 2: Tax &amp; Judicial Term Swaps</div>
+            <p class="mt-1"><strong>Khiraj</strong> (land tax) vs. <strong>Zakat</strong> (religious levy). In Mughal courts, <strong>Tazir</strong> is discretionary warning/banishment while <strong>Tashir</strong> is public disgrace.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 8: OFFICIAL PYQ MOCK (79 Qs, 2021–2026) ================= -->
+    <section id="tab-pyq79" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">UnlockIAS PDF • Mixed Rajyaseva / Group C MPSC Prelims (2021–2026)</span>
+            <h2 class="text-lg font-extrabold">Official PYQ Mock Test — All 79 Questions</h2>
+            <p class="text-xs text-amber-800 dark:text-amber-300 mt-0.5">Note: The source PDF contains questions only (no official answer key). Items marked <em>Unverified Key</em> use best-effort study references—verify against MPSC provisional/final keys before locking scores.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <span id="pyq-timer" class="px-3 py-1.5 rounded-lg bg-slate-900 text-amber-300 font-mono text-xs font-bold">60:00</span>
+            <button id="pyq-timer-btn" type="button" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Start Timer</button>
+            <button id="pyq-timer-reset" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Reset Timer</button>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-[11px] font-bold text-rose-900 dark:text-rose-200 cursor-pointer">
+              <input id="pyq-neg-toggle" type="checkbox" checked class="accent-rose-600" /> -0.25 Neg.
+            </label>
+            <button id="pyq-reset-all" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold">Reset PYQ Mock</button>
+          </div>
+        </div>
+
+        <div id="pyq-scorecard" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-center text-xs"></div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <select id="pyq-year-filter" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
+            <option value="all">All 79 Qs (2021–2026)</option>
+            <option value="2026">2026 (10 Qs)</option>
+            <option value="2025">2025 (15 Qs)</option>
+            <option value="2024">2024 (13 Qs)</option>
+            <option value="2023">2023 (15 Qs)</option>
+            <option value="2022">2022 (14 Qs)</option>
+            <option value="2021">2021 (12 Qs)</option>
+          </select>
+          <button id="pyq-flag-filter" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200">
+            🚩 Flagged Only (0)
+          </button>
+        </div>
+
+        <div id="pyq-cbt-host" class="no-print"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dark Mode Toggle
+      const themeBtn = document.getElementById('theme-toggle');
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        themeBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      });
+
+      // Tab Switching
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.target;
+          tabBtns.forEach(b => b.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-amber-100 hover:bg-amber-800');
+          btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-amber-950 shadow-sm';
+          tabPanels.forEach(p => p.classList.toggle('active', p.id === targetId));
+          if (targetId === 'tab-grand') renderGrandCBT();
+          if (targetId === 'tab-pyq79') renderPyqCBT();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Timeline Details (Tab 1)
+      const tlInfo = {
+        '1773': '<strong>Regulating Act, 1773:</strong> Lord Warren Hastings became 1st Governor-General of Bengal. Established Supreme Court at Calcutta (1774).',
+        '1784': '<strong>Pitt’s India Act, 1784:</strong> Created Board of Control; separated commercial and political functions of East India Company.',
+        '1833': '<strong>Charter Act, 1833:</strong> Lord William Bentinck became 1st Governor-General of India. Abolished EIC trade monopoly completely.',
+        '1858': '<strong>Government of India Act, 1858:</strong> Ended Company rule; Lord Canning became 1st Viceroy of India. Created Secretary of State for India.',
+        '1882': '<strong>Lord Ripon’s Resolution (1882):</strong> "Father of Local Self-Government in India"; repealed Vernacular Press Act (1878, enacted by Lytton).',
+        '1909': '<strong>Morley–Minto Reforms (1909):</strong> Introduced separate electorates for Muslims (Lord Minto = Father of Communal Electorate).',
+        '1919': '<strong>Montagu–Chelmsford Reforms (1919):</strong> Introduced Dyarchy in provinces (transferred vs. reserved subjects) &amp; bicameralism at Centre.',
+        '1935': '<strong>Government of India Act, 1935:</strong> Abolished provincial dyarchy, gave provincial autonomy, proposed All-India Federation &amp; Federal Court.',
+        '1947': '<strong>Indian Independence Act, 1947:</strong> Lord Mountbatten (last Viceroy). Partitioned India into two Dominions on 15 Aug 1947.'
+      };
+      document.querySelectorAll('.tl-node').forEach(n => {
+        n.addEventListener('click', () => {
+          document.getElementById('tl-detail').innerHTML = tlInfo[n.dataset.tl] || '';
+        });
+      });
+
+      // Societies Table (Tab 2)
+      const societies = [
+        ['Brahmo Samaj', '1828', 'Raja Ram Mohan Roy', 'Calcutta', 'Monotheism, opposed Sati (abolished 1829) & idol worship.'],
+        ['Manav Dharma Sabha', '1844', 'Dadoba Pandurang, Durgaram Manchharam', 'Surat', 'Universal human religion, caste equality.'],
+        ['Paramahansa Mandali', '1849', 'Dadoba Pandurang, Ram Balkrishna Jaykar', 'Bombay', 'Secret society breaking caste rules via common meals.'],
+        ['Prarthana Samaj', '1867', 'Dr. Atmaram Pandurang (later Ranade, Bhandarkar)', 'Bombay', 'Widow remarriage, women education, monotheism.'],
+        ['Satyashodhak Samaj', '1873', 'Mahatma Jyotirao Phule', 'Pune', 'Anti-caste movement; equality for Bahujan & women.'],
+        ['Arya Samaj', '1875', 'Swami Dayananda Saraswati', 'Bombay', '"Go back to Vedas"; Shuddhi movement; Satyarth Prakash.'],
+        ['Theosophical Society', '1875 (India 1879)', 'Blavatsky & Olcott (Annie Besant)', 'New York / Adyar', 'Revival of ancient Indian philosophies.'],
+        ['Deccan Education Society', '1884', 'Tilak, Agarkar, Chiplunkar, Namjoshi', 'Pune', 'Founded Fergusson College (1885).'],
+        ['Ramakrishna Mission', '1897', 'Swami Vivekananda', 'Belur (Bengal)', 'Service to humanity is service to God.'],
+        ['Servants of India Society', '1905', 'Gopal Krishna Gokhale', 'Pune', 'Train national missionaries for social service.'],
+        ['Depressed Classes Mission', '1906', 'Vitthal Ramji Shinde', 'Bombay', 'Education & upliftment of depressed classes.'],
+        ['Bahishkrit Hitakarini Sabha', '1924', 'Dr. B.R. Ambedkar', 'Bombay', 'Slogan: "Educate, Agitate, Organize".']
+      ];
+      const socTbody = document.getElementById('soc-tbody');
+      const socSearch = document.getElementById('soc-search');
+      function renderSocieties() {
+        const q = socSearch.value.trim().toLowerCase();
+        const rows = societies.filter(r => r.join(' ').toLowerCase().includes(q));
+        socTbody.innerHTML = rows.map(r => `
+          <tr class="odd:bg-slate-50/70 dark:odd:bg-slate-800/40">
+            <td class="p-2 font-bold">${r[0]}</td><td class="p-2 font-semibold">${r[1]}</td><td class="p-2">${r[2]}</td><td class="p-2">${r[3]}</td><td class="p-2 text-slate-600 dark:text-slate-300">${r[4]}</td>
+          </tr>`).join('');
+      }
+      socSearch.addEventListener('input', renderSocieties);
+      renderSocieties();
+
+      // 15 Maharashtra Reformers Grid (Tab 3)
+      const reformers = [
+        ['Mahatma Jyotirao Phule (1827–1890)', '1st girls’ school (1848, Bhide Wada), Satyashodhak Samaj (1873). Books: Gulamgiri (1873), Shetkaryacha Asud, Sarvajanik Satyadharma.'],
+        ['Savitribai Phule (1831–1897)', 'First female teacher of India; co-ran girls’ school & Balhatya Pratibandhak Griha (1863). Poetry: Kavyaphule, Bavan Kashi Subodh Ratnakar.'],
+        ['Rajarshi Shahu Maharaj (1874–1922)', 'Kolhapur ruler; 50% reservation for backward classes (26 Jul 1902), free primary education (1917), Vedokta controversy. Aided Mooknayak.'],
+        ['Dr. B.R. Ambedkar (1891–1956)', 'Mahad Satyagraha (20 Mar 1927), Kalaram Temple (1930), Bahishkrit Hitakarini Sabha (1924), Independent Labour Party (1936), SCF (1942), Chair of Drafting Committee.'],
+        ['Maharshi D.K. Karve (1858–1962)', 'Widow Remarriage Assoc. (1893), Hingne Anath Balikashram (1896), 1st Women’s Univ. SNDT (1916). Bharat Ratna (1958).'],
+        ['Lokmanya B.G. Tilak (1856–1920)', 'Kesari & Maratha (1881), Ganesh (1893) & Shivaji (1894) festivals, Home Rule League (1916). Books: Gita Rahasya, Orion, Arctic Home in the Vedas.'],
+        ['Gopal Ganesh Agarkar (1856–1895)', 'Rationalist reformer; clashed with Tilak on "Social reform before Political reform". Left Kesari (1887) & started Sudharak (1888).'],
+        ['Justice M.G. Ranade (1842–1901)', 'Prarthana Samaj pillar, Sarvajanik Sabha (1870), Indian National Social Conference (1887). Political guru of Gokhale.'],
+        ['Gopal Krishna Gokhale (1866–1915)', 'Moderate leader; Servants of India Society (1905); presided 1905 Banaras INC. Political guru of Mahatma Gandhi.'],
+        ['Vitthal Ramji Shinde (1873–1944)', 'Depressed Classes Mission (1906). Classic work: Bharatiya Asprushyatecha Prashna (1933).'],
+        ['Karmaveer Bhaurao Patil (1887–1959)', 'Founded Rayat Shikshan Sanstha (1919, Kale/Satara); "Earn and Learn" model for rural students.'],
+        ['Dadoba Pandurang (1814–1882)', 'Grammarian ("Panini of Marathi"); Manav Dharma Sabha (1844) & Paramahansa Mandali (1849).'],
+        ['Dr. Atmaram Pandurang (1823–1898)', 'Founder-President of Prarthana Samaj (1867, Bombay); one of first Indian medical graduates.'],
+        ['Lokhitwadi G.H. Deshmukh (1823–1892)', 'Wrote 108 Shatapatre (1848–50) in Prabhakar criticizing orthodoxy & caste.'],
+        ['Balshastri Jambhekar (1812–1846)', '"Father of Marathi Journalism"; started Darpan (1832) & Digdarshan (1840). Also Dr. Bhau Daji Lad (1824–74) led Bombay Association & medical reform.']
+      ];
+      document.getElementById('reformers-grid').innerHTML = reformers.map(r => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <div class="font-extrabold text-amber-800 dark:text-amber-300">${r[0]}</div>
+          <p class="mt-1 text-slate-700 dark:text-slate-300 leading-relaxed">${r[1]}</p>
+        </div>`).join('');
+
+      // 60-Question Deep CBT Question Bank (12 per Module)
+      const qBank = {
+        m1: [
+          { id:'h1_1', d:'Easy', q:'Which state was the FIRST to be annexed by Lord Dalhousie under the Doctrine of Lapse?', o:['Jhansi (1853)','Satara (1848)','Nagpur (1854)','Awadh (1856)'], a:1, e:'Satara (1848) was first. Awadh (1856) was annexed on grounds of "misgovernance", NOT Doctrine of Lapse.' },
+          { id:'h1_2', d:'Medium', q:'In the Revolt of 1857, who represented Chhatrapati Pratapsingh of Satara in London and organized uprising in Satara?', o:['Rango Bapuji Gupte','Ramji Shirsat','Bhagoji Naik','Nana Saheb'], a:0, e:'Rango Bapuji Gupte fought legally in London and returned to spark revolt in Satara.' },
+          { id:'h1_3', d:'Hard', q:'Which British commander suppressed the 1857 revolt at Jhansi and famously called Rani Lakshmibai "the only man among the rebels"?', o:['Colin Campbell','John Nicholson','Sir Hugh Rose','Henry Lawrence'], a:2, e:'Sir Hugh Rose led Central India campaign and made that remark about Rani Lakshmibai.' },
+          { id:'h1_4', d:'Easy', q:'Which Act made the Governor-General of Bengal the first "Governor-General of India" (Lord William Bentinck)?', o:['Regulating Act 1773','Pitt’s India Act 1784','Charter Act 1833','GoI Act 1858'], a:2, e:'Charter Act 1833 elevated Bentinck to Governor-General of India.' },
+          { id:'h1_5', d:'Medium', q:'Who among the following is known as the "Father of Local Self-Government in India" (Resolution of 1882)?', o:['Lord Lytton','Lord Ripon','Lord Curzon','Lord Cornwallis'], a:1, e:'Lord Ripon issued the 1882 Local Self-Government resolution and repealed the Vernacular Press Act.' },
+          { id:'h1_6', d:'Hard', q:'Which Act introduced Dyarchy in the provinces and bicameral legislature at the Centre?', o:['Indian Councils Act 1909','GoI Act 1919','GoI Act 1935','Indian Independence Act 1947'], a:1, e:'GoI Act 1919 (Montagu–Chelmsford) introduced provincial dyarchy; GoI Act 1935 abolished it and gave provincial autonomy.' },
+          { id:'h1_7', d:'Medium', q:'Match correctly: 1857 leader of Bihar (Jagdishpur) and Bareilly.', o:['Kunwar Singh & Khan Bahadur Khan','Bakht Khan & Begum Hazrat Mahal','Tatya Tope & Birjis Qadr','Nana Saheb & Amar Singh'], a:0, e:'Kunwar Singh led Jagdishpur (Bihar); Khan Bahadur Khan led Bareilly.' },
+          { id:'h1_8', d:'Easy', q:'Who was the first Viceroy of India under the Government of India Act, 1858?', o:['Lord Dalhousie','Lord Canning','Lord Elgin','Lord Lawrence'], a:1, e:'Lord Canning was the last Governor-General and first Viceroy of India.' },
+          { id:'h1_9', d:'Medium', q:'The Vernacular Press Act (1878) was enacted by which Viceroy?', o:['Lord Ripon','Lord Lytton','Lord Curzon','Lord Dufferin'], a:1, e:'Lord Lytton passed the Vernacular Press Act (1878); Lord Ripon repealed it in 1882.' },
+          { id:'h1_10', d:'Hard', q:'Which land revenue system was introduced in the Bombay and Madras Presidencies by Munro and Read?', o:['Permanent Settlement','Ryotwari System','Mahalwari System','Izardari System'], a:1, e:'Ryotwari settled tax directly with peasants (ryots) in Madras and Bombay.' },
+          { id:'h1_11', d:'Medium', q:'Bhagoji Naik and Kajarsingh Naik led which community’s uprising in Maharashtra during 1857?', o:['Ramoshi','Bhil','Koli','Gadkari'], a:1, e:'Bhagoji Naik and Kajarsingh Naik led the Bhil uprising in Khandesh/Nashik.' },
+          { id:'h1_12', d:'Easy', q:'Separate electorates for Muslims were first introduced by which Act?', o:['Charter Act 1853','Morley–Minto Reforms 1909','Montagu–Chelmsford 1919','GoI Act 1935'], a:1, e:'Indian Councils Act 1909 (Morley–Minto) introduced separate communal electorates.' }
+        ],
+        m2: [
+          { id:'h2_1', d:'Easy', q:'Where and when was the Satyashodhak Samaj founded by Mahatma Jyotirao Phule?', o:['Bombay, 1867','Pune, 24 Sep 1873','Satara, 1875','Kolhapur, 1881'], a:1, e:'Mahatma Phule founded Satyashodhak Samaj on 24 Sep 1873 in Pune.' },
+          { id:'h2_2', d:'Medium', q:'Which secret society was founded in Bombay in 1849 to break caste restrictions through common meals?', o:['Prarthana Samaj','Paramahansa Mandali','Arya Samaj','Deccan Education Society'], a:1, e:'Paramahansa Mandali (1849, Bombay) was a secret society founded by Dadoba Pandurang & friends.' },
+          { id:'h2_3', d:'Medium', q:'Who founded the Manav Dharma Sabha at Surat in 1844?', o:['Raja Ram Mohan Roy','Dadoba Pandurang & Durgaram Manchharam','M.G. Ranade','G.K. Gokhale'], a:1, e:'Manav Dharma Sabha (1844, Surat) predated Paramahansa Mandali (1849).' },
+          { id:'h2_4', d:'Easy', q:'Where was Swami Dayananda Saraswati’s Arya Samaj officially founded in 1875?', o:['Lahore','Bombay','Calcutta','Delhi'], a:1, e:'Arya Samaj was founded in Bombay in 1875 (headquarters shifted to Lahore in 1877).' },
+          { id:'h2_5', d:'Medium', q:'Who founded the Servants of India Society (1905) in Pune?', o:['B.G. Tilak','Gopal Krishna Gokhale','G.G. Agarkar','V.R. Shinde'], a:1, e:'Gopal Krishna Gokhale founded Servants of India Society in Pune (1905).' },
+          { id:'h2_6', d:'Easy', q:'"Educate, Agitate, Organize" was the motto of which organization founded by Dr. B.R. Ambedkar in 1924?', o:['Depressed Classes Mission','Bahishkrit Hitakarini Sabha','Independent Labour Party','Scheduled Castes Federation'], a:1, e:'Bahishkrit Hitakarini Sabha was founded on 20 July 1924 in Bombay.' },
+          { id:'h2_7', d:'Medium', q:'Who founded the Depressed Classes Mission in 1906?', o:['Dr. B.R. Ambedkar','Vitthal Ramji Shinde','Karmaveer Bhaurao Patil','Jyotirao Phule'], a:1, e:'Maharshi Vitthal Ramji Shinde founded the Depressed Classes Mission in Bombay (1906).' },
+          { id:'h2_8', d:'Hard', q:'Which pair did NOT co-found the Deccan Education Society (1884, Pune)?', o:['B.G. Tilak','G.G. Agarkar','Vishnushastri Chiplunkar','R.G. Bhandarkar'], a:3, e:'R.G. Bhandarkar was a Prarthana Samaj stalwart, not a founding member of Deccan Education Society.' },
+          { id:'h2_9', d:'Easy', q:'Ramakrishna Mission (1897) was founded at Belur by:', o:['Ramakrishna Paramahansa','Swami Vivekananda','Dayananda Saraswati','Keshab Chandra Sen'], a:1, e:'Swami Vivekananda founded Ramakrishna Mission in 1897.' },
+          { id:'h2_10', d:'Medium', q:'Who was the founding President of Prarthana Samaj (1867, Bombay)?', o:['Justice M.G. Ranade','Dr. Atmaram Pandurang','Dadoba Pandurang','K.T. Telang'], a:1, e:'Dr. Atmaram Pandurang was the first President; Ranade & Bhandarkar joined later.' },
+          { id:'h2_11', d:'Hard', q:'The Theosophical Society established its Indian headquarters at Adyar (Madras) in which year?', o:['1875','1879','1882','1893'], a:2, e:'Founded in New York (1875); moved to Bombay (1879) and Adyar headquarters (1882).' },
+          { id:'h2_12', d:'Medium', q:'Raja Ram Mohan Roy’s Brahmo Samaj (1828) played a decisive role in abolishing Sati under which Governor-General?', o:['Lord Hastings','Lord William Bentinck','Lord Dalhousie','Lord Wellesley'], a:1, e:'Lord William Bentinck passed Bengal Sati Regulation XVII of 1829.' }
+        ],
+        m3: [
+          { id:'h3_1', d:'Easy', q:'On 26 July 1902, Rajarshi Shahu Maharaj issued a historic order reserving what percentage of posts for backward classes in Kolhapur?', o:['25%','33%','50%','60%'], a:2, e:'Shahu Maharaj introduced 50% reservation in Kolhapur State services on 26 July 1902.' },
+          { id:'h3_2', d:'Medium', q:'What was the central ideological clash between Lokmanya Tilak and Gopal Ganesh Agarkar in the 1880s?', o:['Violent vs. non-violent revolution','Political reform first vs. Social reform first','Support for British vs. Boycott','Monotheism vs. Idol worship'], a:1, e:'Tilak prioritized political freedom before social reform; Agarkar argued social reform must come first.' },
+          { id:'h3_3', d:'Medium', q:'Which book by Mahatma Jyotirao Phule was dedicated to the American movement against slavery?', o:['Shetkaryacha Asud','Gulamgiri (1873)','Sarvajanik Satyadharma','Tritiya Ratna'], a:1, e:'Gulamgiri (1873) was dedicated to the good people of the USA who fought slavery.' },
+          { id:'h3_4', d:'Easy', q:'Who founded India’s first Women’s University (SNDT) in Pune in 1916?', o:['Jyotirao Phule','Maharshi D.K. Karve','M.G. Ranade','Bhaurao Patil'], a:1, e:'Maharshi Dhondo Keshav Karve founded SNDT Women’s University (1916); received Bharat Ratna in 1958.' },
+          { id:'h3_5', d:'Medium', q:'Which Satyagraha was led by Dr. B.R. Ambedkar on 20 March 1927 for equal access to public drinking water?', o:['Kalaram Temple','Mahad (Chavdar Tale)','Vaikom','Mulshi'], a:1, e:'Mahad Satyagraha at Chavdar Tale took place on 20 March 1927.' },
+          { id:'h3_6', d:'Easy', q:'Karmaveer Bhaurao Patil founded the Rayat Shikshan Sanstha (1919) at which place?', o:['Pune','Kale (Satara)','Kolhapur','Nagpur'], a:1, e:'Rayat Shikshan Sanstha started at Kale (Satara) in 1919 with the "Earn and Learn" ethos.' },
+          { id:'h3_7', d:'Medium', q:'The 108 letters called "Shatapatre" by Lokhitwadi Gopal Hari Deshmukh were originally published in which weekly?', o:['Darpan','Prabhakar','Kesari','Sudharak'], a:1, e:'Shatapatre (1848–50) were published in Bhau Mahajan’s Prabhakar.' },
+          { id:'h3_8', d:'Easy', q:'Who is revered as the "Father of Marathi Journalism" for starting Darpan in 1832?', o:['Bhau Mahajan','Balshastri Jambhekar','Krishnarao Bhalekar','G.G. Agarkar'], a:1, e:'Acharya Balshastri Jambhekar launched Darpan (6 Jan 1832 — Marathi Journalist Day).' },
+          { id:'h3_9', d:'Medium', q:'Who wrote the classic sociological work "Bharatiya Asprushyatecha Prashna" (1933)?', o:['Dr. B.R. Ambedkar','Vitthal Ramji Shinde','Shahu Maharaj','M.G. Ranade'], a:1, e:'Maharshi Vitthal Ramji Shinde authored Bharatiya Asprushyatecha Prashna.' },
+          { id:'h3_10', d:'Hard', q:'Who founded the "Balhatya Pratibandhak Griha" (1863) to shelter widows and prevent infanticide?', o:['Maharshi Karve','Jyotirao & Savitribai Phule','Pandita Ramabai','M.G. Ranade'], a:1, e:'Jyotirao and Savitribai Phule established Balhatya Pratibandhak Griha in Pune in 1863.' },
+          { id:'h3_11', d:'Medium', q:'Which book was authored by Lokmanya Tilak during his imprisonment in Mandalay jail?', o:['The Orion','Gita Rahasya','Arctic Home in the Vedas','Maratha History'], a:1, e:'Tilak wrote Gita Rahasya (Karma Yoga philosophy) in Mandalay jail, Burma.' },
+          { id:'h3_12', d:'Hard', q:'Who established the Indian National Social Conference (1887) to hold social reform deliberations alongside INC?', o:['M.G. Ranade & Raghunath Rao','G.K. Gokhale','B.G. Tilak','Dadabhai Naoroji'], a:0, e:'Justice M.G. Ranade and Raghunath Rao founded the Indian National Social Conference.' }
+        ],
+        m4: [
+          { id:'h4_1', d:'Easy', q:'Which was the FIRST rural session of the Indian National Congress (1936), held in Maharashtra?', o:['Nagpur','Pune','Faizpur (Jalgaon)','Amravati'], a:2, e:'Faizpur (1936, Jalgaon district) presided by Jawaharlal Nehru was the first rural INC session.' },
+          { id:'h4_2', d:'Easy', q:'Where was the first session of the INC (1885) held with 72 delegates under W.C. Bonnerjee?', o:['Calcutta','Bombay (Gokuldas Tejpal College)','Pune','Madras'], a:1, e:'Held in Bombay in December 1885.' },
+          { id:'h4_3', d:'Medium', q:'The famous Surat Split (1907) between Moderates and Extremists occurred under whose presidency?', o:['Dadabhai Naoroji','Rash Behari Ghosh','G.K. Gokhale','B.G. Tilak'], a:1, e:'Rash Behari Ghosh presided over the stormy 1907 Surat session.' },
+          { id:'h4_4', d:'Medium', q:'Who established the famous "Prati Sarkar" (Parallel Government) in Satara during the 1942 Quit India Movement?', o:['Senapati Bapat','Krantisinh Nana Patil','Yashwantrao Chavan','G.D. Lad'], a:1, e:'Krantisinh Nana Patil led the Satara Prati Sarkar with Toofan Sena & Nyaydan Mandals.' },
+          { id:'h4_5', d:'Easy', q:'At which INC session was the "Purna Swaraj" resolution passed on the banks of river Ravi?', o:['Calcutta 1928','Lahore 1929','Karachi 1931','Bombay 1934'], a:1, e:'Lahore session (Dec 1929) under Jawaharlal Nehru passed Purna Swaraj.' },
+          { id:'h4_6', d:'Medium', q:'In which year and place did Lokmanya Tilak launch his Indian Home Rule League?', o:['Sep 1916, Adyar','Apr 1916, Belgaum/Pune','Aug 1915, Bombay','Dec 1916, Lucknow'], a:1, e:'Tilak launched his Home Rule League in April 1916 (before Annie Besant’s in September 1916).' },
+          { id:'h4_7', d:'Medium', q:'Who led the non-violent salt raid on the Dharasana Salt Works (1930) after Gandhi’s arrest?', o:['Sarojini Naidu','Aruna Asaf Ali','Kasturba Gandhi','Usha Mehta'], a:0, e:'Sarojini Naidu, Imam Saheb & Manilal Gandhi led the Dharasana raid.' },
+          { id:'h4_8', d:'Hard', q:'Which INC session in Maharashtra formally endorsed the Non-Cooperation Movement and linguistic provincial committees?', o:['Bombay 1918','Nagpur 1920','Faizpur 1936','Pune 1895'], a:1, e:'Nagpur session (Dec 1920) presided by C. Vijayaraghavachariar.' },
+          { id:'h4_9', d:'Easy', q:'Why did Mahatma Gandhi withdraw the Non-Cooperation Movement in February 1922?', o:['Jallianwala Bagh','Chauri Chaura incident','Simon Commission','Gandhi-Irwin Pact'], a:1, e:'Chauri Chaura (Gorakhpur, 5 Feb 1922) violence caused Gandhi to suspend NCM.' },
+          { id:'h4_10', d:'Medium', q:'Who presided over the FIRST INC session held in Pune (1895)?', o:['Pherozeshah Mehta','Surendranath Banerjee','Badruddin Tyabji','W.C. Bonnerjee'], a:1, e:'Surendranath Banerjee presided over the 1895 Pune session.' },
+          { id:'h4_11', d:'Hard', q:'Who led the Mulshi Satyagraha in Maharashtra against the Tata dam project?', o:['Nana Patil','Senapati Pandurang Mahadev Bapat','Vinoba Bhave','Keshavrao Jedhe'], a:1, e:'Senapati Bapat led the Mulshi Satyagraha (1921–24).' },
+          { id:'h4_12', d:'Medium', q:'Which city in Maharashtra witnessed Martial Law during the 1930 Civil Disobedience Movement?', o:['Nagpur','Sholapur','Satara','Nashik'], a:1, e:'Sholapur observed total hartal & parallel rule, leading to Martial Law (May 1930).' }
+        ],
+        m5: [
+          { id:'h5_1', d:'Easy', q:'Which secret society founded by V.D. Savarkar in 1899 (Nashik) evolved into "Abhinav Bharat" in 1904?', o:['Anushilan Samiti','Mitra Mela','Ghadar Party','HSRA'], a:1, e:'Mitra Mela (1899) became Abhinav Bharat Society in 1904.' },
+          { id:'h5_2', d:'Easy', q:'Who assassinated Nashik District Collector A.M.T. Jackson at Vijayanand Theatre in 1909?', o:['Damodar Chapekar','Anant Lakshman Kanhere','Madan Lal Dhingra','Vasudev Phadke'], a:1, e:'18-year-old Anant Kanhere shot Jackson on 21 Dec 1909.' },
+          { id:'h5_3', d:'Medium', q:'The Chapekar Brothers assassinated which British officer in Pune in 1897?', o:['A.M.T. Jackson','W.C. Rand (Plague Commissioner)','Lord Curzon','Gen. Dyer'], a:1, e:'Damodar, Balkrishna & Vasudev Chapekar killed W.C. Rand & Lt. Ayerst.' },
+          { id:'h5_4', d:'Easy', q:'Which newspaper was started by Dr. B.R. Ambedkar in January 1920 with financial help from Rajarshi Shahu Maharaj?', o:['Bahishkrit Bharat','Mooknayak','Janata','Prabuddha Bharat'], a:1, e:'Mooknayak was launched on 31 Jan 1920.' },
+          { id:'h5_5', d:'Medium', q:'Who started the newspaper "Deenbandhu" (1877), mouthpiece of the Satyashodhak Samaj?', o:['Jyotirao Phule','Krishnarao Bhalekar','G.G. Agarkar','Balshastri Jambhekar'], a:1, e:'Krishnarao Bhalekar founded Deenbandhu in Pune (1877).' },
+          { id:'h5_6', d:'Easy', q:'Match correctly: Language of "Kesari" and "Maratha" started in 1881.', o:['English & Marathi','Marathi & English','Both Marathi','Hindi & Marathi'], a:1, e:'Kesari was in Marathi; Maratha was in English.' },
+          { id:'h5_7', d:'Medium', q:'Which newspaper started by G.G. Agarkar & G.K. Gokhale in 1888 advocated radical social reform?', o:['Induprakash','Sudharak','Prabhakar','Dnyanodaya'], a:1, e:'Agarkar left Kesari and started Sudharak (1888).' },
+          { id:'h5_8', d:'Medium', q:'When was the Samyukta Maharashtra Samiti officially formed to fight for a united Marathi state with Bombay?', o:['1 May 1956','6 February 1956','1 Nov 1956','15 Aug 1955'], a:1, e:'Samyukta Maharashtra Samiti was formed on 6 Feb 1956 in Pune.' },
+          { id:'h5_9', d:'Hard', q:'Which commission appointed in 1953 examined linguistic reorganization of states, leading to the 1956 bilingual Bombay State?', o:['Dar Commission','JVP Committee','Fazl Ali (SRC)','Sarkaria Commission'], a:2, e:'States Reorganisation Commission (Fazl Ali, K.M. Panikkar, H.N. Kunzru) submitted report in 1955.' },
+          { id:'h5_10', d:'Easy', q:'On which date was the State of Maharashtra officially inaugurated with Yashwantrao Chavan as its first CM?', o:['1 Nov 1956','26 Jan 1960','1 May 1960','15 Aug 1960'], a:2, e:'Maharashtra was formed on 1 May 1960.' },
+          { id:'h5_11', d:'Medium', q:'Who is widely called the "Father of Indian Armed Rebellion" for his 1879 Ramoshi uprising?', o:['V.D. Savarkar','Vasudev Balwant Phadke','Bhagat Singh','Anant Kanhere'], a:1, e:'Vasudev Balwant Phadke mobilized Ramoshi peasants in Maharashtra (1879).' },
+          { id:'h5_12', d:'Medium', q:'"Prabuddha Bharat" (1956) was the renamed version of which earlier newspaper edited by Dr. Ambedkar?', o:['Mooknayak','Bahishkrit Bharat','Janata','Samata'], a:2, e:'Janata (1930) was renamed Prabuddha Bharat in February 1956.' }
+        ]
+      };
+
+      const modMeta = {
+        m1: { name: '1857 & British Acts', short: '1. 1857 & Acts' },
+        m2: { name: 'Reform Movements', short: '2. Societies' },
+        m3: { name: 'MH Social Reformers', short: '3. Reformers' },
+        m4: { name: 'INC & Freedom Move.', short: '4. INC/Freedom' },
+        m5: { name: 'Rev., Press & Samyukta MH', short: '5. Rev. & Press' }
+      };
+
+      // LocalStorage Persistence for 60-Q Engine
+      const STORE_KEY = 'mpsc_history_cbt_v1';
+      let store = { answers: {}, flags: [], visited: [] };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          store = {
+            answers: p.answers || {},
+            flags: Array.isArray(p.flags) ? p.flags : [],
+            visited: Array.isArray(p.visited) ? p.visited : []
+          };
+        }
+      } catch (_) {}
+      const flagSet = new Set(store.flags);
+      const visitSet = new Set(store.visited);
+      function saveStore() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify({
+            answers: store.answers,
+            flags: Array.from(flagSet),
+            visited: Array.from(visitSet)
+          }));
+        } catch (_) {}
+      }
+
+      // Reusable CBT Engine Renderer for each Module Tab (12 Qs each)
+      function renderModuleCBT(modKey) {
+        const host = document.getElementById(`cbt-${modKey}`);
+        if (!host) return;
+        const qs = qBank[modKey];
+        if (host.dataset.idx === undefined) host.dataset.idx = '0';
+        if (host.dataset.neg === undefined) host.dataset.neg = '1';
+        let idx = Math.max(0, Math.min(qs.length - 1, Number(host.dataset.idx)));
+        const useNeg = host.dataset.neg === '1';
+        const q = qs[idx];
+        visitSet.add(q.id);
+        saveStore();
+
+        const chosen = store.answers[q.id] !== undefined ? Number(store.answers[q.id]) : null;
+        const isFlagged = flagSet.has(q.id);
+
+        let correct = 0, wrong = 0;
+        qs.forEach(item => {
+          if (store.answers[item.id] !== undefined) {
+            if (Number(store.answers[item.id]) === item.a) correct++; else wrong++;
+          }
+        });
+        const net = (correct - (useNeg ? wrong * 0.25 : 0)).toFixed(2);
+
+        host.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Integrated CBT Mock Test • 12 Deep MCQs</span>
+              <h3 class="text-base font-extrabold">${modMeta[modKey].name} — Practice Test</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full font-extrabold bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200">Net: ${net} / ${qs.length}</span>
+              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 font-bold text-rose-900 dark:text-rose-200 cursor-pointer">
+                <input type="checkbox" class="cbt-neg accent-rose-600" ${useNeg ? 'checked' : ''} /> -0.25
+              </label>
+              <button type="button" class="cbt-reset-mod px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 font-semibold">Reset Module</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-4">
+            <div class="lg:col-span-8 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-600 dark:text-slate-300">Question ${idx + 1} of ${qs.length}</span>
+                <span class="px-2 py-0.5 rounded font-bold text-[10px] ${q.d==='Easy'?'bg-emerald-100 text-emerald-900':q.d==='Medium'?'bg-amber-100 text-amber-900':'bg-rose-100 text-rose-900'}">${q.d}</span>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm font-bold leading-relaxed">${q.q}</div>
+              <div class="space-y-2">
+                ${q.o.map((opt, oi) => {
+                  let cls = 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 hover:border-amber-500';
+                  if (chosen !== null) {
+                    if (oi === q.a) cls = 'border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/40 font-bold text-emerald-950 dark:text-emerald-200';
+                    else if (oi === chosen) cls = 'border-2 border-rose-600 bg-rose-50 dark:bg-rose-900/40 font-bold text-rose-950 dark:text-rose-200';
+                  }
+                  return `<button type="button" class="cbt-opt w-full text-left px-3.5 py-2.5 rounded-xl border text-xs transition ${cls}" data-oi="${oi}"><span class="font-extrabold mr-1.5">${String.fromCharCode(65 + oi)}.</span>${opt}</button>`;
+                }).join('')}
+              </div>
+              ${chosen !== null ? `<div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs leading-relaxed"><strong>${chosen === q.a ? '✅ Correct!' : '❌ Incorrect.'}</strong> ${q.e}</div>` : ''}
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <div class="flex gap-2">
+                  <button type="button" class="cbt-flag px-3 py-1.5 rounded-lg text-xs font-bold border ${isFlagged ? 'bg-purple-600 text-white border-purple-700' : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600'}">${isFlagged ? '🚩 Marked' : 'Mark for Review'}</button>
+                  <button type="button" class="cbt-clear px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">Clear Response</button>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" class="cbt-prev px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800" ${idx === 0 ? 'disabled opacity-50' : ''}>← Prev</button>
+                  <button type="button" class="cbt-next px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-800 hover:bg-amber-700 text-white" ${idx === qs.length - 1 ? 'disabled opacity-50' : ''}>Next →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold mb-2">Question Palette</div>
+              <div class="grid grid-cols-6 gap-1.5 mb-3">
+                ${qs.map((item, pi) => {
+                  const ans = store.answers[item.id] !== undefined;
+                  const flg = flagSet.has(item.id);
+                  const vis = visitSet.has(item.id);
+                  let pcls = 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200';
+                  if (ans && flg) pcls = 'bg-purple-700 text-white ring-2 ring-emerald-400';
+                  else if (flg) pcls = 'bg-purple-600 text-white';
+                  else if (ans) pcls = 'bg-emerald-600 text-white';
+                  else if (vis) pcls = 'bg-rose-100 text-rose-900 border border-rose-300';
+                  if (pi === idx) pcls += ' ring-2 ring-offset-1 ring-amber-500';
+                  return `<button type="button" class="cbt-pal h-8 rounded-lg text-[11px] font-bold transition ${pcls}" data-pi="${pi}">${pi + 1}</button>`;
+                }).join('')}
+              </div>
+              <div class="grid grid-cols-2 gap-1 text-[10px] text-slate-600 dark:text-slate-300">
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-emerald-600 inline-block"></i>Answered</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-purple-600 inline-block"></i>Marked</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-rose-200 border border-rose-300 inline-block"></i>Visited</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-slate-300 inline-block"></i>Not Visited</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        host.querySelectorAll('.cbt-opt').forEach(b => b.addEventListener('click', () => {
+          store.answers[q.id] = Number(b.dataset.oi); saveStore(); renderModuleCBT(modKey);
+        }));
+        host.querySelector('.cbt-flag').addEventListener('click', () => {
+          if (flagSet.has(q.id)) flagSet.delete(q.id); else flagSet.add(q.id);
+          saveStore(); renderModuleCBT(modKey);
+        });
+        host.querySelector('.cbt-clear').addEventListener('click', () => {
+          delete store.answers[q.id]; saveStore(); renderModuleCBT(modKey);
+        });
+        host.querySelector('.cbt-prev').addEventListener('click', () => {
+          if (idx > 0) { host.dataset.idx = String(idx - 1); renderModuleCBT(modKey); }
+        });
+        host.querySelector('.cbt-next').addEventListener('click', () => {
+          if (idx < qs.length - 1) { host.dataset.idx = String(idx + 1); renderModuleCBT(modKey); }
+        });
+        host.querySelectorAll('.cbt-pal').forEach(b => b.addEventListener('click', () => {
+          host.dataset.idx = b.dataset.pi; renderModuleCBT(modKey);
+        }));
+        host.querySelector('.cbt-neg').addEventListener('change', e => {
+          host.dataset.neg = e.target.checked ? '1' : '0'; renderModuleCBT(modKey);
+        });
+        host.querySelector('.cbt-reset-mod').addEventListener('click', () => {
+          qs.forEach(item => { delete store.answers[item.id]; flagSet.delete(item.id); });
+          host.dataset.idx = '0'; saveStore(); renderModuleCBT(modKey);
+        });
+      }
+
+      Object.keys(qBank).forEach(renderModuleCBT);
+
+      // Tab 6: Grand CBT Mock Test & Mastery Dashboard
+      const all60 = Object.entries(qBank).flatMap(([mk, list]) => list.map(q => ({ ...q, mk })));
+      let gFlagOnly = false;
+      let gIdx = 0;
+
+      let gSeconds = 45 * 60;
+      let gTimer = null;
+      const gTimerEl = document.getElementById('grand-timer');
+      const gTimerBtn = document.getElementById('grand-timer-btn');
+      function updateTimerText() {
+        const m = String(Math.floor(gSeconds / 60)).padStart(2, '0');
+        const s = String(gSeconds % 60).padStart(2, '0');
+        gTimerEl.textContent = `${m}:${s}`;
+      }
+      gTimerBtn.addEventListener('click', () => {
+        if (gTimer) { clearInterval(gTimer); gTimer = null; gTimerBtn.textContent = 'Resume Timer'; }
+        else {
+          gTimer = setInterval(() => {
+            if (gSeconds > 0) { gSeconds--; updateTimerText(); }
+            else { clearInterval(gTimer); gTimer = null; gTimerBtn.textContent = 'Time Up!'; }
+          }, 1000);
+          gTimerBtn.textContent = 'Pause Timer';
+        }
+      });
+      document.getElementById('grand-timer-reset').addEventListener('click', () => {
+        clearInterval(gTimer); gTimer = null; gSeconds = 45 * 60; updateTimerText(); gTimerBtn.textContent = 'Start Timer';
+      });
+
+      function renderGrandCBT() {
+        const modF = document.getElementById('grand-mod-filter').value;
+        const diffF = document.getElementById('grand-diff-filter').value;
+        const useNeg = document.getElementById('grand-neg-toggle').checked;
+
+        document.getElementById('mastery-grid').innerHTML = Object.keys(qBank).map(mk => {
+          const list = qBank[mk];
+          const ok = list.filter(x => store.answers[x.id] !== undefined && Number(store.answers[x.id]) === x.a).length;
+          const pct = Math.round((ok / list.length) * 100);
+          return `
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold truncate">${modMeta[mk].short}</div>
+              <div class="text-[11px] font-extrabold text-amber-700 dark:text-amber-300 mt-0.5">${ok}/${list.length} (${pct}%)</div>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 mt-1 overflow-hidden"><div class="h-full bg-emerald-600" style="width:${pct}%"></div></div>
+            </div>`;
+        }).join('');
+
+        let attempted = 0, correct = 0, wrong = 0;
+        all60.forEach(item => {
+          if (store.answers[item.id] !== undefined) {
+            attempted++;
+            if (Number(store.answers[item.id]) === item.a) correct++; else wrong++;
+          }
+        });
+        const unatt = all60.length - attempted;
+        const net = (correct - (useNeg ? wrong * 0.25 : 0)).toFixed(2);
+        const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+        document.getElementById('grand-scorecard').innerHTML = `
+          <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[10px] text-slate-500 font-bold">Attempted</div><div class="text-base font-extrabold">${attempted}/60</div></div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40"><div class="text-[10px] text-emerald-700 font-bold">Correct</div><div class="text-base font-extrabold text-emerald-700">${correct}</div></div>
+          <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40"><div class="text-[10px] text-rose-700 font-bold">Wrong</div><div class="text-base font-extrabold text-rose-700">${wrong}</div></div>
+          <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[10px] text-slate-500 font-bold">Unattempted</div><div class="text-base font-extrabold">${unatt}</div></div>
+          <div class="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40"><div class="text-[10px] text-indigo-700 font-bold">Net Score</div><div class="text-base font-extrabold text-indigo-700">${net}</div></div>
+          <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40"><div class="text-[10px] text-amber-700 font-bold">Accuracy</div><div class="text-base font-extrabold text-amber-700">${acc}%</div></div>`;
+
+        document.getElementById('grand-flag-filter').textContent = `🚩 Flagged Only (${flagSet.size})`;
+
+        const filtered = all60.filter(x =>
+          (modF === 'all' || x.mk === modF) &&
+          (diffF === 'all' || x.d === diffF) &&
+          (!gFlagOnly || flagSet.has(x.id))
+        );
+        const host = document.getElementById('grand-cbt-host');
+        if (!filtered.length) {
+          host.innerHTML = '<div class="p-6 text-center text-xs text-slate-500 border border-dashed rounded-xl">No questions match this filter.</div>';
+          return;
+        }
+        if (gIdx >= filtered.length) gIdx = 0;
+        const q = filtered[gIdx];
+        const chosen = store.answers[q.id] !== undefined ? Number(store.answers[q.id]) : null;
+        const isFlagged = flagSet.has(q.id);
+
+        host.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold">${modMeta[q.mk].name} • Q${gIdx + 1} of ${filtered.length}</span>
+                <span class="px-2 py-0.5 rounded font-bold text-[10px] ${q.d==='Easy'?'bg-emerald-100 text-emerald-900':q.d==='Medium'?'bg-amber-100 text-amber-900':'bg-rose-100 text-rose-900'}">${q.d}</span>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm font-bold">${q.q}</div>
+              <div class="space-y-2">
+                ${q.o.map((opt, oi) => {
+                  let cls = 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 hover:border-amber-500';
+                  if (chosen !== null) {
+                    if (oi === q.a) cls = 'border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/40 font-bold text-emerald-950 dark:text-emerald-200';
+                    else if (oi === chosen) cls = 'border-2 border-rose-600 bg-rose-50 dark:bg-rose-900/40 font-bold text-rose-950 dark:text-rose-200';
+                  }
+                  return `<button type="button" class="g-opt w-full text-left px-3.5 py-2.5 rounded-xl border text-xs transition ${cls}" data-oi="${oi}"><span class="font-extrabold mr-1.5">${String.fromCharCode(65 + oi)}.</span>${opt}</button>`;
+                }).join('')}
+              </div>
+              ${chosen !== null ? `<div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs"><strong>${chosen === q.a ? '✅ Correct!' : '❌ Incorrect.'}</strong> ${q.e}</div>` : ''}
+              <div class="flex flex-wrap justify-between gap-2 pt-2">
+                <div class="flex gap-2">
+                  <button type="button" id="g-flag-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${isFlagged ? 'bg-purple-600 text-white' : 'bg-white dark:bg-slate-800 border-slate-300'}">${isFlagged ? '🚩 Marked' : 'Mark for Review'}</button>
+                  <button type="button" id="g-clear-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">Clear</button>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" id="g-prev-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">← Prev</button>
+                  <button type="button" id="g-next-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-800 text-white">Next →</button>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 max-h-[340px] overflow-y-auto">
+              <div class="text-xs font-extrabold mb-2">Grand Palette (${filtered.length})</div>
+              <div class="grid grid-cols-6 gap-1.5">
+                ${filtered.map((item, pi) => {
+                  const ans = store.answers[item.id] !== undefined;
+                  const flg = flagSet.has(item.id);
+                  let pcls = 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200';
+                  if (ans && flg) pcls = 'bg-purple-700 text-white ring-2 ring-emerald-400';
+                  else if (flg) pcls = 'bg-purple-600 text-white';
+                  else if (ans) pcls = 'bg-emerald-600 text-white';
+                  if (pi === gIdx) pcls += ' ring-2 ring-offset-1 ring-amber-500';
+                  return `<button type="button" class="g-pal h-7 rounded text-[10px] font-bold ${pcls}" data-pi="${pi}">${pi + 1}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>`;
+
+        host.querySelectorAll('.g-opt').forEach(b => b.addEventListener('click', () => {
+          store.answers[q.id] = Number(b.dataset.oi); saveStore(); renderModuleCBT(q.mk); renderGrandCBT();
+        }));
+        document.getElementById('g-flag-btn').addEventListener('click', () => {
+          if (flagSet.has(q.id)) flagSet.delete(q.id); else flagSet.add(q.id);
+          saveStore(); renderModuleCBT(q.mk); renderGrandCBT();
+        });
+        document.getElementById('g-clear-btn').addEventListener('click', () => {
+          delete store.answers[q.id]; saveStore(); renderModuleCBT(q.mk); renderGrandCBT();
+        });
+        document.getElementById('g-prev-btn').addEventListener('click', () => { if (gIdx > 0) { gIdx--; renderGrandCBT(); } });
+        document.getElementById('g-next-btn').addEventListener('click', () => { if (gIdx < filtered.length - 1) { gIdx++; renderGrandCBT(); } });
+        host.querySelectorAll('.g-pal').forEach(b => b.addEventListener('click', () => { gIdx = Number(b.dataset.pi); renderGrandCBT(); }));
+      }
+
+      document.getElementById('grand-mod-filter').addEventListener('change', () => { gIdx = 0; renderGrandCBT(); });
+      document.getElementById('grand-diff-filter').addEventListener('change', () => { gIdx = 0; renderGrandCBT(); });
+      document.getElementById('grand-neg-toggle').addEventListener('change', renderGrandCBT);
+      document.getElementById('grand-flag-filter').addEventListener('click', () => { gFlagOnly = !gFlagOnly; gIdx = 0; renderGrandCBT(); });
+      document.getElementById('grand-reset-all').addEventListener('click', () => {
+        store.answers = {}; flagSet.clear(); visitSet.clear(); gIdx = 0; saveStore();
+        Object.keys(qBank).forEach(renderModuleCBT); renderGrandCBT();
+      });
+
+      renderGrandCBT();
+
+      // ================= TAB 8: OFFICIAL PYQ MOCK (79 Qs, 2021–2026) =================
+      const pyq79 = [
+        { id:1, y:'2026', v:true, q:'What demands did the British Indian Association make to the British Parliament in 1853 AD on the occasion of the renewal of the Charter Act?\n(a) Legislature, Executive and Judiciary should have separate jurisdictions.\n(b) Salaries of high-ranking officials should be reduced.\n(c) A new legislature should be formed and Indians represented in it.\n(d) Salt, excise and stamp duty should be abolished.', o:['Only (a) and (d)','(a), (b) and (d)','(a), (b) and (c)','None of the above'], a:1, e:'British Indian Association (1851) petitioned in 1853 for separation of powers, reduced official salaries, and abolition of salt/excise/stamp duties.' },
+        { id:2, y:'2026', v:true, q:'Which provisions were included in the August Resolution of 1940 AD?\n(a) After WWII, assistance to establish a fully responsible governance on colonial freedom lines.\n(b) Some Indian representatives included in the Governor-General’s Executive Council.', o:['(a) correct, (b) incorrect','(b) correct, (a) incorrect','Both provisions are correct','Both provisions are incorrect'], a:2, e:'Lord Linlithgow’s August Offer (1940) promised Dominion status after the war and expanded the Viceroy’s Executive Council.' },
+        { id:3, y:'2026', v:true, q:'Which statements apply to Adilshah’s Wazir Hemu?\n(a) Adilshah gave Hemu the title of Vikramjit.\n(b) Hemu started his career as a Market Superintendent.\n(c) Hemu had not lost a single battle out of 22 battles.\n(d) Hemu defeated Akbar in the second battle of Panipat.', o:['Only (a), (b) and (c)','Only (a), (c) and (d)','Only (a) and (c)','Only (a), (b) and (d)'], a:0, e:'Akbar’s forces under Bairam Khan defeated Hemu at the 2nd Battle of Panipat (1556), so (d) is false.' },
+        { id:4, y:'2026', v:true, q:'Who among the following was arrested in the Bhusawal Bomb Case?', o:['Sadashiv Malkapurkar','Vishwanath Vaishampayan','Bapusaheb Sahastrabuddhe','Gajanan Potdar'], a:0, e:'Sadashiv Malkapurkar (associate of Bhagat Singh/HSRA) was arrested in the 1929 Bhusawal Bomb Case.' },
+        { id:5, y:'2026', v:false, q:'________, a Sanskrit scholar and staunch social reformer, resigned from government service in 1864 to devote himself to social reforms.', o:['M.G. Ranade','Vishnushastri Pandit','Balshastri Jambhekar','K.T. Telang'], a:1, e:'Unverified Key: Vishnushastri Pandit resigned in 1864 to lead widow remarriage reform and edited Induprakash.' },
+        { id:6, y:'2026', v:false, q:'What are the Three Special Practices included in the practice of Sufism?', o:['Mujahada, Wasl, Fana','Zikr, Murakabah, Tawajjuh','Fana, Zikr, Mujahada','Mujahada, Zikr, Murakabah'], a:1, e:'Unverified Key: Zikr, Murakabah, and Tawajjuh are highlighted as key Sufi practices.' },
+        { id:7, y:'2026', v:false, q:'Name the reformer: (a) Practised what he preached; (b) Staunch supporter of women’s education; (c) Opposed child marriage, married his children late; (d) Consented to his widowed daughter’s remarriage.', o:['Justice K.T. Telang','R.G. Bhandarkar','V.A. Modak','Justice M.G. Ranade'], a:1, e:'Unverified Key: Dr. R.G. Bhandarkar famously arranged his widowed daughter’s remarriage.' },
+        { id:8, y:'2026', v:false, q:'Match: (a) Ziauddin Barani (b) Khwaja Abu Malik Isami (c) Ibn Battuta (d) Ahmad Yadgar with (i) Fatuh-us-Salatin (ii) Kitab-ur-Rehla (iii) Tarikh-i-Salatin-i-Afghana (iv) Fatwa-e-Jahandari.', o:['(a)-iv, (b)-i, (c)-ii, (d)-iii','(a)-i, (b)-ii, (c)-iii, (d)-iv','(a)-ii, (b)-iii, (c)-iv, (d)-i','(a)-iii, (b)-iv, (c)-i, (d)-ii'], a:0, e:'Unverified Key: Barani → Fatwa-e-Jahandari; Isami → Fatuh-us-Salatin; Ibn Battuta → Kitab-ur-Rehla; Yadgar → Tarikh-i-Salatin-i-Afghana.' },
+        { id:9, y:'2026', v:false, q:'Match dynasties & kingdoms: (a) Maitrakas (b) Chahumanas (c) Gurjaras (d) Paramaras with (i) Valabhi (ii) Sakambhari (iii) Broach (iv) Dhara.', o:['(a)-i, (b)-ii, (c)-iii, (d)-iv','(a)-iv, (b)-iii, (c)-ii, (d)-i','(a)-iii, (b)-iv, (c)-ii, (d)-i','(a)-ii, (b)-i, (c)-iv, (d)-iii'], a:0, e:'Unverified Key: Maitrakas (Valabhi), Chahumanas (Sakambhari), Gurjaras (Broach), Paramaras (Dhara).' },
+        { id:10, y:'2026', v:false, q:'Village agricultural lands were jointly held by village communities responsible for land revenue payment. What was this system?', o:['Zamindari','Mahalwari','Patwari','Ryotwari'], a:1, e:'Unverified Key: Mahalwari settled land revenue with the village estate (mahal) as a whole.' },
+        { id:11, y:'2025', v:true, q:'The book "Jatibhed Viveksar" was written by:', o:['Mahatma Jyotiba Phule','Tukaram Tatya Padval','Vitthal Ramji Shinde','Bhaurao Paigonda Patil'], a:1, e:'Tukaram Tatya Padval wrote Jatibhed Viveksar (1861), later reprinted by Mahatma Phule.' },
+        { id:12, y:'2025', v:false, q:'Who were the PMs of India and China while accepting the Panchashil Principles?\nA. Pandit Nehru & Zhou Enlai  B. Nehru & Sun Yat-sen  C. Indira Gandhi & Mao  D. Nehru & Mao', o:['A and B','C and A','C and D','Only A'], a:3, e:'Unverified Key: Signed in April 1954 between PM Jawaharlal Nehru and Chinese Premier Zhou Enlai.' },
+        { id:13, y:'2025', v:false, q:'The book "Vidhava Vapan Anachar" was written by:', o:['Vyankatesh Rango Katti','Vishnushastri Pandit','Balshastri Jambhekar','Gopal Ganesh Agarkar'], a:1, e:'Unverified Key: Vishnushastri Pandit championed widow rights and wrote against forced tonsure (vapan).' },
+        { id:14, y:'2025', v:false, q:'On 11th April 1942, a resolution was passed by the Congress Working Committee rejecting:', o:['Cripps Proposal','Aligarh Scheme','Curzon Plan','Latif’s Scheme'], a:0, e:'Unverified Key: CWC rejected the Cripps Mission proposals in April 1942.' },
+        { id:15, y:'2025', v:false, q:'To appease moderates and win over Muslims, the British introduced ________ through the Indian Councils Act, 1909.', o:['Morley–Minto Reforms','Montagu–Chelmsford Reforms','Indian Educational Reforms','Indian Civil Service Reforms'], a:0, e:'Unverified Key: The 1909 Act is known as the Morley–Minto Reforms.' },
+        { id:16, y:'2025', v:false, q:'Social reformer Wamanrao Madhavrao Kolhatkar hailed from:', o:['Vidarbha','Marathwada','Pune','Kolhapur'], a:0, e:'Unverified Key: W.M. Kolhatkar was a noted social reformer from Vidarbha (Amravati).' },
+        { id:17, y:'2025', v:false, q:'Match Kings & Dynasties: A. Aparajita B. Aditya-I C. Vijayalaya D. Bhoja-I with I. Pallava II. Chola III. Founder of Chola IV. Gurjara.', o:['A-II, B-III, C-I, D-IV','A-I, B-II, C-III, D-IV','A-IV, B-III, C-II, D-I','A-I, B-II, C-IV, D-III'], a:1, e:'Unverified Key: Aparajita (Pallava), Aditya-I (Chola), Vijayalaya (Founder of Chola), Bhoja-I (Gurjara-Pratihara).' },
+        { id:18, y:'2025', v:false, q:'About Krishnadevaraya:\na. Wrote Amuktamalyada.\nb. Titles Andhra Bhoja, Abhinava Bhoja.\nc. Peddana was in his court.\nd. Belonged to Sangama dynasty.', o:['Only a and b','Only b and c','Only a, b and c','Only b, c and d'], a:2, e:'Unverified Key: He belonged to the Tuluva dynasty, not Sangama; hence (d) is incorrect.' },
+        { id:19, y:'2025', v:false, q:'To become a member of ________, a person had to eat bread prepared by Christians and drink water at the hands of Muslims.', o:['Brahmo Samaj','Arya Samaj','Prarthana Samaj','Satyashodhak Samaj'], a:2, e:'Unverified Key: Attributed to early radical anti-caste initiation rites in Bombay reform circles.' },
+        { id:20, y:'2025', v:false, q:'Match Mughal Judicial Punishments: a. Hadd b. Tazir c. Qisas d. Tashir with i. Tit for Tat ii. Defamation iii. Warning/banishment iv. Death/amputation.', o:['a-iii, b-i, c-iv, d-ii','a-ii, b-iii, c-i, d-iv','a-iv, b-iii, c-i, d-ii','a-iii, b-i, c-ii, d-iv'], a:2, e:'Unverified Key: Hadd (death/amputation), Tazir (warning/banishment), Qisas (tit for tat), Tashir (public disgrace).' },
+        { id:21, y:'2025', v:false, q:'Which book combined four famous speeches delivered by Barrister Chittaranjan Das in 1917?', o:['Indians of India','India for Indians','India and Indians','Indians for India'], a:1, e:'Unverified Key: "India for Indians" was compiled from C.R. Das’s 1917 speeches.' },
+        { id:22, y:'2025', v:false, q:'Who was the Lieutenant General who played a guiding role in the merger of Hyderabad State (Operation Polo)?', o:['K.M. Cariappa','Rajendra Singh','S.M. Srinagesh','Sir Robert Lockhart'], a:1, e:'Unverified Key: Lt. Gen. Rajendrasinhji (Southern Command) oversaw Operation Polo (1948).' },
+        { id:23, y:'2025', v:false, q:'Mughal Emperor Akbar bestowed the title "Khan-e-Khanan" in 1584 AD to:', o:['Abul Fazal','Miya Tansen','Abdul Rahim','Hakim Humam'], a:2, e:'Unverified Key: Abdul Rahim (son of Bairam Khan) received the title Khan-e-Khanan.' },
+        { id:24, y:'2025', v:false, q:'In 1877, "The Great Delhi Darbar" was held. Who described it as "An Indian Parliament"?', o:['M.G. Ranade','K.T. Telang','S.H. Chiplunkar','G.V. Joshi'], a:3, e:'Unverified Key: Ganesh Vasudev Joshi (Sarvajanik Kaka) attended in khadi and called it an Indian Parliament.' },
+        { id:25, y:'2025', v:false, q:'Who set up the separate department called "Diwan-i-amir-i-kohi"?', o:['Alauddin Khalji','Muhammad bin Tughlaq','Balban','Firoz Shah Tughlaq'], a:1, e:'Unverified Key: Muhammad bin Tughlaq created Diwan-i-amir-i-kohi to improve agriculture.' },
+        { id:26, y:'2024', v:false, q:'Who founded the "Tilak School of Politics"?', o:['Bipin Chandra Pal','Shripad Amrut Dange','Lala Lajpat Rai','Aurobindo Ghosh'], a:2, e:'Unverified Key: Lala Lajpat Rai founded the Tilak School of Politics in Lahore.' },
+        { id:27, y:'2024', v:false, q:'Who gave a personal sum of Rs. 25,000 to the Elphinstone Fund?', o:['Balshastri Jambhekar','Ramkrishna Bhandarkar','Nana Jagannath Shankarseth','Waman Aabaji Modak'], a:2, e:'Unverified Key: Nana Jagannath Shankarseth contributed generously to the Elphinstone Fund.' },
+        { id:28, y:'2024', v:false, q:'Who was the prominent participant in the Satyagraha at Dharasana (Civil Disobedience Movement)?', o:['Kamaladevi Chattopadhyaya','Ambika Chakrawarti','Kasturba Gandhi','Sarojini Naidu'], a:3, e:'Unverified Key: Sarojini Naidu led the Dharasana Salt Works raid in May 1930.' },
+        { id:29, y:'2024', v:false, q:'Who was the leader in the uprising of 1857 in Kanpur?', o:['Tatya Tope','Azimullah','Nana Saheb','Maulavi Ahmadullah'], a:2, e:'Unverified Key: Nana Saheb (Dhondu Pant) led the 1857 revolt at Kanpur.' },
+        { id:30, y:'2024', v:false, q:'Simuka was the founder of the ________ dynasty.', o:['Satavahana','Sunga','Kanva','Saka'], a:0, e:'Unverified Key: Simuka established the Satavahana dynasty in the Deccan.' },
+        { id:31, y:'2024', v:false, q:'Who was the main female collaborator with Mahatma Gandhi in the Ahmedabad mill workers’ struggle?', o:['Sarojini Naidu','Anusaya Sarabhai','Kasturba Gandhi','Aruna Asaf Ali'], a:1, e:'Unverified Key: Anusaya Sarabhai led the Ahmedabad Textile Labour Association alongside Gandhi.' },
+        { id:32, y:'2024', v:false, q:'Identify the WRONG pair(s):\n(a) Abdul Samad - Famous painter\n(b) Takht-e-Taus - Peacock throne\n(c) Prince Azam Shah - Bahamani ruler\n(d) Bibi ka Maqbara - Memorial of Dilras Bano', o:['Only (c)','(a) and (d)','(b) and (d)','(c) and (d)'], a:0, e:'Unverified Key: Prince Azam Shah was a Mughal prince (son of Aurangzeb), not a Bahamani ruler.' },
+        { id:33, y:'2024', v:false, q:'Main principles of National Education Policy 1968 (Kothari Commission):\n(a) Compulsory & free education till age 14.\n(b) Higher position & pay for teachers.\n(c) At least 10% of GNI spent on education.', o:['Only (a) and (b)','Only (b) and (c)','Only (a) and (c)','All of the above'], a:0, e:'Unverified Key: Kothari Commission recommended 6% of GDP/national income, not 10%.' },
+        { id:34, y:'2024', v:false, q:'Which taxes were collected from Hindu and Muslim landlords respectively during Sultanate rule?', o:['Jizya and Shar','Jizya and Khams','Khiraj and Zakat','Khams and Zakat'], a:2, e:'Unverified Key: Khiraj (land tax on non-Muslims) and Zakat (religious tax on Muslims).' },
+        { id:35, y:'2024', v:false, q:'After the 1907 Surat Split, who remarked "National Congress collapsed at Surat, this is our victory"?', o:['Lord Curzon','Lokmanya Tilak','Lord Morley','Lord Minto'], a:3, e:'Unverified Key: Viceroy Lord Minto wrote this to Secretary of State Morley.' },
+        { id:36, y:'2024', v:false, q:'Abdul Razzaq, a Persian traveller, visited Vijayanagar during the reign of:', o:['Harihar','Krishnadevaraya','Devrai I','Devrai II'], a:3, e:'Unverified Key: Abdul Razzaq visited Vijayanagar in 1443 during Devaraya II’s reign.' },
+        { id:37, y:'2024', v:false, q:'Which objective was outlined in the Nehru Report (1928)?', o:['Achieving Dominion Status','Creation of Two Nations','Achieving Home Rule','Complete Independence'], a:0, e:'Unverified Key: The Nehru Report (1928) demanded Dominion Status for India.' },
+        { id:38, y:'2024', v:false, q:'Match Swadeshi extension centers: (a) Mumbai (b) Delhi (c) Punjab (d) Madras with (i) Chidambaram Pillai (ii) Lala Lajpat Rai (iii) Lokmanya Tilak (iv) Syed Haider Raza.', o:['(a)-iv, (b)-iii, (c)-ii, (d)-i','(a)-iii, (b)-iv, (c)-ii, (d)-i','(a)-iv, (b)-i, (c)-ii, (d)-iii','(a)-i, (b)-ii, (c)-iv, (d)-iii'], a:1, e:'Unverified Key: Mumbai → Tilak; Delhi → Syed Haider Raza; Punjab → Lala Lajpat Rai; Madras → Chidambaram Pillai.' },
+        { id:39, y:'2023', v:false, q:'Who was included in Pandita Ramabai’s advisory board for Sharada Sadan?\ni. Justice M.G. Ranade  ii. Dr. R.G. Bhandarkar  iii. Justice K.T. Telang  iv. Bapu Hari Shinde', o:['i and ii only','ii and iii only','i and iv only','i, ii and iii only'], a:3, e:'Unverified Key: Ranade, Bhandarkar, and Telang were prominent members of Ramabai’s advisory board.' },
+        { id:40, y:'2023', v:false, q:'In 1918 AD, who advised Mumbai workers to establish the organization "People’s Union"?', o:['Rajarshi Shahu Maharaj','Dr. Babasaheb Ambedkar','Narayan Meghaji Lokhande','Bhai Madhavrao Bagal'], a:0, e:'Unverified Key: Rajarshi Shahu Maharaj advised Bombay workers to organize the People’s Union in 1918.' },
+        { id:41, y:'2023', v:false, q:'Who defended against Chiplunkar’s attack on Mahatma Jyotirao Phule through his newspaper (beginning of non-Brahmin journalism)?', o:['Narayan Meghaji Lokhande','Bhau Daji Lad','Tukaram Tatya Padval','Krishnaji Bhalekar'], a:3, e:'Unverified Key: Krishnarao Bhalekar defended Phule in Deenbandhu against Vishnushastri Chiplunkar.' },
+        { id:42, y:'2023', v:false, q:'The ancient drama "Malavikagnimitra" throws light on the matrimonial link between which two royal families?', o:['Shunga & Vidarbha (Yadnyasen)','Gupta & Vakataka','Shaka & Satavahana','Chalukya & Vardhana'], a:0, e:'Unverified Key: Kalidasa’s Malavikagnimitra depicts Agnimitra (Shunga) and Malavika (Vidarbha).' },
+        { id:43, y:'2023', v:false, q:'What was the medium of trade exchange during the Vedic period?\ni. Nishka  ii. Krusnal  iii. Shatman  iv. Gan  v. Shreni', o:['i, ii and iii','ii, iii and iv','i, ii, iv and v','i, iii and v'], a:0, e:'Unverified Key: Nishka, Krusnal, and Shatman were used as metallic units of exchange.' },
+        { id:44, y:'2023', v:false, q:'According to Setu Madhavrao Pagadi, which saint renamed himself "Shaha Ramjan" after meeting Sufi saint Nizamuddin?', o:['Gorakhnath','Gahininath','Jalandharnath','Kanifnath'], a:3, e:'Unverified Key: Historical folklore notes Kanifnath / Shah Ramjan syncretic tradition.' },
+        { id:45, y:'2023', v:false, q:'Arrange chronologically: i. White paper  ii. Poona Pact  iii. Nehru Report  iv. Dharasana Satyagraha.', o:['iv, ii, iii, i','iv, i, ii, iii','iii, iv, ii, i','ii, iii, iv, i'], a:2, e:'Unverified Key: Nehru Report (1928) → Dharasana (1930) → Poona Pact (1932) → White Paper (1933).' },
+        { id:46, y:'2023', v:false, q:'Identify him: (a) Education in MH; (b) Textbooks; (c) Wrote "Shunyalabdhi" on Maths/Science in Marathi; (d) Biography by Keshavrao Bhavalkar.', o:['Dadoba Pandurang','Atmaram Pandurang','Balshastri Jambhekar','Gopal Hari Deshmukh'], a:2, e:'Unverified Key: Balshastri Jambhekar wrote Shunyalabdhi (zero/calculus treatise) in Marathi.' },
+        { id:47, y:'2023', v:false, q:'Arrange chronologically: a. Pune Sarvajanik Sabha  b. Bombay Presidency Assoc.  c. Madras Mahajan Sabha  d. Indian Association.', o:['b, a, d, c','a, d, c, b','c, d, b, a','d, b, a, c'], a:1, e:'Unverified Key: Pune Sarvajanik Sabha (1870) → Indian Assoc. (1876) → Madras Mahajan Sabha (1884) → Bombay Presidency Assoc. (1885).' },
+        { id:48, y:'2023', v:false, q:'Which decision was taken by the Sabarmati Treaty (1926)?', o:['Competitive co-operative party should be established','Students should not be involved in politics','No discrimination among lower-caste workers','Committee of Motilal Nehru and Jayakar'], a:0, e:'Unverified Key: Sabarmati Pact (1926) concerned forming the Responsive/Competitive Cooperation Party within Swarajists.' },
+        { id:49, y:'2023', v:false, q:'In 1934 AD, which region witnessed the establishment of "Karshak Sangham" as a peasant organization?', o:['Andhra Pradesh','Tamil Nadu','Kerala','Bengal'], a:2, e:'Unverified Key: Karshak Sangham was organized by peasants in Malabar/Kerala in 1934.' },
+        { id:50, y:'2023', v:false, q:'Who remarked about the Dandi Yatra as "Rama’s Historical March to Lanka"?', o:['Motilal Nehru & D.J. Tendulkar','P.C. Ray & D.P. Mishra','Shankarrao Dev & G.V. Ketkar','Appasaheb Patwardhan & Suhasini Nambiyar'], a:0, e:'Unverified Key: Motilal Nehru compared Gandhi’s Dandi March to Lord Rama’s march to Lanka.' },
+        { id:51, y:'2023', v:false, q:'Whose policies: (i) Religion separated from politics; (ii) Opposed forced Sati; (iii) Discouraged child marriage; (iv) Final say on social law.', o:['Babur','Humayun','Akbar','Aurangzeb'], a:2, e:'Unverified Key: Akbar promoted Sulh-i-Kul and social reforms including restrictions on Sati and child marriage.' },
+        { id:52, y:'2023', v:false, q:'Bhils in Khandesh protested against British rule because:\ni. Inspired by North India uprising.\nii. Bhagoji Naik & Kazising Naik joined 1857 revolt.\niii. Burnt treasuries and post offices.', o:['i and ii','ii and iii','i and iii','All of the above'], a:3, e:'Unverified Key: All three statements accurately describe the 1857 Bhil revolt in Khandesh.' },
+        { id:53, y:'2023', v:false, q:'In which newspapers did Annie Besant present her Home Rule Movement thoughts?\na. New India  b. Commonweal  c. Bombay Gazette  d. Telegraph', o:['a and b only','b and c only','a and d only','a, b and c only'], a:0, e:'Unverified Key: Annie Besant edited New India (daily) and Commonweal (weekly).' },
+        { id:54, y:'2022', v:false, q:'Research was done at ________ with reference to Middle Age and Copper Age human settlements in Maharashtra.', o:['Patne (Jalgaon)','Hatkhamba (Ratnagiri)','Inamgaon (Pune)','All of the above'], a:3, e:'Unverified Key: Patne, Hatkhamba, and Inamgaon are key prehistoric/chalcolithic sites in Maharashtra.' },
+        { id:55, y:'2022', v:false, q:'Before All India States Peoples’ Congress, which organization was active in Kolhapur to raise people’s concerns?', o:['Lok Sabha','Rajya Sabha','Vidhan Sabha','Paropakarini Sabha'], a:0, e:'Unverified Key: Kolhapur Lok Sabha (Praja Parishad precursor) raised local grievances.' },
+        { id:56, y:'2022', v:false, q:'Pick out the odd person from the following:', o:['Dr. (Mrs.) Laura D’Souza','Sudhatai Joshi','Sane Guruji','Hirve Guruji'], a:2, e:'Unverified Key: Laura D’Souza, Sudhatai Joshi, and Hirve Guruji were directly linked with the Goa Liberation Movement.' },
+        { id:57, y:'2022', v:false, q:'Who was the President of the 1957 National Commission for Female Education?', o:['Anutai Wagh','Shantabai Dani','Durgabai Deshmukh','Durgabai Bhagwat'], a:2, e:'Unverified Key: Durgabai Deshmukh chaired the National Committee on Women’s Education (1958–59).' },
+        { id:58, y:'2022', v:false, q:'After Dr. Ambedkar’s passing, who from his followers joined Congress?\n(a) R.D. Bhandare  (b) Rajabhau Bhole  (c) Dadasaheb Rupwate  (d) Bapusaheb Rajbhoj', o:['Only (a), (c), (d)','Only (a), (b), (c)','Only (a), (b), (d)','(a), (b), (c), (d)'], a:3, e:'Unverified Key: All four noted leaders eventually joined the Indian National Congress.' },
+        { id:59, y:'2022', v:false, q:'Which two places in Mumbai had Salt Markets during British times?', o:['C.S.M.T. and Wadala','Bhendi Bazar and Wadala','Charni Road and Wadala','Panvel and Wadala'], a:0, e:'Unverified Key: Wadala and C.S.M.T. (earlier Bori Bunder/Victoria Terminus area) were key salt depots/markets.' },
+        { id:60, y:'2022', v:false, q:'Who established Manav Dharma Sabha (Surat) and Paramahansa Mandali (Bombay)?', o:['Atmaram Pandurang Tarkhadkar','Dadoba Pandurang Tarkhadkar','R.G. Bhandarkar','K.T. Telang'], a:1, e:'Unverified Key: Dadoba Pandurang Tarkhadkar founded both organizations.' },
+        { id:61, y:'2022', v:false, q:'Who wrote "Tahqiq-i-Hind" giving a detailed description of North India?', o:['Mahmud Ghazni','Al-Biruni','Ibn Battuta','Abdul Razzaq'], a:1, e:'Unverified Key: Al-Biruni authored Kitab-ul-Hind / Tahqiq-i-Hind.' },
+        { id:62, y:'2022', v:false, q:'Which of the following is a large Mesolithic site in Rajasthan?', o:['Bagor','Adamgarh','Pratapgarh','Chopni-Mando'], a:0, e:'Unverified Key: Bagor (Bhilwara, Rajasthan) is one of India’s largest Mesolithic sites.' },
+        { id:63, y:'2022', v:false, q:'Match Mahajanapada & King: (a) Kashi (b) Kosal (c) Magadha (d) Vatsa with (i) Bimbisara (ii) Ashwasena (iii) Udayan (iv) Prasenjit.', o:['(a)-iii, (b)-i, (c)-iv, (d)-ii','(a)-ii, (b)-iv, (c)-i, (d)-iii','(a)-i, (b)-iii, (c)-iv, (d)-ii','(a)-iv, (b)-iii, (c)-ii, (d)-i'], a:1, e:'Unverified Key: Kashi → Ashwasena; Kosal → Prasenjit; Magadha → Bimbisara; Vatsa → Udayan.' },
+        { id:64, y:'2022', v:false, q:'Which Act was sanctioned by British Parliament on 18th July, 1947?\n(a) Indian Partition Act  (b) Indian Independence Act  (c) Draft Constitution Act  (d) Constitutional Amendment Act', o:['Only (a) and (c)','Only (a) and (d)','Only (a)','Only (b)'], a:3, e:'Unverified Key: The Indian Independence Act received Royal Assent on 18 July 1947.' },
+        { id:65, y:'2022', v:false, q:'Where was the Hindustan Socialist Republican Association (HSRA) established in 1928?', o:['Mumbai & Nagpur','Kolkata & Delhi','Only Mumbai','Only Delhi (Feroz Shah Kotla)'], a:3, e:'Unverified Key: HSRA was founded at Feroz Shah Kotla, Delhi in 1928.' },
+        { id:66, y:'2022', v:false, q:'The British appointed Mir Jafar as the Nawab of ________ after the Battle of Plassey (1757).', o:['Madras','Bengal','Bihar','Orissa'], a:1, e:'Unverified Key: Mir Jafar became Nawab of Bengal after betraying Siraj-ud-Daulah.' },
+        { id:67, y:'2022', v:false, q:'Who founded the Slave Dynasty (1206 to 1290)?', o:['Mahmud Ghazni & Qutb-ud-Din Aibak','Muhammad Ghori & Iltutmish','Only Mahmud Ghazni','Only Qutb-ud-Din Aibak'], a:3, e:'Unverified Key: Qutb-ud-Din Aibak founded the Slave (Mamluk) Dynasty in 1206.' },
+        { id:68, y:'2021', v:false, q:'On 1st May 1960, how many Districts and Talukas were in newly created Maharashtra State?\n(a) 26 Dist.  (b) 28 Dist.  (c) 239 Talukas  (d) 229 Talukas', o:['(a) and (c) correct','(b) and (d) correct','(d) and (a) correct','(c) and (b) correct'], a:2, e:'Unverified Key: Maharashtra started on 1 May 1960 with 26 districts and 229 talukas.' },
+        { id:69, y:'2021', v:false, q:'1st sentence: M.N. Roy was leader of Liberal Party.\n2nd sentence: M.N. Roy was leader of Radical Democratic Party.', o:['First sentence is correct','Second sentence is correct','Both sentences are correct','Both sentences are incorrect'], a:1, e:'Unverified Key: M.N. Roy founded the Radical Democratic Party in 1940.' },
+        { id:70, y:'2021', v:false, q:'Who founded the "Independence for India League" (1928)?', o:['Jawaharlal Nehru & Subhash Chandra Bose','V.D. Savarkar','B.S. Moonje & M.R. Jayakar','B.S. Moonje & Shamaprasad Mukherjee'], a:0, e:'Unverified Key: Nehru and Bose formed it to push for Complete Independence (Purna Swaraj).' },
+        { id:71, y:'2021', v:false, q:'Match: (a) V.R. Shinde (b) Dadoba Pandurang (c) G.H. Deshmukh (d) Jyotirao Phule with (i) Ishara (ii) Dharmavivechan (iii) Bharatiya Asprushyatecha Prashna (iv) Jatibhed.', o:['(a)-ii, (b)-i, (c)-iii, (d)-iv','(a)-i, (b)-iv, (c)-ii, (d)-iii','(a)-iv, (b)-iii, (c)-i, (d)-ii','(a)-iii, (b)-ii, (c)-iv, (d)-i'], a:3, e:'Unverified Key: Shinde → Bharatiya Asprushyatecha Prashna; Dadoba → Dharmavivechan; Deshmukh → Jatibhed; Phule → Ishara.' },
+        { id:72, y:'2021', v:false, q:'Match: (a) V.R. Shinde (b) Khasesaheb Pawar (c) Dinkarrao Javalkar (d) Shripatrao Shinde with (i) Valve Taluka Shetkari Parishad (ii) 4th Mumbai Prantik Brahmanetar Party (iii) Tej (iv) Vijayi Maratha.', o:['(a)-i, (b)-ii, (c)-iii, (d)-iv','(a)-iv, (b)-iii, (c)-ii, (d)-i','(a)-ii, (b)-iv, (c)-i, (d)-iii','(a)-iii, (b)-i, (c)-iv, (d)-ii'], a:0, e:'Unverified Key: Direct match: Shinde (i), Pawar (ii), Javalkar (Tej), Shripatrao Shinde (Vijayi Maratha).' },
+        { id:73, y:'2021', v:false, q:'Match Mughal Women: (a) Gulbadan Begam (b) Salima Sultana (c) Jahanara Begam (d) Zeb-un-Nisa with (i) Calligraphy (ii) Educated in Persian (iii) Humayunnamah (iv) Poems in Persian.', o:['(a)-iii, (b)-ii, (c)-i, (d)-iv','(a)-ii, (b)-i, (c)-iv, (d)-iii','(a)-iii, (b)-iv, (c)-ii, (d)-i','(a)-iv, (b)-iii, (c)-i, (d)-ii'], a:0, e:'Unverified Key: Gulbadan → Humayunnamah; Salima → Persian scholar; Jahanara → Calligraphy; Zeb-un-Nisa → Persian poetry.' },
+        { id:74, y:'2021', v:false, q:'Identify the odd title word:', o:['Vithobachi Shikwan','Kulkarni Leelamrut','Shetaji Pratap','Shetkaryacha Asud'], a:3, e:'Unverified Key: Shetkaryacha Asud is by Mahatma Phule; the others are by Mukundrao Patil (Satyashodhak writer).' },
+        { id:75, y:'2021', v:false, q:'Justice Ranade welcomed the Deccan Agriculturists’ Relief Act (1879) because:\n(a) Protect farmers from moneylenders.\n(b) Relieve farmers of debt burden.', o:['(a) only','(b) only','(a) and (b)','No statement is correct'], a:2, e:'Unverified Key: Both (a) and (b) reflect Ranade’s support for protecting Deccan peasants.' },
+        { id: 76, y:'2021', v:false, q:'Who was the head of the "Swadeshi Vastu Pracharini Sabha"?', o:['Mahatma Gandhi','Lokmanya Tilak','Justice M.G. Ranade','Dr. Munje'], a:1, e:'Unverified Key: Lokmanya Tilak headed Swadeshi Vastu Pracharini Sabha to promote Swadeshi goods.' },
+        { id:77, y:'2021', v:false, q:'Match Andaman prisoners from MH with residence: (a) Adhuria (b) Pandu Bhorji (c) Dharma Subhan (d) Dhondi Birbal with (i) Nagar (ii) Khandesh Yaval (iii) Nashik (iv) Pandharpur.', o:['(a)-ii, (b)-iv, (c)-i, (d)-iii','(a)-ii, (b)-i, (c)-iv, (d)-iii','(a)-iv, (b)-iii, (c)-ii, (d)-i','(a)-iii, (b)-ii, (c)-iv, (d)-i'], a:0, e:'Unverified Key: Matches Adhuria (Yaval), Pandu Bhorji (Pandharpur), Dharma Subhan (Nagar), Dhondi Birbal (Nashik).' },
+        { id:78, y:'2021', v:false, q:'Dinshaw Wacha’s letter to Dadabhai Naoroji (18 Nov 1899) conveyed Congress failure:\n(a) Consistent lay-off in work.\n(b) Politics as leisure activity.\n(c) We only bark do not bite.\n(d) Only way is revolutionary way.', o:['(a) and (c) correct','(b) and (d) correct','(c), (b) and (a) correct','(d) only correct'], a:2, e:'Unverified Key: Moderates like Wacha critiqued apathy/leisure attitude, NOT advocating revolution (d).' },
+        { id:79, y:'2021', v:false, q:'When was the Communist Party of India (Marxist) [CPI-M] formed?', o:['1956','1986','1946','1964'], a:3, e:'Unverified Key: CPI(M) split from CPI in 1964.' }
+      ];
+
+      const PYQ_KEY = 'mpsc_history_pyq79_v1';
+      let pStore = { answers: {}, flags: [] };
+      try {
+        const raw = localStorage.getItem(PYQ_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          pStore = { answers: parsed.answers || {}, flags: Array.isArray(parsed.flags) ? parsed.flags : [] };
+        }
+      } catch (_) {}
+      const pFlagSet = new Set(pStore.flags);
+      function savePyqStore() {
+        try { localStorage.setItem(PYQ_KEY, JSON.stringify({ answers: pStore.answers, flags: Array.from(pFlagSet) })); } catch (_) {}
+      }
+
+      let pFlagOnly = false;
+      let pIdx = 0;
+      let pSeconds = 60 * 60;
+      let pTimer = null;
+      const pTimerEl = document.getElementById('pyq-timer');
+      const pTimerBtn = document.getElementById('pyq-timer-btn');
+      function updatePyqTimer() {
+        const m = String(Math.floor(pSeconds / 60)).padStart(2, '0');
+        const s = String(pSeconds % 60).padStart(2, '0');
+        pTimerEl.textContent = `${m}:${s}`;
+      }
+      pTimerBtn.addEventListener('click', () => {
+        if (pTimer) { clearInterval(pTimer); pTimer = null; pTimerBtn.textContent = 'Resume Timer'; }
+        else {
+          pTimer = setInterval(() => {
+            if (pSeconds > 0) { pSeconds--; updatePyqTimer(); }
+            else { clearInterval(pTimer); pTimer = null; pTimerBtn.textContent = 'Time Up!'; }
+          }, 1000);
+          pTimerBtn.textContent = 'Pause Timer';
+        }
+      });
+      document.getElementById('pyq-timer-reset').addEventListener('click', () => {
+        clearInterval(pTimer); pTimer = null; pSeconds = 60 * 60; updatePyqTimer(); pTimerBtn.textContent = 'Start Timer';
+      });
+
+      function renderPyqCBT() {
+        const yf = document.getElementById('pyq-year-filter').value;
+        const useNeg = document.getElementById('pyq-neg-toggle').checked;
+
+        let attempted = 0, correct = 0, wrong = 0;
+        pyq79.forEach(item => {
+          if (pStore.answers[item.id] !== undefined) {
+            attempted++;
+            if (Number(pStore.answers[item.id]) === item.a) correct++; else wrong++;
+          }
+        });
+        const unatt = pyq79.length - attempted;
+        const net = (correct - (useNeg ? wrong * 0.25 : 0)).toFixed(2);
+        const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+        document.getElementById('pyq-scorecard').innerHTML = `
+          <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[10px] text-slate-500 font-bold">Attempted</div><div class="text-base font-extrabold">${attempted}/79</div></div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40"><div class="text-[10px] text-emerald-700 font-bold">Correct</div><div class="text-base font-extrabold text-emerald-700">${correct}</div></div>
+          <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40"><div class="text-[10px] text-rose-700 font-bold">Wrong</div><div class="text-base font-extrabold text-rose-700">${wrong}</div></div>
+          <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[10px] text-slate-500 font-bold">Unattempted</div><div class="text-base font-extrabold">${unatt}</div></div>
+          <div class="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40"><div class="text-[10px] text-indigo-700 font-bold">Net Score</div><div class="text-base font-extrabold text-indigo-700">${net}</div></div>
+          <div class="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40"><div class="text-[10px] text-amber-700 font-bold">Accuracy</div><div class="text-base font-extrabold text-amber-700">${acc}%</div></div>`;
+
+        document.getElementById('pyq-flag-filter').textContent = `🚩 Flagged Only (${pFlagSet.size})`;
+
+        const filtered = pyq79.filter(x => (yf === 'all' || x.y === yf) && (!pFlagOnly || pFlagSet.has(x.id)));
+        const host = document.getElementById('pyq-cbt-host');
+        if (!filtered.length) {
+          host.innerHTML = '<div class="p-6 text-center text-xs text-slate-500 border border-dashed rounded-xl">No PYQs match this filter.</div>';
+          return;
+        }
+        if (pIdx >= filtered.length) pIdx = 0;
+        const q = filtered[pIdx];
+        const chosen = pStore.answers[q.id] !== undefined ? Number(pStore.answers[q.id]) : null;
+        const isFlagged = pFlagSet.has(q.id);
+
+        host.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold">PYQ Q${q.id} (${q.y}) • Item ${pIdx + 1} of ${filtered.length}</span>
+                <span class="px-2 py-0.5 rounded font-bold text-[10px] ${q.v ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200' : 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200'}">${q.v ? 'Verified Key' : 'Unverified Key'}</span>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm font-bold whitespace-pre-line leading-relaxed">${q.q}</div>
+              <div class="space-y-2">
+                ${q.o.map((opt, oi) => {
+                  let cls = 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 hover:border-rose-500';
+                  if (chosen !== null) {
+                    if (oi === q.a) cls = 'border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/40 font-bold text-emerald-950 dark:text-emerald-200';
+                    else if (oi === chosen) cls = 'border-2 border-rose-600 bg-rose-50 dark:bg-rose-900/40 font-bold text-rose-950 dark:text-rose-200';
+                  }
+                  return `<button type="button" class="p-opt w-full text-left px-3.5 py-2.5 rounded-xl border text-xs transition ${cls}" data-oi="${oi}"><span class="font-extrabold mr-1.5">(${oi + 1})</span>${opt}</button>`;
+                }).join('')}
+              </div>
+              ${chosen !== null ? `<div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-xs"><strong>${chosen === q.a ? '✅ Correct!' : '❌ Incorrect.'}</strong> ${q.e}</div>` : ''}
+              <div class="flex flex-wrap justify-between gap-2 pt-2">
+                <div class="flex gap-2">
+                  <button type="button" id="p-flag-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${isFlagged ? 'bg-purple-600 text-white' : 'bg-white dark:bg-slate-800 border-slate-300'}">${isFlagged ? '🚩 Marked' : 'Mark for Review'}</button>
+                  <button type="button" id="p-clear-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">Clear</button>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" id="p-prev-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">← Prev</button>
+                  <button type="button" id="p-next-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-700 text-white">Next →</button>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 max-h-[380px] overflow-y-auto">
+              <div class="text-xs font-extrabold mb-2">PYQ Palette (${filtered.length})</div>
+              <div class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5">
+                ${filtered.map((item, pi) => {
+                  const ans = pStore.answers[item.id] !== undefined;
+                  const flg = pFlagSet.has(item.id);
+                  let pcls = 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200';
+                  if (ans && flg) pcls = 'bg-purple-700 text-white ring-2 ring-emerald-400';
+                  else if (flg) pcls = 'bg-purple-600 text-white';
+                  else if (ans) pcls = 'bg-emerald-600 text-white';
+                  if (pi === pIdx) pcls += ' ring-2 ring-offset-1 ring-rose-500';
+                  return `<button type="button" class="p-pal h-7 rounded text-[10px] font-bold ${pcls}" data-pi="${pi}">${item.id}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>`;
+
+        host.querySelectorAll('.p-opt').forEach(b => b.addEventListener('click', () => {
+          pStore.answers[q.id] = Number(b.dataset.oi); savePyqStore(); renderPyqCBT();
+        }));
+        document.getElementById('p-flag-btn').addEventListener('click', () => {
+          if (pFlagSet.has(q.id)) pFlagSet.delete(q.id); else pFlagSet.add(q.id);
+          savePyqStore(); renderPyqCBT();
+        });
+        document.getElementById('p-clear-btn').addEventListener('click', () => {
+          delete pStore.answers[q.id]; savePyqStore(); renderPyqCBT();
+        });
+        document.getElementById('p-prev-btn').addEventListener('click', () => { if (pIdx > 0) { pIdx--; renderPyqCBT(); } });
+        document.getElementById('p-next-btn').addEventListener('click', () => { if (pIdx < filtered.length - 1) { pIdx++; renderPyqCBT(); } });
+        host.querySelectorAll('.p-pal').forEach(b => b.addEventListener('click', () => { pIdx = Number(b.dataset.pi); renderPyqCBT(); }));
+      }
+
+      document.getElementById('pyq-year-filter').addEventListener('change', () => { pIdx = 0; renderPyqCBT(); });
+      document.getElementById('pyq-neg-toggle').addEventListener('change', renderPyqCBT);
+      document.getElementById('pyq-flag-filter').addEventListener('click', () => { pFlagOnly = !pFlagOnly; pIdx = 0; renderPyqCBT(); });
+      document.getElementById('pyq-reset-all').addEventListener('click', () => {
+        pStore.answers = {}; pFlagSet.clear(); pIdx = 0; savePyqStore(); renderPyqCBT();
+      });
+
+      renderPyqCBT();
+    });
+  </script>
+</body>
+</html>

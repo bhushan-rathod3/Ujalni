@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPSC Group C Prelims: Visual Atlases</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f8fafc;--card:#fff;--ink:#0f172a;--soft:#475569;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#020617;--card:#0f172a;--ink:#f1f5f9;--soft:#94a3b8;--line:#334155}}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:#0f172a;color:#fff;padding:2rem 1rem}
+.wrap{max-width:52rem;margin:auto}
+h1{font-size:clamp(1.5rem,5vw,2.25rem);font-weight:800}
+header p{color:#cbd5e1}
+main{padding:1.5rem 1rem}
+a{display:block;background:var(--card);border:1px solid var(--line);border-left:.75rem solid var(--c);border-radius:.75rem;padding:1rem 1.25rem;margin-bottom:.75rem;color:inherit;text-decoration:none}
+a:hover,a:focus-visible{outline:2px solid var(--c)}
+a span{display:block;color:var(--soft);font-size:.875rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>MPSC Group C Prelims</h1><p>Choose a subject to revise.</p></div></header>
+<main class="wrap" id="list"></main>
+<script>
+// To add a subject: add one line here. [folder, title, description, colour]
+const subjects = [
+  ["indian-polity", "Indian Polity & Governance", "Visual atlas and revision notes", "#4f46e5"],
+  ["maharashtra-geography", "Maharashtra Geography", "Visual atlas with maps", "#059669"],
+  ["modern-history", "Modern History & Social Reformers", "Atlas of modern history and Maharashtra’s reformers", "#d97706"],
+];
+for (const [folder, title, text, colour] of subjects) {
+  const a = document.createElement("a");
+  a.href = folder + "/";
+  a.style.setProperty("--c", colour);
+  const b = document.createElement("strong"), s = document.createElement("span");
+  b.textContent = title; s.textContent = text;
+  a.append(b, s);
+  document.getElementById("list").append(a);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPSC Group C Prelims — Indian Polity &amp; Governance Visual Atlas &amp; Revision Notes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+    .interactive-node { cursor: pointer; transition: filter 0.18s ease, transform 0.18s ease; }
+    .interactive-node:hover { filter: brightness(1.06) drop-shadow(0 4px 6px rgba(15, 23, 42, 0.18)); }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; break-after: page; margin-bottom: 20px; }
+      .tab-panel:last-child { page-break-after: auto; break-after: auto; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; color: #0f172a !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Sticky Header & Navigation -->
+  <header class="bg-indigo-950 text-white shadow-lg sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="../" class="text-xs font-semibold text-white underline underline-offset-2">All subjects</a>
+          <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/40 rounded-full">MPSC Group C Prelims</span>
+          <span class="text-xs text-indigo-200">Phase 1: Days 1–10 Complete Coverage</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5">Indian Polity &amp; Governance Visual Atlas</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-800 hover:bg-indigo-700 border border-indigo-600/60 transition">
+          🌙 Dark Mode
+        </button>
+        <button type="button" onclick="window.print()" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 shadow transition">
+          🖨️ Print / Save as PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Tab Navigation -->
+    <nav class="bg-indigo-900/90 border-t border-indigo-800 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 py-1.5 min-w-max">
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-indigo-950 shadow-sm" data-target="tab-skeleton">
+          1. Skeleton (Days 1–3)
+        </button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-indigo-100 hover:bg-indigo-800" data-target="tab-rights">
+          2. Rights, DPSP &amp; Duties
+        </button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-indigo-100 hover:bg-indigo-800" data-target="tab-machinery">
+          3. Union vs. State
+        </button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-indigo-100 hover:bg-indigo-800" data-target="tab-local">
+          4. Panchayati Raj (MH)
+        </button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-indigo-100 hover:bg-indigo-800" data-target="tab-bodies">
+          5. Relations, Emergency &amp; Bodies
+        </button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-indigo-100 hover:bg-indigo-800" data-target="tab-quiz">
+          6. PYQ Traps &amp; Quiz (12)
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Print Cover Banner -->
+    <div class="hidden print:block border-b-2 border-indigo-900 pb-3 mb-4">
+      <h1 class="text-2xl font-extrabold text-indigo-950">MPSC Group C Prelims — Indian Polity &amp; Governance Visual Atlas</h1>
+      <p class="text-xs text-slate-600 mt-1">Aligned to 30-Day Study Plan (Phase 1: Days 1–10) • Articles 12–51A • Writs • Union vs. State • Maharashtra Panchayati Raj • Constitutional Bodies • 12 MCQs</p>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODULE 1: CONSTITUTIONAL SKELETON (DAYS 1–3)                            -->
+    <!-- ======================================================================= -->
+    <section id="tab-skeleton" class="tab-panel active space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Days 1 &amp; 3</span>
+            <h2 class="text-lg font-extrabold">Making of the Constitution &amp; Constituent Assembly</h2>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] font-semibold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 rounded-full">2 Yrs, 11 Mos, 18 Days</span>
+        </div>
+
+        <!-- Timeline Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">9 Dec 1946</div>
+            <div class="text-sm font-bold mt-1">First Meeting</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Interim President: <strong>Dr. Sachchidananda Sinha</strong> (French practice: oldest member). Muslim League boycotted.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">11 &amp; 13 Dec 1946</div>
+            <div class="text-sm font-bold mt-1">Permanent Chair &amp; Objective Res.</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">President: <strong>Dr. Rajendra Prasad</strong>. Legal Advisor: <strong>B.N. Rau</strong>. <strong>13 Dec:</strong> Nehru moved Objective Resolution (later Preamble).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400">29 Aug 1947</div>
+            <div class="text-sm font-bold mt-1">Drafting Committee (7 Members)</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Chair: <strong>Dr. B.R. Ambedkar</strong>. Others: Gopalswami Ayyangar, Alladi Krishnaswami Ayyar, K.M. Munshi, Saadulla, N. Madhava Rau, T.T. Krishnamachari.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800">
+            <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400">26 Nov 1949 → 26 Jan 1950</div>
+            <div class="text-sm font-bold mt-1">Adopted vs. Commenced</div>
+            <p class="text-xs text-slate-700 dark:text-slate-300 mt-1">Adopted on <strong>26 Nov 1949</strong> (Constitution Day). Full enforcement on <strong>26 Jan 1950</strong> (honoring 1930 Purna Swaraj Day).</p>
+          </div>
+        </div>
+
+        <!-- Major Committees Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-indigo-900 text-white">
+                <th class="p-2.5 border border-indigo-800">Major Committee</th>
+                <th class="p-2.5 border border-indigo-800">Chairman</th>
+                <th class="p-2.5 border border-indigo-800">Exam Trap / Mnemonic</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-2.5 font-semibold">Union Powers &amp; Union Constitution</td><td class="p-2.5">Jawaharlal Nehru</td><td class="p-2.5"><strong>All "Union"</strong> committees → Nehru</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2.5 font-semibold">Provincial Constitution &amp; Fundamental Rights</td><td class="p-2.5">Sardar Vallabhbhai Patel</td><td class="p-2.5"><strong>"States/Provincial" + Rights</strong> → Patel</td></tr>
+              <tr><td class="p-2.5 font-semibold">Rules of Procedure &amp; Steering Committee</td><td class="p-2.5">Dr. Rajendra Prasad</td><td class="p-2.5">Assembly President runs the rules</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2.5 font-semibold">Drafting Committee</td><td class="p-2.5">Dr. B.R. Ambedkar</td><td class="p-2.5"><em>Trap:</em> B.N. Rau was Legal Advisor, NOT a member</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Preamble Keywords Explorer -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-lg font-extrabold">Interactive Preamble Keywords Explorer (Exact Sequence)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Click any keyword to view plain-English meaning + exam trap. <strong>Sequence is a classic MPSC MCQ.</strong></p>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] font-bold bg-rose-100 text-rose-900 dark:bg-rose-900/40 dark:text-rose-200 rounded-full">42nd Amend. 1976: Socialist, Secular, Integrity</span>
+        </div>
+
+        <div id="preamble-chips" class="flex flex-wrap gap-2 mb-4"></div>
+        <div id="preamble-detail" class="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs leading-relaxed">
+          Select a keyword above to inspect its exact meaning, order, and real-life example.
+        </div>
+
+        <div class="mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-xs text-amber-950 dark:text-amber-200">
+          <strong>Preamble PYQ Case Law Chain:</strong> <em>Berubari Union (1960):</em> Preamble is NOT part of Constitution → <em>Kesavananda Bharati (1973):</em> Preamble <strong>IS</strong> part of Constitution &amp; gave the <strong>Basic Structure Doctrine</strong> → <em>LIC of India (1995):</em> Reaffirmed as integral part. It is <strong>non-justiciable</strong>.
+        </div>
+      </div>
+
+      <!-- Searchable & Filterable Parts, Schedules & Amendments -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold">Parts, Schedules (1–12) &amp; Key Amendments Explorer</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Filter by category or search by number/keyword (e.g., "42nd", "Anti-defection", "GST").</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <input id="skeleton-search" type="text" placeholder="Search..." class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <select id="skeleton-filter" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
+              <option value="all">All Items</option>
+              <option value="Part">Parts</option>
+              <option value="Schedule">Schedules (1–12)</option>
+              <option value="Amendment">Amendments</option>
+            </select>
+          </div>
+        </div>
+        <div id="skeleton-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Module 1 Practice & Recall Bank -->
+      <div id="practice-bank-skeleton" class="module-practice-bank bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card"></div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- MODULE 2: RIGHTS, DPSP & DUTIES (DAY 2)                                 -->
+    <!-- ======================================================================= -->
+    <section id="tab-rights" class="tab-panel space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Day 2 • High-Yield Core</span>
+            <h2 class="text-lg font-extrabold">Articles 12–51A Interactive Breakdown (With Real-Life Examples)</h2>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200 font-semibold">Citizen-only FRs: 15, 16, 19, 29, 30</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+            <div class="font-extrabold text-indigo-700 dark:text-indigo-300">Art. 14–18: Right to Equality</div>
+            <p class="mt-1"><strong>Art. 14:</strong> Equality before law (UK) &amp; equal protection of laws (USA). <em>Example:</em> Taxing rich at 30% and poor at 0% is valid "reasonable classification", not discrimination.</p>
+            <p class="mt-1"><strong>Art. 15:</strong> No discrimination on religion, race, caste, sex, place of birth. <strong>Art. 16:</strong> Public job equality. <strong>Art. 17:</strong> Untouchability abolished. <strong>Art. 18:</strong> No titles (except military/academic).</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+            <div class="font-extrabold text-indigo-700 dark:text-indigo-300">Art. 19–22: Right to Freedom</div>
+            <p class="mt-1"><strong>Art. 19 (6 Freedoms):</strong> Speech, assembly, association, movement, residence, profession (property deleted by 44th Amend.). <em>Restrictions:</em> Sovereignty, public order, defamation.</p>
+            <p class="mt-1"><strong>Art. 20:</strong> Protection in conviction. <strong>Art. 21:</strong> Life &amp; personal liberty (Right to privacy, clean air, sleep, livelihood). <strong>Art. 21A:</strong> Free education (6–14 yrs). <strong>Art. 22:</strong> Arrest safeguards.</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+            <div class="font-extrabold text-indigo-700 dark:text-indigo-300">Art. 23–30: Exploitation, Religion, Culture</div>
+            <p class="mt-1"><strong>Art. 23:</strong> No human trafficking / forced labour. <strong>Art. 24:</strong> No child labour (&lt;14 yrs in hazardous jobs).</p>
+            <p class="mt-1"><strong>Art. 25–28:</strong> Freedom of religion &amp; conscience. <strong>Art. 29–30:</strong> Cultural &amp; educational rights of minorities. <strong>Art. 32:</strong> Constitutional Remedies ("Heart &amp; Soul" — Dr. Ambedkar).</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-900/20">
+            <div class="font-extrabold text-amber-800 dark:text-amber-300">Art. 36–51: Key DPSPs (Borrowed from Ireland)</div>
+            <p class="mt-1"><strong>Art. 39A:</strong> Free legal aid (42nd). <strong>Art. 40:</strong> Village Panchayats. <strong>Art. 44:</strong> Uniform Civil Code (UCC). <strong>Art. 45:</strong> Early childhood care (&lt;6 yrs). <strong>Art. 48A:</strong> Environment (42nd). <strong>Art. 50:</strong> Separate judiciary from executive. <strong>Art. 51:</strong> International peace.</p>
+          </div>
+          <div class="p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-900/20 md:col-span-2">
+            <div class="font-extrabold text-emerald-800 dark:text-emerald-300">Art. 51A: 11 Fundamental Duties (Part IV-A, USSR)</div>
+            <p class="mt-1">Added by <strong>42nd Amendment (1976)</strong> on recommendation of <strong>Swaran Singh Committee</strong> (originally 10 duties). The <strong>11th Duty (51A-k)</strong> — parent/guardian to educate child aged 6–14 — was added by the <strong>86th Amendment (2002)</strong>. Applies <em>only to Indian citizens</em> and is <strong>non-justiciable</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 5 Writs Card Deck -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-lg font-extrabold">The 5 Writs Card Deck (Art. 32 SC vs. Art. 226 HC)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400"><em>PYQ Trap:</em> High Court's writ jurisdiction (Art. 226) is <strong>wider</strong> than Supreme Court's (Art. 32) because HC can issue writs for <em>other legal rights</em> too, not just FRs.</p>
+          </div>
+        </div>
+        <div id="writs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <h2 class="text-lg font-extrabold mb-3">FR vs. DPSP vs. Fundamental Duties — Quick Comparison</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-indigo-900 text-white">
+                <th class="p-2.5 border border-indigo-800">Feature</th>
+                <th class="p-2.5 border border-indigo-800">Fundamental Rights (Part III)</th>
+                <th class="p-2.5 border border-indigo-800">DPSP (Part IV)</th>
+                <th class="p-2.5 border border-indigo-800">Fundamental Duties (Part IV-A)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-2.5 font-semibold">Goal</td><td class="p-2.5">Political democracy</td><td class="p-2.5">Social &amp; economic democracy</td><td class="p-2.5">Civic responsibility</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Module 2 Practice & Recall Bank -->
+      <div id="practice-bank-rights" class="module-practice-bank bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card"></div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- MODULE 3: UNION VS. STATE MACHINERY (DAYS 5–6, 9)                       -->
+    <!-- ======================================================================= -->
+    <section id="tab-machinery" class="tab-panel space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Days 5–6 &amp; 9</span>
+            <h2 class="text-lg font-extrabold">President vs. Governor &amp; AG vs. Advocate General</h2>
+          </div>
+        </div>
+        <div class="overflow-x-auto mb-5">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-indigo-900 text-white">
+                <th class="p-2.5 border border-indigo-800">Power / Trait</th>
+                <th class="p-2.5 border border-indigo-800">President of India</th>
+                <th class="p-2.5 border border-indigo-800">Governor of State</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-2.5 font-semibold">Appointment / Election</td><td class="p-2.5">Elected indirectly (MPs + elected MLAs)</td><td class="p-2.5">Appointed by President (pleasure of President)</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2.5 font-semibold">Pardoning Power</td><td class="p-2.5"><strong>Art. 72</strong> — Can pardon <strong>death sentence</strong> &amp; court-martial</td><td class="p-2.5"><strong>Art. 161</strong> — <strong>Cannot</strong> pardon death sentence or court-martial</td></tr>
+              <tr><td class="p-2.5 font-semibold">Ordinance Power</td><td class="p-2.5"><strong>Art. 123</strong> (When Parliament not in session)</td><td class="p-2.5"><strong>Art. 213</strong> (Valid 6 weeks after reassembly)</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2.5 font-semibold">Special Bill Power</td><td class="p-2.5">Can assent, withhold, return (except Money Bill)</td><td class="p-2.5">Same + can <strong>reserve Bill for President</strong> (Art. 200)</td></tr>
+              <tr><td class="p-2.5 font-semibold">Highest Law Officer</td><td class="p-2.5"><strong>Attorney General (Art. 76)</strong> — Speaks in Parliament, no vote</td><td class="p-2.5"><strong>Advocate General (Art. 165)</strong> — Speaks in State Leg., no vote</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bill to Act Visual SVG Flowchart -->
+        <h3 class="text-sm font-extrabold mb-2">How a Bill Becomes an Act (Visual Flowchart)</h3>
+        <div class="svg-box bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
+          <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#4f46e5" />
+              </marker>
+            </defs>
+            <!-- Row 1: Ordinary Bill -->
+            <rect x="10" y="20" width="135" height="50" rx="10" fill="#4f46e5" />
+            <text x="77" y="42" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">1st Reading</text>
+            <text x="77" y="57" fill="#e0e7ff" font-size="9.5" text-anchor="middle">Intro (LS or RS)</text>
+            <line x1="145" y1="45" x2="175" y2="45" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)" />
+
+            <rect x="180" y="20" width="135" height="50" rx="10" fill="#4f46e5" />
+            <text x="247" y="42" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2nd Reading</text>
+            <text x="247" y="57" fill="#e0e7ff" font-size="9.5" text-anchor="middle">Clause-by-clause</text>
+            <line x1="315" y1="45" x2="345" y2="45" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)" />
+
+            <rect x="350" y="20" width="135" height="50" rx="10" fill="#4f46e5" />
+            <text x="417" y="42" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">3rd Reading</text>
+            <text x="417" y="57" fill="#e0e7ff" font-size="9.5" text-anchor="middle">Vote &amp; Pass</text>
+            <line x1="485" y1="45" x2="515" y2="45" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)" />
+
+            <rect x="520" y="20" width="135" height="50" rx="10" fill="#0d9488" />
+            <text x="587" y="42" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">2nd House</text>
+            <text x="587" y="57" fill="#ccfbf1" font-size="9.5" text-anchor="middle">Pass / Amend / Hold</text>
+            <line x1="655" y1="45" x2="685" y2="45" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)" />
+
+            <rect x="690" y="20" width="120" height="50" rx="10" fill="#15803d" />
+            <text x="750" y="42" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">President</text>
+            <text x="750" y="57" fill="#dcfce7" font-size="9.5" text-anchor="middle">Assent = ACT</text>
+
+            <!-- Comparison Boxes Below -->
+            <rect x="10" y="100" width="255" height="72" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="24" y="122" fill="#92400e" font-size="11" font-weight="800">Ordinary Bill (Joint Sitting: YES)</text>
+            <text x="24" y="140" fill="#451a03" font-size="9.5">Deadlock? Art. 108 Joint Sitting called</text>
+            <text x="24" y="155" fill="#451a03" font-size="9.5">by President, chaired by LS Speaker.</text>
+
+            <rect x="282" y="100" width="255" height="72" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" />
+            <text x="296" y="122" fill="#991b1b" font-size="11" font-weight="800">Money Bill — Art. 110 (Joint: NO)</text>
+            <text x="296" y="140" fill="#450a0a" font-size="9.5">LS ONLY • Needs President prior nod.</text>
+            <text x="296" y="155" fill="#450a0a" font-size="9.5">RS can only delay max 14 days.</text>
+
+            <rect x="554" y="100" width="256" height="72" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" />
+            <text x="568" y="122" fill="#5b21b6" font-size="11" font-weight="800">Const. Amend. — Art. 368 (Joint: NO)</text>
+            <text x="568" y="140" fill="#2e1065" font-size="9.5">Special majority in each House separately.</text>
+            <text x="568" y="155" fill="#2e1065" font-size="9.5">President MUST give assent (24th Amend.).</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm print-card text-xs">
+          <h3 class="text-sm font-extrabold text-indigo-800 dark:text-indigo-300 mb-2">Parliament vs. State Legislature</h3>
+          <ul class="space-y-1.5 list-disc list-inside text-slate-700 dark:text-slate-300">
+            <li><strong>Lok Sabha (Max 550):</strong> Direct election, 5-yr term, 25+ yrs age. Maharashtra sends <strong>48 MPs</strong>.</li>
+            <li><strong>Rajya Sabha (Max 250):</strong> Permanent House, 1/3rd retire every 2 yrs, 30+ yrs age. MH sends <strong>19 MPs</strong>.</li>
+            <li><strong>Maharashtra Legislature (Bicameral):</strong> Vidhan Sabha (<strong>288 MLAs</strong>) + Vidhan Parishad (<strong>78 MLCs</strong>).</li>
+            <li><em>Only 6 States have Legislative Council (MLCs):</em> UP, Bihar, Maharashtra, Karnataka, Andhra Pradesh, Telangana.</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm print-card text-xs">
+          <h3 class="text-sm font-extrabold text-indigo-800 dark:text-indigo-300 mb-2">PM vs. Chief Minister (Quick Notes)</h3>
+          <ul class="space-y-1.5 list-disc list-inside text-slate-700 dark:text-slate-300">
+            <li><strong>De facto (Real) Executive:</strong> PM (Union) / CM (State). President/Governor are <em>de jure</em> (nominal) heads.</li>
+            <li><strong>Collective Responsibility:</strong> Union CoM → <strong>Lok Sabha</strong> (Art. 75); State CoM → <strong>Vidhan Sabha</strong> (Art. 164).</li>
+            <li><strong>91st Amendment (2003):</strong> Council of Ministers capped at <strong>15%</strong> of lower house strength (State min = 12).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Module 3 Practice & Recall Bank -->
+      <div id="practice-bank-machinery" class="module-practice-bank bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card"></div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- MODULE 4: LOCAL SELF-GOVT & MAHARASHTRA PANCHAYATI RAJ (DAY 4)          -->
+    <!-- ======================================================================= -->
+    <section id="tab-local" class="tab-panel space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Day 4 • Maharashtra Exam Magnet</span>
+            <h2 class="text-lg font-extrabold">Maharashtra's 3-Tier Panchayati Raj &amp; Urban Local Bodies</h2>
+          </div>
+          <span class="px-2.5 py-1 text-[11px] font-bold bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200 rounded-full">Effective in MH: 1 May 1962</span>
+        </div>
+
+        <!-- Interactive SVG Hierarchy -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 svg-box bg-emerald-50/40 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
+            <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+              <!-- Rural 3-Tier (Left) -->
+              <text x="150" y="22" font-size="11" font-weight="800" fill="#065f46" text-anchor="middle">RURAL (73rd Amend. • 11th Sch. • 29 Subjects)</text>
+              <g class="interactive-node prj-node" data-prj="zp">
+                <rect x="40" y="38" width="220" height="44" rx="10" fill="#059669" />
+                <text x="150" y="58" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Zilla Parishad (District)</text>
+                <text x="150" y="72" font-size="9.5" fill="#d1fae5" text-anchor="middle">Head: President | Exec: CEO (IAS)</text>
+              </g>
+              <line x1="150" y1="82" x2="150" y2="100" stroke="#059669" stroke-width="2" />
+              <g class="interactive-node prj-node" data-prj="ps">
+                <rect x="40" y="100" width="220" height="44" rx="10" fill="#10b981" />
+                <text x="150" y="120" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Panchayat Samiti (Taluka)</text>
+                <text x="150" y="134" font-size="9.5" fill="#d1fae5" text-anchor="middle">Head: Sabhapati | Exec: BDO</text>
+              </g>
+              <line x1="150" y1="144" x2="150" y2="162" stroke="#10b981" stroke-width="2" />
+              <g class="interactive-node prj-node" data-prj="gp">
+                <rect x="40" y="162" width="220" height="44" rx="10" fill="#34d399" />
+                <text x="150" y="182" font-size="12" font-weight="800" fill="#064e3b" text-anchor="middle">Gram Panchayat (Village)</text>
+                <text x="150" y="196" font-size="9.5" fill="#065f46" text-anchor="middle">Head: Sarpanch | Sec: Gramsevak</text>
+              </g>
+              <line x1="150" y1="206" x2="150" y2="224" stroke="#34d399" stroke-width="2" />
+              <g class="interactive-node prj-node" data-prj="gs">
+                <rect x="40" y="224" width="220" height="42" rx="10" fill="#064e3b" />
+                <text x="150" y="244" font-size="11.5" font-weight="800" fill="#fff" text-anchor="middle">Gram Sabha (Art. 243A)</text>
+                <text x="150" y="258" font-size="9.5" fill="#a7f3d0" text-anchor="middle">All registered village voters</text>
+              </g>
+
+              <!-- Urban 3-Tier (Right) -->
+              <text x="450" y="22" font-size="11" font-weight="800" fill="#1e3a8a" text-anchor="middle">URBAN (74th Amend. • 12th Sch. • 18 Subjects)</text>
+              <g class="interactive-node prj-node" data-prj="mc">
+                <rect x="340" y="55" width="220" height="50" rx="10" fill="#1d4ed8" />
+                <text x="450" y="77" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Municipal Corporation</text>
+                <text x="450" y="92" font-size="9.5" fill="#dbeafe" text-anchor="middle">Big cities (&gt;3 lakh) • Mayor + Commissioner</text>
+              </g>
+              <g class="interactive-node prj-node" data-prj="mcl">
+                <rect x="340" y="128" width="220" height="50" rx="10" fill="#2563eb" />
+                <text x="450" y="150" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Municipal Council (Nagar Parishad)</text>
+                <text x="450" y="165" font-size="9.5" fill="#dbeafe" text-anchor="middle">Small towns • Class A, B, C • Chief Officer</text>
+              </g>
+              <g class="interactive-node prj-node" data-prj="np">
+                <rect x="340" y="201" width="220" height="50" rx="10" fill="#3b82f6" />
+                <text x="450" y="223" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Nagar Panchayat</text>
+                <text x="450" y="238" font-size="9.5" fill="#dbeafe" text-anchor="middle">Transitional area (rural → urban)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <div id="prj-inspector" class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs">
+              <div class="font-bold text-emerald-800 dark:text-emerald-300 uppercase text-[10px]">Click any Tier on the Diagram</div>
+              <p class="mt-1.5 leading-relaxed">In Maharashtra, <strong>Zilla Parishad</strong> (not Panchayat Samiti) is the strongest executive tier — recommended by the <strong>Vasantrao Naik Committee (1960)</strong>. Also note: Maharashtra gives <strong>50% reservation to women</strong> in Panchayati Raj institutions.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs">
+              <div class="font-extrabold text-slate-900 dark:text-white mb-1.5">Key Panchayati Raj Committees (Chronology)</div>
+              <ol class="list-decimal list-inside space-y-1 text-slate-700 dark:text-slate-300">
+                <li><strong>Balwantrai Mehta (1957):</strong> 3-tier system, democratic decentralization.</li>
+                <li><strong>Vasantrao Naik (1960, MH):</strong> ZP strongest tier → MH Act 1961.</li>
+                <li><strong>Ashok Mehta (1977):</strong> 2-tier system (ZP + Mandal Panchayat).</li>
+                <li><strong>GVK Rao (1985):</strong> "Grass without roots" — strengthen districts.</li>
+                <li><strong>L.M. Singhvi (1986):</strong> Recommended <strong>constitutional status</strong>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 4 Practice & Recall Bank -->
+      <div id="practice-bank-local" class="module-practice-bank bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card"></div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- MODULE 5: CENTRE-STATE RELATIONS, EMERGENCY & BODIES (DAYS 7–8)         -->
+    <!-- ======================================================================= -->
+    <section id="tab-bodies" class="tab-panel space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <h2 class="text-lg font-extrabold mb-3">Centre–State Relations &amp; Emergency Provisions (Day 7)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-indigo-700 dark:text-indigo-300">7th Schedule (3 Legislative Lists)</div>
+            <p class="mt-1"><strong>Union List:</strong> Defence, Railways, Banking, Foreign affairs (100). <strong>State List:</strong> Police, Public health, Land, Agriculture (61). <strong>Concurrent List:</strong> Education, Forests, Weights, Marriage (52 — <em>moved from State by 42nd Amend.</em>). <strong>Residuary powers:</strong> Parliament (Art. 248).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-indigo-700 dark:text-indigo-300">Key Centre–State Commissions</div>
+            <p class="mt-1"><strong>Sarkaria Commission (1983):</strong> Permanent Inter-State Council (Art. 263), active Governor restraint. <strong>Punchhi Commission (2007):</strong> Fixed 5-yr term for Governor, consultation with CM before appointment. <strong>Rajamannar Committee (1969, TN).</strong></p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-rose-900 text-white">
+                <th class="p-2.5 border border-rose-800">Emergency Type</th>
+                <th class="p-2.5 border border-rose-800">Article</th>
+                <th class="p-2.5 border border-rose-800">Grounds &amp; Approval Window</th>
+                <th class="p-2.5 border border-rose-800">Exam Trap / Impact</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+              <tr><td class="p-2.5 font-semibold">National Emergency</td><td class="p-2.5 font-bold">Art. 352</td><td class="p-2.5">War, External Aggression, <strong>Armed Rebellion</strong> (44th Amend.). Approve within <strong>1 month</strong>.</td><td class="p-2.5"><strong>Art. 20 &amp; 21</strong> can NEVER be suspended.</td></tr>
+              <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2.5 font-semibold">President's Rule (State)</td><td class="p-2.5 font-bold">Art. 356</td><td class="p-2.5">Failure of constitutional machinery. Approve within <strong>2 months</strong>. Max 3 yrs.</td><td class="p-2.5">SR Bommai Case (1994): Judicial review applies.</td></tr>
+              <tr><td class="p-2.5 font-semibold">Financial Emergency</td><td class="p-2.5 font-bold">Art. 360</td><td class="p-2.5">Threat to financial stability. Approve within <strong>2 months</strong>.</td><td class="p-2.5"><strong>Never imposed</strong> in India so far.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Filterable Bodies Matrix -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-lg font-extrabold">Constitutional vs. Statutory / Non-Constitutional Bodies (Day 8)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Filter to instantly separate Articles from Acts.</p>
+          </div>
+          <div class="flex gap-1.5 no-print">
+            <button type="button" class="body-filter px-3 py-1 rounded-lg text-xs font-bold bg-indigo-900 text-white" data-bfilter="all">All</button>
+            <button type="button" class="body-filter px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800" data-bfilter="Constitutional">Constitutional</button>
+            <button type="button" class="body-filter px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800" data-bfilter="Non-Constitutional">Non-Constitutional</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-indigo-900 text-white">
+                <th class="p-2.5 border border-indigo-800">Body</th>
+                <th class="p-2.5 border border-indigo-800">Type</th>
+                <th class="p-2.5 border border-indigo-800">Article / Basis</th>
+                <th class="p-2.5 border border-indigo-800">Term &amp; Key Fact</th>
+              </tr>
+            </thead>
+            <tbody id="bodies-tbody" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+          </table>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-900/20 border border-sky-200 dark:border-sky-800">
+            <strong>RTI Act, 2005 (Prelims/Mains Overlap):</strong> Normal reply within <strong>30 days</strong> • Life &amp; liberty matter: <strong>48 hours</strong> • Third party: 40 days. Exempt: IB, RAW, etc. (unless corruption/human rights).
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800">
+            <strong>Maharashtra RTS Act, 2015:</strong> Guarantees time-bound delivery of notified public services to citizens (Aaple Sarkar portal). State Commission monitors compliance.
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 5 Practice & Recall Bank -->
+      <div id="practice-bank-bodies" class="module-practice-bank bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card"></div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- MODULE 6: PYQ TRAPS, MNEMONICS & 12-MCQ SELF-CHECK QUIZ                 -->
+    <!-- ======================================================================= -->
+    <section id="tab-quiz" class="tab-panel space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-4 rounded-2xl bg-indigo-900 text-white shadow-sm print-card text-xs">
+          <div class="font-bold text-amber-300 uppercase text-[10px]">MPSC Group C Exam Format</div>
+          <div class="text-lg font-extrabold mt-1">100 Qs • 60 Mins • -0.25</div>
+          <p class="mt-1 text-indigo-200">With 1/4 negative marking, blindly guessing 8 questions and getting 2 right = <strong>0.5 net gain</strong>. Guess <em>only</em> when you eliminate 2 options.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm print-card text-xs">
+          <div class="font-bold text-rose-600 dark:text-rose-400 uppercase text-[10px]">Extreme-Word Trap</div>
+          <p class="mt-1.5 leading-relaxed">Statements using <em>"only"</em>, <em>"never"</em>, or <em>"must"</em> in MPSC Polity are often wrong—e.g., "Joint sitting applies to ALL bills" (FALSE: not Money or Art. 368 bills).</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm print-card text-xs">
+          <div class="font-bold text-emerald-600 dark:text-emerald-400 uppercase text-[10px]">Schedules Mnemonic</div>
+          <p class="mt-1.5 leading-relaxed font-semibold">"TEARS OF OLD PM"</p>
+          <p class="text-slate-600 dark:text-slate-400 mt-0.5">Territories, Emoluments, Affirmations, Rajya Sabha, Scheduled Areas, Other Sch. Areas, Federal Lists, Official Lang., Land Reforms, Defection, Panchayats, Municipalities.</p>
+        </div>
+      </div>
+
+      <!-- Interactive 12-MCQ Quiz -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <h2 class="text-lg font-extrabold">Commission-Style Self-Check Quiz (12 MCQs)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Click an option to get instant feedback + PYQ explanation.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="quiz-score" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 dark:bg-indigo-900/50 dark:text-indigo-200 text-xs font-extrabold">Score: 0 / 12</span>
+            <button id="quiz-reset" type="button" class="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold">Reset</button>
+          </div>
+        </div>
+        <div id="quiz-container" class="space-y-4"></div>
+      </div>
+
+      <!-- Grand Combined All-Topics Recall Bank & Mastery Summary -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">All 5 Modules Combined • 28 Questions</span>
+            <h2 class="text-lg font-extrabold">Grand Combined All-Topics Recall Bank</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Filter by module, search keywords, flag tricky PYQs for review, and track your cross-module mastery.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <span id="grand-score-pill" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-200 text-xs font-extrabold">Grand Score: 0 / 28</span>
+            <button id="grand-timer-toggle" type="button" class="px-3 py-1 rounded-lg bg-indigo-900 hover:bg-indigo-800 text-white text-xs font-semibold">⏱️ Start Timer</button>
+            <span id="grand-timer-display" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold">00:00</span>
+            <button id="grand-reset-btn" type="button" class="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold">Reset Grand Bank</button>
+          </div>
+        </div>
+
+        <!-- Mastery Progress Bars Across All 6 Modules -->
+        <div id="mastery-summary-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs"></div>
+
+        <!-- Filter, Search & Flag Controls -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 no-print">
+          <div id="grand-topic-chips" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="grand-search" type="text" placeholder="Search article, act, trap..." class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="grand-flagged-only" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-700">
+              🚩 Flagged (0)
+            </button>
+          </div>
+        </div>
+
+        <div id="grand-bank-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Dark Mode Toggle
+      const themeBtn = document.getElementById('theme-toggle');
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        themeBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      });
+
+      // 2. Tab Navigation (Clean & Reliable)
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.target;
+          tabBtns.forEach(b => {
+            b.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-indigo-100 hover:bg-indigo-800';
+          });
+          btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-indigo-950 shadow-sm';
+          tabPanels.forEach(p => p.classList.toggle('active', p.id === targetId));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // 3. Preamble Interactive Explorer
+      const preambleData = [
+        { k: '1. Sovereign', d: 'India is fully independent internally & externally; no outside power can dictate laws.' },
+        { k: '2. Socialist*', d: 'Added by 42nd Amendment (1976). Democratic socialism — mixed economy aiming to reduce inequality.' },
+        { k: '3. Secular*', d: 'Added by 42nd Amendment (1976). State has NO official religion; gives equal respect to all religions.' },
+        { k: '4. Democratic', d: 'Supreme power rests with the people through universal adult franchise (voting age 18 via 61st Amend.).' },
+        { k: '5. Republic', d: 'Head of the State (President) is ELECTED, not hereditary (unlike the UK monarch).' },
+        { k: '6. Justice', d: '3 dimensions from Russian Revolution: Social, Economic, and Political justice.' },
+        { k: '7. Liberty', d: 'Freedom of thought, expression, belief, faith, and worship (from French Revolution).' },
+        { k: '8. Equality', d: 'Equality of status and opportunity — no special privilege for any section.' },
+        { k: '9. Fraternity (+ Integrity*)', d: 'Sense of brotherhood assuring individual dignity and unity & integrity* (*42nd Amend.) of the nation.' }
+      ];
+      const pChips = document.getElementById('preamble-chips');
+      const pDetail = document.getElementById('preamble-detail');
+      preambleData.forEach((item, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'px-3 py-1.5 rounded-lg text-xs font-bold border border-indigo-200 dark:border-indigo-700 bg-indigo-50/70 dark:bg-indigo-950/60 hover:bg-indigo-600 hover:text-white transition';
+        b.textContent = item.k;
+        b.addEventListener('click', () => {
+          pDetail.innerHTML = `<strong class="text-indigo-900 dark:text-indigo-200 text-sm">${item.k}</strong><p class="mt-1">${item.d}</p>`;
+        });
+        pChips.appendChild(b);
+      });
+
+      // 4. Parts, Schedules & Amendments Explorer
+      const skeletonItems = [
+        { type: 'Part', title: 'Part I — Union & Territory', sub: 'Art. 1–4', desc: 'India, that is Bharat, shall be a Union of States. Parliament can alter boundaries by simple majority.' },
+        { type: 'Part', title: 'Part II — Citizenship', sub: 'Art. 5–11', desc: 'Single citizenship. Parliament regulates citizenship laws (Citizenship Act, 1955).' },
+        { type: 'Part', title: 'Part III — Fundamental Rights', sub: 'Art. 12–35', desc: 'Magna Carta of India; enforceable by Supreme Court & High Courts.' },
+        { type: 'Part', title: 'Part IV — DPSP', sub: 'Art. 36–51', desc: 'Non-justiciable guiding principles for a welfare state.' },
+        { type: 'Part', title: 'Part IV-A — Duties', sub: 'Art. 51A', desc: '11 Fundamental Duties (42nd & 86th Amendments).' },
+        { type: 'Part', title: 'Part IX & IX-A', sub: 'Art. 243–243ZG', desc: 'Panchayats (73rd) & Municipalities (74th).' },
+        { type: 'Schedule', title: '1st–4th Schedules', sub: 'Territory, Pay, Oath, RS', desc: 'States/UTs list (1), Salaries (2), Oaths (3), Rajya Sabha seats (4).' },
+        { type: 'Schedule', title: '5th & 6th Schedules', sub: 'Scheduled & Tribal Areas', desc: '5th: 10 states incl. Maharashtra. 6th: AMTM (Assam, Meghalaya, Tripura, Mizoram).' },
+        { type: 'Schedule', title: '7th Schedule', sub: '3 Lists', desc: 'Union (100), State (61), Concurrent (52) division of powers.' },
+        { type: 'Schedule', title: '8th Schedule', sub: '22 Languages', desc: 'Official recognized languages (originally 14; Marathi included).' },
+        { type: 'Schedule', title: '9th & 10th Schedules', sub: 'Land & Defection', desc: '9th: Land reforms (1st Amend.). 10th: Anti-defection law (52nd Amend., 1985).' },
+        { type: 'Schedule', title: '11th & 12th Schedules', sub: 'Local Bodies', desc: '11th: Panchayats (29 subjects). 12th: Municipalities (18 subjects).' },
+        { type: 'Amendment', title: '1st Amendment (1951)', sub: 'Added 9th Schedule', desc: 'Protected land reform laws; added reasonable restrictions on Art. 19(1)(a).' },
+        { type: 'Amendment', title: '42nd Amendment (1976)', sub: 'Mini-Constitution', desc: 'Added Socialist, Secular, Integrity; Part IV-A (Duties); moved 5 subjects (incl. Education) to Concurrent List.' },
+        { type: 'Amendment', title: '44th Amendment (1978)', sub: 'Undo Emergency Excess', desc: 'Right to Property moved from Art. 31 to 300A; "Armed Rebellion" replaced "Internal Disturbance".' },
+        { type: 'Amendment', title: '52nd Amendment (1985)', sub: '10th Schedule', desc: 'Anti-defection law — disqualifies MPs/MLAs switching parties.' },
+        { type: 'Amendment', title: '61st Amendment (1989)', sub: 'Voting Age', desc: 'Lowered voting age from 21 to 18 years (Art. 326).' },
+        { type: 'Amendment', title: '73rd & 74th (1992)', sub: 'Local Self-Govt', desc: 'Constitutional status to Panchayati Raj & Municipalities.' },
+        { type: 'Amendment', title: '86th Amendment (2002)', sub: 'Education', desc: 'Added Art. 21A (FR), modified Art. 45, added 11th Duty (51A-k).' },
+        { type: 'Amendment', title: '101st Amendment (2016)', sub: 'GST', desc: 'Goods & Services Tax + GST Council (Art. 279A).' },
+        { type: 'Amendment', title: '103rd Amendment (2019)', sub: 'EWS Quota', desc: '10% reservation for Economically Weaker Sections (Art. 15(6), 16(6)).' },
+        { type: 'Amendment', title: '106th Amendment (2023)', sub: 'Women Quota', desc: '33% reservation for women in Lok Sabha & State Assemblies (Nari Shakti Vandan).' }
+      ];
+      const skGrid = document.getElementById('skeleton-grid');
+      const skSearch = document.getElementById('skeleton-search');
+      const skFilter = document.getElementById('skeleton-filter');
+      function renderSkeleton() {
+        const q = skSearch.value.trim().toLowerCase();
+        const f = skFilter.value;
+        const filtered = skeletonItems.filter(it =>
+          (f === 'all' || it.type === f) &&
+          (it.title.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q))
+        );
+        skGrid.innerHTML = filtered.map(it => `
+          <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">${it.type}</span>
+              <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">${it.sub}</span>
+            </div>
+            <div class="font-bold text-slate-900 dark:text-white">${it.title}</div>
+            <p class="mt-1 text-slate-600 dark:text-slate-300 leading-relaxed">${it.desc}</p>
+          </div>
+        `).join('') || '<p class="text-xs text-slate-500">No matching items found.</p>';
+      }
+      skSearch.addEventListener('input', renderSkeleton);
+      skFilter.addEventListener('change', renderSkeleton);
+      renderSkeleton();
+
+      // 5. Five Writs Card Deck
+      const writs = [
+        { name: 'Habeas Corpus', lat: 'To have the body', ex: 'Police arrest someone illegally without magistrate order → Court orders release.', trap: 'Issued against BOTH public & private parties.' },
+        { name: 'Mandamus', lat: 'We command', ex: 'Officer refuses to issue a valid certificate → Court commands duty.', trap: 'Cannot be issued against President or Governor.' },
+        { name: 'Prohibition', lat: 'To forbid', ex: 'Lower court exceeds jurisdiction mid-trial → Higher court stops it.', trap: 'Preventive only (before judgment).' },
+        { name: 'Certiorari', lat: 'To be certified', ex: 'Lower court passes illegal order → Higher court quashes it.', trap: 'Curative & preventive (after order).' },
+        { name: 'Quo Warranto', lat: 'By what authority?', ex: 'Unqualified person appointed to public post → Court checks legality.', trap: 'Any citizen can file (not just aggrieved).' }
+      ];
+      document.getElementById('writs-grid').innerHTML = writs.map(w => `
+        <div class="p-3.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/60 dark:bg-indigo-950/40 text-xs flex flex-col justify-between">
+          <div>
+            <div class="font-extrabold text-indigo-900 dark:text-indigo-200">${w.name}</div>
+            <div class="text-[10px] font-semibold italic text-indigo-600 dark:text-indigo-400">"${w.lat}"</div>
+            <p class="mt-1.5 text-slate-700 dark:text-slate-300"><strong>Ex:</strong> ${w.ex}</p>
+          </div>
+          <div class="mt-2 pt-2 border-t border-indigo-200/80 dark:border-indigo-800 text-[10px] font-semibold text-rose-700 dark:text-rose-300">Trap: ${w.trap}</div>
+        </div>
+      `).join('');
+
+      // 6. Panchayati Raj Interactive SVG Nodes
+      const prjFacts = {
+        zp: '<strong>Zilla Parishad (District Tier):</strong> Strongest tier in Maharashtra. Chief executive is the <strong>CEO (IAS officer)</strong>. Standing committees handle agriculture, education, health, and finance.',
+        ps: '<strong>Panchayat Samiti (Taluka Tier):</strong> Acts as a link between ZP and Gram Panchayat. Headed by <strong>Sabhapati</strong>; administrative head is the <strong>Block Development Officer (BDO)</strong>.',
+        gp: '<strong>Gram Panchayat (Village Tier):</strong> Executive body at village level. Head: <strong>Sarpanch</strong>; government secretary: <strong>Gramsevak</strong>.',
+        gs: '<strong>Gram Sabha (Art. 243A):</strong> Permanent body of ALL registered voters in a village. Approves budgets, beneficiaries, and social audits.',
+        mc: '<strong>Municipal Corporation:</strong> Big cities (population &gt; 3 lakh). Political head: Mayor. Executive head: Municipal Commissioner (IAS).',
+        mcl: '<strong>Municipal Council (Nagar Parishad):</strong> Smaller towns, divided into Class A, B, and C. Executive head: Chief Officer.',
+        np: '<strong>Nagar Panchayat:</strong> For areas transitioning from rural to urban.'
+      };
+      document.querySelectorAll('.prj-node').forEach(node => {
+        node.addEventListener('click', () => {
+          document.getElementById('prj-inspector').innerHTML = `<div class="font-bold text-emerald-800 dark:text-emerald-300 uppercase text-[10px]">Tier Details</div><p class="mt-1.5 leading-relaxed">${prjFacts[node.dataset.prj]}</p>`;
+        });
+      });
+
+      // 7. Constitutional vs Non-Constitutional Bodies Matrix
+      const bodiesData = [
+        { name: 'Election Commission (ECI)', type: 'Constitutional', basis: 'Art. 324', fact: '6 yrs / 65 yrs • Conducts Parl., State & Pres./VP elections (NOT Panchayat!).' },
+        { name: 'UPSC / MPSC', type: 'Constitutional', basis: 'Art. 315', fact: '6 yrs / 65 (UPSC) or 62 (MPSC). Appointed by Pres./Gov.; removed ONLY by President.' },
+        { name: 'Finance Commission', type: 'Constitutional', basis: 'Art. 280', fact: 'Every 5 yrs. Distributes tax share between Centre & States.' },
+        { name: 'CAG of India', type: 'Constitutional', basis: 'Art. 148', fact: '6 yrs / 65 yrs. Guardian of public purse; submits reports to Pres./Gov.' },
+        { name: 'NCSC / NCST / NCBC', type: 'Constitutional', basis: 'Art. 338 / 338A / 338B', fact: 'Protects SC, ST & Backward Classes (NCBC got status via 102nd Amend.).' },
+        { name: 'NITI Aayog', type: 'Non-Constitutional', basis: 'Cabinet Res. (2015)', fact: 'Extra-constitutional think tank replacing Planning Commission. PM is Chair.' },
+        { name: 'NHRC', type: 'Non-Constitutional', basis: 'Statutory (Act 1993)', fact: '3 yrs / 70 yrs. Watchdog of human rights; recommendatory powers.' },
+        { name: 'CVC', type: 'Non-Constitutional', basis: 'Statutory (Act 2003)', fact: '4 yrs / 65 yrs. Apex anti-corruption body (Santhanam Comm. 1964).' },
+        { name: 'Lokpal', type: 'Non-Constitutional', basis: 'Statutory (Act 2013)', fact: '5 yrs / 70 yrs. Ombudsman against corruption at Union level.' }
+      ];
+      const bTbody = document.getElementById('bodies-tbody');
+      function renderBodies(filter = 'all') {
+        const list = bodiesData.filter(b => filter === 'all' || b.type === filter);
+        bTbody.innerHTML = list.map(b => `
+          <tr class="odd:bg-slate-50/70 dark:odd:bg-slate-800/40">
+            <td class="p-2.5 font-semibold">${b.name}</td>
+            <td class="p-2.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${b.type === 'Constitutional' ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200' : 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200'}">${b.type}</span></td>
+            <td class="p-2.5 font-semibold">${b.basis}</td>
+            <td class="p-2.5 text-slate-600 dark:text-slate-300">${b.fact}</td>
+          </tr>
+        `).join('');
+      }
+      document.querySelectorAll('.body-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.body-filter').forEach(x => x.className = 'body-filter px-3 py-1 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800');
+          btn.className = 'body-filter px-3 py-1 rounded-lg text-xs font-bold bg-indigo-900 text-white';
+          renderBodies(btn.dataset.bfilter);
+        });
+      });
+      renderBodies();
+
+      // 8. 12 Commission-Style MCQs
+      const mcqs = [
+        { q: '1. Which three words were added to the Preamble by the 42nd Constitutional Amendment Act, 1976?', opts: ['Sovereign, Socialist, Secular', 'Socialist, Secular, Integrity', 'Secular, Democratic, Integrity', 'Socialist, Republic, Unity'], ans: 1, exp: '42nd Amendment (1976) added Socialist, Secular, and Integrity. It is the only time the Preamble was amended.' },
+        { q: '2. Which of the following Fundamental Rights are available ONLY to Indian citizens (not foreigners)?', opts: ['Art. 14, 20, 21', 'Art. 15, 16, 19, 29, 30', 'Art. 14, 19, 25', 'Art. 21, 21A, 23'], ans: 1, exp: 'Only citizens enjoy Articles 15, 16, 19, 29, and 30. All other Fundamental Rights apply to both citizens and foreigners.' },
+        { q: '3. Which writ can be issued to check the legality of a person holding a public office?', opts: ['Mandamus', 'Habeas Corpus', 'Quo Warranto', 'Certiorari'], ans: 2, exp: 'Quo Warranto literally means "by what authority". Any citizen can file it to challenge an illegal appointment.' },
+        { q: '4. On which committee’s recommendation were the Fundamental Duties added to the Constitution?', opts: ['Sarkaria Committee', 'Swaran Singh Committee', 'Balwantrai Mehta Committee', 'Santhanam Committee'], ans: 1, exp: 'Swaran Singh Committee (1976) recommended Fundamental Duties (added via 42nd Amend., Part IV-A, Art. 51A).' },
+        { q: '5. Who decides whether a Bill is a Money Bill or not in Parliament?', opts: ['President of India', 'Finance Minister', 'Speaker of the Lok Sabha', 'Chairman of Rajya Sabha'], ans: 2, exp: 'Under Art. 110, the decision of the Speaker of the Lok Sabha is final regarding Money Bills.' },
+        { q: '6. In which case can a Joint Sitting of Parliament (Art. 108) NOT be summoned?', opts: ['Ordinary Bill', 'Financial Bill (Type I)', 'Money Bill & Constitutional Amendment Bill', 'Bills pending for 6 months'], ans: 2, exp: 'Joint Sitting (Art. 108) does NOT apply to Money Bills (Art. 110) or Constitutional Amendment Bills (Art. 368).' },
+        { q: '7. Which Article grants the Governor of a state the power to promulgate Ordinances?', opts: ['Art. 123', 'Art. 161', 'Art. 213', 'Art. 200'], ans: 2, exp: 'President = Art. 123; Governor = Art. 213. Tip: Swap the first two digits (1-2-3 → 2-1-3)!' },
+        { q: '8. Who is the highest law officer of a State in India?', opts: ['Attorney General (Art. 76)', 'Advocate General (Art. 165)', 'Solicitor General', 'State Law Secretary'], ans: 1, exp: 'Attorney General (Art. 76) is for the Union; Advocate General (Art. 165) is for the State.' },
+        { q: '9. Maharashtra’s 3-tier Panchayati Raj system (Zilla Parishad as strongest tier) was based on which committee?', opts: ['Ashok Mehta Committee', 'Vasantrao Naik Committee', 'L.M. Singhvi Committee', 'GVK Rao Committee'], ans: 1, exp: 'Vasantrao Naik Committee (1960) led to the Maharashtra ZP & PS Act, 1961 (effective 1 May 1962).' },
+        { q: '10. Who conducts elections to the Panchayati Raj institutions in a state?', opts: ['Election Commission of India (Art. 324)', 'State Election Commission (Art. 243K)', 'Zilla Collector', 'Union Home Ministry'], ans: 1, exp: 'Classic trap! ECI (Art. 324) handles Parliament/State/Pres./VP elections; State Election Commission (Art. 243K) handles local bodies.' },
+        { q: '11. Which two Fundamental Rights can NEVER be suspended even during a National Emergency (Art. 352)?', opts: ['Art. 14 and 19', 'Art. 20 and 21', 'Art. 21 and 25', 'Art. 19 and 32'], ans: 1, exp: 'By the 44th Amendment (1978), Articles 20 and 21 can never be suspended during an Emergency.' },
+        { q: '12. Which of the following is NOT a Constitutional body?', opts: ['Finance Commission', 'UPSC', 'NITI Aayog', 'CAG of India'], ans: 2, exp: 'NITI Aayog is an extra-constitutional, executive think tank created by a Cabinet Resolution in 2015.' }
+      ];
+      let score = 0;
+      const answered = new Set();
+      const qBox = document.getElementById('quiz-container');
+      const scoreBadge = document.getElementById('quiz-score');
+      function renderQuiz() {
+        score = 0; answered.clear();
+        scoreBadge.textContent = 'Score: 0 / 12';
+        qBox.innerHTML = mcqs.map((m, i) => `
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 text-xs">
+            <div class="font-bold text-slate-900 dark:text-white mb-2.5">${m.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${m.opts.map((o, oi) => `
+                <button type="button" class="q-opt text-left px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 hover:border-indigo-500 transition" data-qi="${i}" data-oi="${oi}">${o}</button>
+              `).join('')}
+            </div>
+            <div id="q-exp-${i}" class="hidden mt-2.5 p-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-slate-700 dark:text-slate-200"></div>
+          </div>
+        `).join('');
+        document.querySelectorAll('.q-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qi = Number(btn.dataset.qi);
+            const oi = Number(btn.dataset.oi);
+            if (answered.has(qi)) return;
+            answered.add(qi);
+            const m = mcqs[qi];
+            const expEl = document.getElementById(`q-exp-${qi}`);
+            if (oi === m.ans) {
+              score++;
+              btn.className = 'q-opt text-left px-3 py-2 rounded-lg border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/40 font-bold text-emerald-900 dark:text-emerald-200';
+            } else {
+              btn.className = 'q-opt text-left px-3 py-2 rounded-lg border-2 border-rose-600 bg-rose-50 dark:bg-rose-900/40 font-bold text-rose-900 dark:text-rose-200';
+            }
+            expEl.innerHTML = `<strong>${oi === m.ans ? '✅ Correct!' : '❌ Incorrect.'}</strong> ${m.exp}`;
+            expEl.classList.remove('hidden');
+            scoreBadge.textContent = `Score: ${score} / 12`;
+          });
+        });
+      }
+      document.getElementById('quiz-reset').addEventListener('click', renderQuiz);
+      renderQuiz();
+
+      // 9. Per-Module Practice & Recall Banks (Tabs 1–5) + Grand Combined Bank (Tab 6)
+      const STORAGE_KEY = 'mpsc_polity_recall_state_v1';
+      let savedState = { answers: {}, flags: [] };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            savedState = {
+              answers: parsed.answers && typeof parsed.answers === 'object' ? parsed.answers : {},
+              flags: Array.isArray(parsed.flags) ? parsed.flags : []
+            };
+          }
+        }
+      } catch (_) {}
+      const flaggedSet = new Set(savedState.flags);
+      const answeredMap = new Map(Object.entries(savedState.answers));
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            answers: Object.fromEntries(answeredMap.entries()),
+            flags: Array.from(flaggedSet.values())
+          }));
+        } catch (_) {}
+      }
+
+      const moduleBanks = {
+        skeleton: {
+          containerId: 'practice-bank-skeleton',
+          label: 'Module 1 Recall',
+          title: 'Constitutional Skeleton — Concept Recall & PYQ Drill',
+          prompts: [
+            'Drafting Committee count (7) vs. Legal Advisor (B.N. Rau)',
+            'Preamble sequence: Sovereign → Socialist → Secular → Democratic → Republic',
+            '42nd vs. 44th Amendment reversals & 10th Schedule defection'
+          ],
+          questions: [
+            { id: 'sk1', diff: 'Easy', trap: 'Assembly Roles', q: 'Who served as the Constitutional Advisor to the Constituent Assembly (NOT a Drafting Committee member)?', opts: ['Dr. B.R. Ambedkar', 'B.N. Rau', 'K.M. Munshi', 'Alladi Krishnaswami Ayyar'], ans: 1, exp: 'B.N. Rau was the Constitutional Advisor; Dr. Ambedkar chaired the 7-member Drafting Committee.' },
+            { id: 'sk2', diff: 'Medium', trap: 'Case Law Chain', q: 'Which landmark case held that the Preamble IS an integral part of the Constitution and propounded Basic Structure?', opts: ['Berubari Union (1960)', 'Golaknath (1967)', 'Kesavananda Bharati (1973)', 'Minerva Mills (1980)'], ans: 2, exp: 'Kesavananda Bharati (1973) overruled Berubari’s earlier view on the Preamble and established Basic Structure.' },
+            { id: 'sk3', diff: 'Medium', trap: 'Schedules', q: 'Match correctly: 9th Schedule, 10th Schedule, 11th Schedule, 12th Schedule.', opts: ['Defection, Land, Panchayats, Municipalities', 'Land, Defection, Panchayats, Municipalities', 'Panchayats, Municipalities, Land, Defection', 'Land, Panchayats, Defection, Municipalities'], ans: 1, exp: '9th = Land Reforms (1st Amend.); 10th = Anti-Defection (52nd); 11th = Panchayats (73rd); 12th = Municipalities (74th).' },
+            { id: 'sk4', diff: 'Hard', trap: 'Amendments', q: 'Which amendment lowered the voting age from 21 to 18 and which added the 10% EWS quota?', opts: ['42nd & 86th', '61st & 103rd', '52nd & 101st', '61st & 106th'], ans: 1, exp: '61st Amendment (1989) lowered voting age to 18; 103rd Amendment (2019) introduced EWS reservation.' },
+            { id: 'sk5', diff: 'Easy', trap: 'Dates', q: 'On which date was the Constitution adopted vs. brought into full force?', opts: ['26 Jan 1949 & 15 Aug 1950', '26 Nov 1949 & 26 Jan 1950', '9 Dec 1946 & 26 Nov 1949', '26 Nov 1950 & 26 Jan 1951'], ans: 1, exp: 'Adopted on 26 Nov 1949 (Constitution Day); commenced in full on 26 Jan 1950.' },
+            { id: 'sk6', diff: 'Hard', trap: 'Committees', q: 'Which committee pair is correctly matched with its chair?', opts: ['Union Powers – Patel', 'Provincial Constitution – Nehru', 'Rules of Procedure – Rajendra Prasad', 'Drafting – B.N. Rau'], ans: 2, exp: 'Rajendra Prasad chaired Rules of Procedure & Steering; Nehru chaired Union committees; Patel chaired Provincial & FR.' }
+          ]
+        },
+        rights: {
+          containerId: 'practice-bank-rights',
+          label: 'Module 2 Recall',
+          title: 'FR, DPSP, Duties & Writs — Concept Recall Drill',
+          prompts: [
+            'Citizen-only FRs (15, 16, 19, 29, 30)',
+            'Art. 32 (SC) vs. Art. 226 (HC) writ scope',
+            'Art. 51A(k) 11th Duty (86th Amendment)'
+          ],
+          questions: [
+            { id: 'rt1', diff: 'Medium', trap: 'Reasonable Classification', q: 'Progressive income tax slabs (0% for low income, 30% for high income) primarily test which concept?', opts: ['Abolition of titles (Art. 18)', 'Reasonable classification under Art. 14', 'Freedom of profession (Art. 19)', 'Protection against double jeopardy'], ans: 1, exp: 'Art. 14 permits reasonable classification based on intelligible differentia with rational nexus.' },
+            { id: 'rt2', diff: 'Hard', trap: 'Writ Jurisdiction', q: 'Why is a High Court’s writ power (Art. 226) wider than the Supreme Court’s (Art. 32)?', opts: ['HC can issue 6 writs', 'HC can issue writs for other legal rights too, not only FRs', 'SC cannot issue Certiorari', 'HC writs apply nationwide'], ans: 1, exp: 'Art. 32 is strictly for Fundamental Rights; Art. 226 covers FRs plus any other legal purpose.' },
+            { id: 'rt3', diff: 'Medium', trap: 'Writs', q: 'Which writ is preventive-only and stops a lower court from exceeding jurisdiction while proceedings are pending?', opts: ['Certiorari', 'Mandamus', 'Prohibition', 'Quo Warranto'], ans: 2, exp: 'Prohibition prevents excess jurisdiction before judgment; Certiorari quashes orders after/during.' },
+            { id: 'rt4', diff: 'Easy', trap: 'DPSP Articles', q: 'Which DPSP Article directs separation of judiciary from the executive in public services?', opts: ['Art. 40', 'Art. 44', 'Art. 48A', 'Art. 50'], ans: 3, exp: 'Art. 50 = Separation of judiciary from executive; Art. 40 = Village Panchayats; Art. 44 = UCC.' },
+            { id: 'rt5', diff: 'Medium', trap: 'Fundamental Duties', q: 'Which amendment added the 11th Fundamental Duty regarding education of children aged 6–14?', opts: ['42nd (1976)', '44th (1978)', '86th (2002)', '91st (2003)'], ans: 2, exp: '86th Amendment (2002) added Art. 21A, revised Art. 45, and inserted Art. 51A(k).' },
+            { id: 'rt6', diff: 'Hard', trap: 'FR Scope', q: 'Which right was removed from Fundamental Rights and placed under Art. 300A?', opts: ['Right to Privacy', 'Right to Property', 'Right to Education', 'Right to Information'], ans: 1, exp: '44th Amendment (1978) shifted Right to Property from Art. 31 to a constitutional/legal right under Art. 300A.' }
+          ]
+        },
+        machinery: {
+          containerId: 'practice-bank-machinery',
+          label: 'Module 3 Recall',
+          title: 'Union & State Machinery — Concept Recall Drill',
+          prompts: [
+            'Pardon limits: Art. 72 (death OK) vs. Art. 161 (no death)',
+            'Joint sitting (Art. 108) exceptions',
+            'MH seats: 48 LS, 19 RS, 288 MLA, 78 MLC'
+          ],
+          questions: [
+            { id: 'mc1', diff: 'Easy', trap: 'Pardon Power', q: 'Can the Governor of Maharashtra pardon a sentence awarded by a court-martial or a death sentence?', opts: ['Yes, under Art. 161', 'Only with CM advice', 'No; only the President can under Art. 72', 'Only after HC concurrence'], ans: 2, exp: 'Art. 161 excludes death sentences and court-martial punishments, which belong to the President (Art. 72).' },
+            { id: 'mc2', diff: 'Medium', trap: 'Ordinances', q: 'Maximum life of a State Ordinance after reassembly of the Legislature without approval is:', opts: ['14 days', '6 weeks', '3 months', '6 months'], ans: 1, exp: 'Under Art. 213 (and Art. 123), an ordinance lapses 6 weeks from reassembly unless approved earlier.' },
+            { id: 'mc3', diff: 'Hard', trap: 'Joint Sitting', q: 'Which bill can trigger a Joint Sitting of Parliament under Art. 108?', opts: ['Money Bill (Art. 110)', 'Constitution Amendment Bill (Art. 368)', 'Ordinary Bill after deadlock', 'Appropriation Bill'], ans: 2, exp: 'Joint sitting applies ONLY to Ordinary Bills (and certain financial bills), never Money or Art. 368 bills.' },
+            { id: 'mc4', diff: 'Medium', trap: 'MH Representation', q: 'What is Maharashtra’s exact count of Lok Sabha, Rajya Sabha, Vidhan Sabha, and Vidhan Parishad seats?', opts: ['48, 18, 288, 78', '48, 19, 288, 78', '46, 19, 288, 75', '48, 19, 284, 78'], ans: 1, exp: 'Maharashtra has 48 Lok Sabha, 19 Rajya Sabha, 288 Vidhan Sabha, and 78 Vidhan Parishad seats.' },
+            { id: 'mc5', diff: 'Easy', trap: 'Law Officers', q: 'Who has the right to speak and take part in proceedings of a State Legislature without voting rights?', opts: ['Attorney General', 'Solicitor General', 'Advocate General (Art. 165)', 'Chief Secretary'], ans: 2, exp: 'Advocate General (Art. 165) is the State’s highest law officer; Attorney General (Art. 76) is for the Union.' }
+          ]
+        },
+        local: {
+          containerId: 'practice-bank-local',
+          label: 'Module 4 Recall',
+          title: 'Panchayati Raj & Urban Bodies (MH) — Concept Recall Drill',
+          prompts: [
+            'Vasantrao Naik Committee (1960) & MH Act 1961',
+            'ZP CEO (IAS) vs. Panchayat Samiti BDO',
+            '11th Schedule (29) vs. 12th Schedule (18)'
+          ],
+          questions: [
+            { id: 'lc1', diff: 'Medium', trap: 'MH Committees', q: 'In Maharashtra’s Panchayati Raj, which tier was made the strongest executive body on Vasantrao Naik Committee’s advice?', opts: ['Gram Sabha', 'Gram Panchayat', 'Panchayat Samiti', 'Zilla Parishad'], ans: 3, exp: 'Vasantrao Naik Committee (1960) recommended Zilla Parishad as the strongest tier.' },
+            { id: 'lc2', diff: 'Easy', trap: 'Administrative Heads', q: 'Match correctly: Zilla Parishad executive head & Panchayat Samiti executive head.', opts: ['BDO & CEO', 'CEO (IAS) & BDO', 'Collector & Gramsevak', 'Sabhapati & Sarpanch'], ans: 1, exp: 'Zilla Parishad CEO is typically IAS; Panchayat Samiti administrative head is the Block Development Officer (BDO).' },
+            { id: 'lc3', diff: 'Medium', trap: 'Schedules & Subjects', q: 'How many subjects are listed in the 11th Schedule (Panchayats) and 12th Schedule (Municipalities)?', opts: ['18 & 29', '29 & 18', '24 & 18', '29 & 12'], ans: 1, exp: '11th Schedule = 29 subjects; 12th Schedule = 18 subjects.' },
+            { id: 'lc4', diff: 'Hard', trap: 'Gram Sabha', q: 'Which Article specifically provides for the Gram Sabha in Panchayati Raj?', opts: ['Art. 243', 'Art. 243A', 'Art. 243D', 'Art. 243K'], ans: 1, exp: 'Art. 243A = Gram Sabha; Art. 243D = Reservation; Art. 243K = State Election Commission.' },
+            { id: 'lc5', diff: 'Easy', trap: 'ULBs', q: 'Which body governs a transitional area changing from rural to urban under the 74th Amendment?', opts: ['Cantonment Board', 'Municipal Corporation', 'Nagar Panchayat', 'Zilla Parishad'], ans: 2, exp: 'Nagar Panchayat serves transitional areas; Municipal Council serves smaller towns; Municipal Corporation serves large cities.' }
+          ]
+        },
+        bodies: {
+          containerId: 'practice-bank-bodies',
+          label: 'Module 5 Recall',
+          title: 'Federalism, Emergency & Bodies — Concept Recall Drill',
+          prompts: [
+            'Concurrent List (42nd shift) & Art. 248 residuary',
+            'Art. 352 (1 mo) vs. Art. 356/360 (2 mos)',
+            'RTI 30 days / 48 hrs & MH RTS 2015'
+          ],
+          questions: [
+            { id: 'bd1', diff: 'Medium', trap: '7th Schedule', q: 'Education and Forests were shifted from the State List to the Concurrent List by which amendment?', opts: ['24th', '42nd', '44th', '73rd'], ans: 1, exp: '42nd Amendment (1976) moved 5 subjects (Education, Forests, Weights & Measures, Protection of wild animals/birds, Administration of justice) to Concurrent List.' },
+            { id: 'bd2', diff: 'Hard', trap: 'Emergency Windows', q: 'Parliamentary approval window for National Emergency (Art. 352) vs. President’s Rule (Art. 356) is:', opts: ['2 months & 1 month', '1 month & 2 months', '6 weeks & 1 month', '14 days & 1 month'], ans: 1, exp: 'Art. 352 requires approval within 1 month (44th Amend.); Art. 356 & Art. 360 allow 2 months.' },
+            { id: 'bd3', diff: 'Easy', trap: 'Body Status', q: 'Which body is statutory/non-constitutional rather than constitutional?', opts: ['Finance Commission (Art. 280)', 'CAG (Art. 148)', 'NHRC (Act 1993)', 'Election Commission (Art. 324)'], ans: 2, exp: 'NHRC is a statutory body under the Protection of Human Rights Act, 1993.' },
+            { id: 'bd4', diff: 'Medium', trap: 'RTI Timelines', q: 'Under the RTI Act, 2005, what is the standard reply limit and the life-or-liberty limit?', opts: ['15 days & 24 hours', '30 days & 48 hours', '45 days & 72 hours', '30 days & 7 days'], ans: 1, exp: 'Normal RTI response is 30 days; matters concerning life or liberty must be answered within 48 hours.' },
+            { id: 'bd5', diff: 'Medium', trap: 'Commissions', q: 'Which commission recommended a permanent Inter-State Council (Art. 263) and restraint in Governor’s role?', opts: ['Sarkaria Commission', 'Kothari Commission', 'Fazl Ali Commission', 'Verma Commission'], ans: 0, exp: 'Sarkaria Commission (1983) recommended institutionalizing the Inter-State Council and greater restraint on Art. 356.' }
+          ]
+        }
+      };
+
+      const moduleOrder = [
+        { key: 'skeleton', name: '1. Skeleton', total: moduleBanks.skeleton.questions.length },
+        { key: 'rights', name: '2. Rights', total: moduleBanks.rights.questions.length },
+        { key: 'machinery', name: '3. Union/State', total: moduleBanks.machinery.questions.length },
+        { key: 'local', name: '4. Panchayati Raj', total: moduleBanks.local.questions.length },
+        { key: 'bodies', name: '5. Bodies/Emerg.', total: moduleBanks.bodies.questions.length },
+        { key: 'core12', name: '6. Core 12 Quiz', total: 12 }
+      ];
+
+      function scoreQuestion(q) {
+        if (!answeredMap.has(q.id)) return 0;
+        return Number(answeredMap.get(q.id)) === q.ans ? 1 : 0;
+      }
+
+      function renderModuleBank(key) {
+        const cfg = moduleBanks[key];
+        const host = document.getElementById(cfg.containerId);
+        if (!host) return;
+        const diffFilter = host.dataset.diff || 'all';
+        const visibleQs = cfg.questions.filter(q => diffFilter === 'all' || q.diff === diffFilter);
+        const correctCount = cfg.questions.reduce((acc, q) => acc + scoreQuestion(q), 0);
+
+        host.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${cfg.label} • Active Recall</span>
+              <h3 class="text-base font-extrabold">${cfg.title}</h3>
+              <div class="flex flex-wrap gap-1.5 mt-1.5">
+                ${cfg.prompts.map(p => `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Recall: ${p}</span>`).join('')}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+              <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-900 dark:bg-indigo-900/50 dark:text-indigo-200">Score: ${correctCount} / ${cfg.questions.length}</span>
+              <select class="mod-diff-select px-2.5 py-1 rounded-lg text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800" data-mod="${key}">
+                <option value="all" ${diffFilter === 'all' ? 'selected' : ''}>All Levels</option>
+                <option value="Easy" ${diffFilter === 'Easy' ? 'selected' : ''}>Easy</option>
+                <option value="Medium" ${diffFilter === 'Medium' ? 'selected' : ''}>Medium</option>
+                <option value="Hard" ${diffFilter === 'Hard' ? 'selected' : ''}>Hard</option>
+              </select>
+              <button type="button" class="mod-reset-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700" data-mod="${key}">Reset</button>
+            </div>
+          </div>
+          <div class="mt-3 space-y-3">
+            ${visibleQs.map((q, idx) => buildQuestionCardHtml(q, idx + 1, key)).join('')}
+          </div>
+        `;
+
+        host.querySelector('.mod-diff-select').addEventListener('change', e => {
+          host.dataset.diff = e.target.value;
+          renderModuleBank(key);
+        });
+        host.querySelector('.mod-reset-btn').addEventListener('click', () => {
+          cfg.questions.forEach(q => answeredMap.delete(q.id));
+          persistState();
+          renderModuleBank(key);
+          renderGrandBank();
+        });
+        bindQuestionEvents(host, () => {
+          renderModuleBank(key);
+          renderGrandBank();
+        });
+      }
+
+      function buildQuestionCardHtml(q, num, topicLabel) {
+        const chosen = answeredMap.has(q.id) ? Number(answeredMap.get(q.id)) : null;
+        const isFlagged = flaggedSet.has(q.id);
+        const diffColor = q.diff === 'Easy'
+          ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200'
+          : q.diff === 'Medium'
+            ? 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200'
+            : 'bg-rose-100 text-rose-900 dark:bg-rose-900/40 dark:text-rose-200';
+
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-bold text-slate-500 dark:text-slate-400">Q${num}.</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-900 dark:bg-indigo-900/50 dark:text-indigo-200">${topicLabel}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${diffColor}">${q.diff}</span>
+                <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Trap: ${q.trap}</span>
+              </div>
+              <button type="button" class="flag-btn px-2 py-0.5 rounded text-[10px] font-bold border no-print ${isFlagged ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-600'}" data-qid="${q.id}">
+                ${isFlagged ? '🚩 Flagged' : '🏳️ Flag'}
+              </button>
+            </div>
+            <div class="font-bold text-slate-900 dark:text-white mb-2">${q.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              ${q.opts.map((opt, oi) => {
+                let cls = 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 hover:border-indigo-500';
+                if (chosen !== null) {
+                  if (oi === q.ans) cls = 'border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/40 font-bold text-emerald-900 dark:text-emerald-200';
+                  else if (oi === chosen) cls = 'border-2 border-rose-600 bg-rose-50 dark:bg-rose-900/40 font-bold text-rose-900 dark:text-rose-200';
+                }
+                return `<button type="button" class="bank-opt text-left px-3 py-2 rounded-lg border transition ${cls}" data-qid="${q.id}" data-oi="${oi}">${opt}</button>`;
+              }).join('')}
+            </div>
+            <div class="mt-2 p-2.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-slate-700 dark:text-slate-200 ${chosen === null ? 'hidden' : ''}">
+              <strong>${chosen === q.ans ? '✅ Correct!' : '❌ Incorrect.'}</strong> ${q.exp}
+            </div>
+          </div>
+        `;
+      }
+
+      const allQuestionsFlat = Object.entries(moduleBanks).flatMap(([key, cfg]) =>
+        cfg.questions.map(q => ({ ...q, modKey: key, modLabel: cfg.label }))
+      );
+
+      function bindQuestionEvents(scopeEl, onChange) {
+        scopeEl.querySelectorAll('.bank-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qid = btn.dataset.qid;
+            if (answeredMap.has(qid)) return;
+            answeredMap.set(qid, Number(btn.dataset.oi));
+            persistState();
+            onChange();
+          });
+        });
+        scopeEl.querySelectorAll('.flag-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qid = btn.dataset.qid;
+            if (flaggedSet.has(qid)) flaggedSet.delete(qid);
+            else flaggedSet.add(qid);
+            persistState();
+            onChange();
+          });
+        });
+      }
+
+      let grandTopic = 'all';
+      let grandFlaggedOnly = false;
+      const grandChipsEl = document.getElementById('grand-topic-chips');
+      const grandSearchEl = document.getElementById('grand-search');
+      const grandFlagBtn = document.getElementById('grand-flagged-only');
+      const grandContainer = document.getElementById('grand-bank-container');
+      const grandScorePill = document.getElementById('grand-score-pill');
+      const masteryGrid = document.getElementById('mastery-summary-grid');
+
+      function renderGrandChips() {
+        const topics = [
+          { k: 'all', label: 'All (28)' },
+          { k: 'skeleton', label: 'Skeleton' },
+          { k: 'rights', label: 'FR/DPSP/Writs' },
+          { k: 'machinery', label: 'Union/State' },
+          { k: 'local', label: 'Panchayati Raj' },
+          { k: 'bodies', label: 'Bodies/Emerg.' }
+        ];
+        grandChipsEl.innerHTML = topics.map(t => `
+          <button type="button" class="g-chip px-2.5 py-1 rounded-full text-[11px] font-bold border transition ${grandTopic === t.k ? 'bg-indigo-900 text-white border-indigo-900' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700'}" data-tk="${t.k}">${t.label}</button>
+        `).join('');
+        grandChipsEl.querySelectorAll('.g-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            grandTopic = btn.dataset.tk;
+            renderGrandBank();
+          });
+        });
+      }
+
+      function renderMasteryGrid() {
+        masteryGrid.innerHTML = moduleOrder.map(m => {
+          let done = 0;
+          if (m.key === 'core12') {
+            done = Number((document.getElementById('quiz-score').textContent || '0').split('/')[0].replace(/\D/g, '')) || 0;
+          } else {
+            done = moduleBanks[m.key].questions.reduce((acc, q) => acc + scoreQuestion(q), 0);
+          }
+          const pct = Math.round((done / m.total) * 100);
+          return `
+            <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+              <div class="font-bold truncate">${m.name}</div>
+              <div class="text-[11px] text-indigo-700 dark:text-indigo-300 font-extrabold mt-0.5">${done}/${m.total} (${pct}%)</div>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 mt-1.5 overflow-hidden">
+                <div class="h-full bg-emerald-600 transition-all" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderGrandBank() {
+        renderGrandChips();
+        const qText = (grandSearchEl.value || '').trim().toLowerCase();
+        const totalCorrect = allQuestionsFlat.reduce((acc, q) => acc + scoreQuestion(q), 0);
+        grandScorePill.textContent = `Grand Score: ${totalCorrect} / ${allQuestionsFlat.length}`;
+        grandFlagBtn.textContent = `🚩 Flagged (${flaggedSet.size})`;
+
+        const filtered = allQuestionsFlat.filter(q => {
+          if (grandTopic !== 'all' && q.modKey !== grandTopic) return false;
+          if (grandFlaggedOnly && !flaggedSet.has(q.id)) return false;
+          if (qText && !(q.q + ' ' + q.trap + ' ' + q.exp + ' ' + q.opts.join(' ')).toLowerCase().includes(qText)) return false;
+          return true;
+        });
+
+        grandContainer.innerHTML = filtered.length
+          ? filtered.map((q, idx) => buildQuestionCardHtml(q, idx + 1, q.modLabel)).join('')
+          : '<div class="p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 text-center">No questions match the active filter/search.</div>';
+
+        bindQuestionEvents(grandContainer, () => {
+          Object.keys(moduleBanks).forEach(renderModuleBank);
+          renderGrandBank();
+        });
+        renderMasteryGrid();
+      }
+
+      grandSearchEl.addEventListener('input', renderGrandBank);
+      grandFlagBtn.addEventListener('click', () => {
+        grandFlaggedOnly = !grandFlaggedOnly;
+        grandFlagBtn.classList.toggle('ring-2', grandFlaggedOnly);
+        grandFlagBtn.classList.toggle('ring-amber-500', grandFlaggedOnly);
+        renderGrandBank();
+      });
+
+      document.getElementById('grand-reset-btn').addEventListener('click', () => {
+        allQuestionsFlat.forEach(q => answeredMap.delete(q.id));
+        flaggedSet.clear();
+        persistState();
+        Object.keys(moduleBanks).forEach(renderModuleBank);
+        renderGrandBank();
+      });
+
+      // Optional Grand Bank Timer
+      let timerSec = 0;
+      let timerId = null;
+      const timerBtn = document.getElementById('grand-timer-toggle');
+      const timerDisp = document.getElementById('grand-timer-display');
+      timerBtn.addEventListener('click', () => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          timerBtn.textContent = '⏱️ Resume Timer';
+        } else {
+          timerId = setInterval(() => {
+            timerSec++;
+            const mm = String(Math.floor(timerSec / 60)).padStart(2, '0');
+            const ss = String(timerSec % 60).padStart(2, '0');
+            timerDisp.textContent = `${mm}:${ss}`;
+          }, 1000);
+          timerBtn.textContent = '⏸️ Pause Timer';
+        }
+      });
+
+      // Sync mastery bar whenever Core 12 Quiz updates
+      document.getElementById('quiz-container').addEventListener('click', () => setTimeout(renderMasteryGrid, 0));
+      document.getElementById('quiz-reset').addEventListener('click', () => setTimeout(renderMasteryGrid, 0));
+
+      Object.keys(moduleBanks).forEach(renderModuleBank);
+      renderGrandBank();
+    });
+  </script>
+</body>
+</html>
