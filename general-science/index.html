@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MPSC Group C Prelims — General Science &amp; High-Yield PYQ Atlas</title>
+  <title>MPSC Group C Prelims — General Science &amp; Official PYQ Atlas (2020–2026)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -67,6 +67,7 @@
         <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-teal-100 hover:bg-teal-800" data-target="tab-chem">4. Chemistry &amp; Alloys</button>
         <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-teal-100 hover:bg-teal-800" data-target="tab-phys">5. Physics &amp; Space</button>
         <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-teal-100 hover:bg-teal-800" data-target="tab-grand">6. Grand CBT Mock (60 Qs)</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-cyan-200 hover:bg-teal-800" data-target="tab-pyq165">7. Official PYQs (2020–2026)</button>
       </div>
     </nav>
   </header>
@@ -415,6 +416,54 @@
       </div>
     </section>
 
+    <!-- ================= TAB 7: OFFICIAL PYQs (2020–2026) — ALL 165 VERBATIM QUESTIONS ================= -->
+    <section id="tab-pyq165" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-cyan-400">11 Papers • 165 Total Slots (160 Keyed + 5 Cancelled) • Set A Official Key</span>
+            <h2 class="text-lg font-extrabold">Official MPSC Science PYQs (2020–2026)</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <span id="pyq-timer" class="px-3 py-1.5 rounded-lg bg-slate-900 text-cyan-300 font-mono text-xs font-bold">90:00</span>
+            <button id="pyq-timer-btn" type="button" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold">Start Timer</button>
+            <button id="pyq-timer-reset" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Reset Timer</button>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-[11px] font-bold text-rose-900 dark:text-rose-200 cursor-pointer">
+              <input id="pyq-neg-toggle" type="checkbox" checked class="accent-rose-600" /> -0.25 Neg.
+            </label>
+            <button id="pyq-reset-all" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold">Clear All 165</button>
+          </div>
+        </div>
+
+        <!-- 6-Box Scorecard -->
+        <div id="pyq-scorecard" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-center text-xs"></div>
+
+        <!-- Paper & Flag Filters -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <select id="pyq-paper-filter" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
+            <option value="all">All 11 Papers (165 Qs)</option>
+            <option value="GB20">Group B Prelims 2020 (4 Sep 2021) — Q46–60</option>
+            <option value="GB21">Group B Prelims 2021 (26 Feb 2022) — Q56–70</option>
+            <option value="GB22">Group B Prelims 2022 (8 Oct 2022) — Q71–85</option>
+            <option value="CB23">Combined B &amp; C Prelims 2023 (30 Apr 2023) — Q66–80</option>
+            <option value="GB24">Group B Prelims 2024 (2 Feb 2025) — Q66–80</option>
+            <option value="GB25">Group B Prelims 2025 (4 Jan 2026) — Q66–80</option>
+            <option value="GB26">Group B Prelims 2026 (14 Jun 2026) — Q66–80</option>
+            <option value="GC21">Group C Prelims 2021 (3 Apr 2022) — Q71–85</option>
+            <option value="GC22">Group C Prelims 2022 (5 Nov 2022) — Q71–85</option>
+            <option value="GC24">Group C Prelims 2024 (1 Jun 2025) — Q66–80</option>
+            <option value="GC25">Group C Prelims 2025 (11 Jan 2026) — Q66–80</option>
+          </select>
+          <button id="pyq-flag-filter" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-teal-300 bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-cyan-200">
+            🚩 Flagged Only (0)
+          </button>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">Note: 5 cancelled questions (GB20 Q48, CB23 Q74, GB26 Q66, GC22 Q72, GC24 Q69) are excluded from scoring.</span>
+        </div>
+
+        <div id="pyq-cbt-host" class="no-print"></div>
+      </div>
+    </section>
+
   </main>
 
   <script>
@@ -436,6 +485,7 @@
           btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-teal-950 shadow-sm';
           tabPanels.forEach(p => p.classList.toggle('active', p.id === targetId));
           if (targetId === 'tab-grand') renderGrandCBT();
+          if (targetId === 'tab-pyq165') renderPYQ();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
@@ -888,6 +938,381 @@
       });
 
       renderGrandCBT();
+
+      // ================= TAB 7: ALL 165 OFFICIAL MPSC SCIENCE PYQs (2020–2026) =================
+      const paperMeta = {
+        GB20: 'Group B Prelims 2020 (held 4 Sep 2021)',
+        GB21: 'Group B Prelims 2021 (held 26 Feb 2022)',
+        GB22: 'Group B Prelims 2022 (held 8 Oct 2022)',
+        CB23: 'Combined B & C Prelims 2023 (held 30 Apr 2023)',
+        GB24: 'Group B Prelims 2024 (held 2 Feb 2025)',
+        GB25: 'Group B Prelims 2025 (held 4 Jan 2026)',
+        GB26: 'Group B Prelims 2026 (held 14 Jun 2026)',
+        GC21: 'Group C Prelims 2021 (held 3 Apr 2022)',
+        GC22: 'Group C Prelims 2022 (held 5 Nov 2022)',
+        GC24: 'Group C Prelims 2024 (held 1 Jun 2025)',
+        GC25: 'Group C Prelims 2025 (held 11 Jan 2026)'
+      };
+
+      const pyq165 = [
+        // Group B 2020 (Q46-60)
+        {id:'GB20_46',p:'GB20',n:46,q:'Which method is used to determine the distance of different stars from the Earth?',o:['Gravitational method','Parallax method','Parallel method','Direct method'],a:1},
+        {id:'GB20_47',p:'GB20',n:47,q:'Working of a solar cell is based on',o:['Stark effect','Coulomb effect','Zeeman effect','Photovoltaic effect'],a:3},
+        {id:'GB20_48',p:'GB20',n:48,q:'Who was the earliest to use algebra to solve astronomical problems?',o:['Bhaskara','Brahmagupta','Aryabhata','None of the above'],a:-1},
+        {id:'GB20_49',p:'GB20',n:49,q:'The copper alloy German Silver contains',o:['Cu, Zn, Ag','Cu, Zn, Ni','Cu, Ni, Ag','Cu, Zn, Al'],a:1},
+        {id:'GB20_50',p:'GB20',n:50,q:'A crystalline solid has\na. definite geometry.\nb. sharp melting point.\nc. anisotropic property.',o:['a and b is correct','b and c is correct','a and c is correct','All of the above are correct'],a:3},
+        {id:'GB20_51',p:'GB20',n:51,q:'According to Moseley, the basis for the periodic arrangement of elements is',o:['Atomic weight','Atomic mass','Atomic number','Atomic volume'],a:2},
+        {id:'GB20_52',p:'GB20',n:52,q:'The five kingdoms under the recent scheme of classification are\na. Protista, Fungi, Mammalia, Annelida, Plantae\nb. Monera, Protista, Fungi, Plantae, Animalia\nc. Protista, Fungi, Plantae, Porifera, Animalia\nd. Monera, Fungi, Mammalia, Plantae, Animalia\nWhich option is correct?',o:['Only c','Only b','Only a','Only d'],a:1},
+        {id:'GB20_53',p:'GB20',n:53,q:'A toxic substance responsible for chills and high fever recurring every three to four days in malaria fever is due to',o:['Interferon','Hemozoin','Hirudin','Colostrum'],a:1},
+        {id:'GB20_54',p:'GB20',n:54,q:'The disease "African Sleeping Sickness" is caused by which of the following parasites?',o:['Trypanosoma','Paramoecium','Mosquito','Tapeworm'],a:0},
+        {id:'GB20_55',p:'GB20',n:55,q:'Algae and fungi are classified in which of the following groups?',o:['Gymnosperms','Thallophytes','Angiosperms','Bryophytes'],a:1},
+        {id:'GB20_56',p:'GB20',n:56,q:'In which of the following plant diseases is the chlorophyll of the leaves destroyed and the leaves shrink?',o:['Mosaic disease of tobacco','Citrus canker','Smut of jowar','Rhizoctonia'],a:0},
+        {id:'GB20_57',p:'GB20',n:57,q:'Which of the following biofertilizers is added in rice fields?',o:['Red algae','Brown algae','Rhizobium','Blue green algae'],a:3},
+        {id:'GB20_58',p:'GB20',n:58,q:'Mechanisms by which bacteria become resistant to antimicrobial agents are\na. Alteration in surface receptors for drugs\nb. MDR pump\nc. Secretion of inactivating enzymes',o:['Only a and b','a, b and c','Only a and c','Only b and c'],a:1},
+        {id:'GB20_59',p:'GB20',n:59,q:'Staphylococcal food poisoning is caused by',o:['ingestion of preformed enterotoxin','colonisation of mucosal surface followed by production of toxin','colonisation of wound or abscess followed by local toxin production','All of the above reasons'],a:0},
+        {id:'GB20_60',p:'GB20',n:60,q:'National Salmonella Phage Typing Centre is at',o:['Lady Hardinge Medical College, New Delhi','Maulana Azad Medical College, New Delhi','National Institute of Cholera and Enteric Disease, Kolkata','National Centre for Disease Control'],a:0},
+
+        // Group B 2021 (Q56-70)
+        {id:'GB21_56',p:'GB21',n:56,q:'A neutron having energy of 0.025 eV is a/an',o:['Thermal neutron','Epithermal neutron','Fast neutron','Slow neutron'],a:0},
+        {id:'GB21_57',p:'GB21',n:57,q:'Transfer of heat from a body at low temperature to a body at higher temperature is',o:['impossible','possible by keeping both the bodies in contact','possible by doing some external work','None of the above'],a:2},
+        {id:'GB21_58',p:'GB21',n:58,q:'The minimum audible frequency of sound means',o:['threshold intensity of audibility','lower pitch limit of audibility','upper pitch limit of audibility','None of the above'],a:1},
+        {id:'GB21_59',p:'GB21',n:59,q:'Diamond is a',o:['Metallic crystal','Covalent crystal','Ionic crystal','Molecular crystal'],a:1},
+        {id:'GB21_60',p:'GB21',n:60,q:'The high strength-to-weight ratio of ____ alloy mainly recommends their use in aircraft and automobile industries.',o:['light steel','light titanium','light copper','light aluminium'],a:3},
+        {id:'GB21_61',p:'GB21',n:61,q:'In the lower atmosphere, smog is formed by the reaction between hydrocarbon and nitrogen oxide. This interaction produces ____ as secondary pollutants.',o:['only ozone and aldehydes','only aldehydes and ketones','only aldehydes, ketones, peroxyacyl nitrate','ozone, aldehydes, ketones, peroxyacyl nitrate'],a:3},
+        {id:'GB21_62',p:'GB21',n:62,q:'Amoeba is a protozoan animal because\na. it is a cellular animal without tissues and organs.\nb. it is the simplest and most primitive of all animals.\nc. pseudopodia is present for locomotion.\nd. it is a pore-bearing animal.\nWhich statement/s is/are correct?',o:['Only a','Only a and c','Only a, b and c','Only c and d'],a:2},
+        {id:'GB21_63',p:'GB21',n:63,q:'Choose the correct pair/pairs of animals and their scientific names.\na. Asiatic lion - Panthera leo persica\nb. Royal Bengal Tiger - Panthera tigris\nc. Indian Rhinoceros - Rhinoceros unicornis\nd. Thamin Deer - Cervus eldi',o:['Only b and c','Only c and d','Only a and c','All of the above'],a:3},
+        {id:'GB21_64',p:'GB21',n:64,q:'Which of the following animal groups was/were the first vertebrate to become adapted to life on land?\na. Reptilians  b. Amphibians  c. Mammals  d. Aves',o:['Only c and d','Only b and d','Only a','Only b'],a:3},
+        {id:'GB21_65',p:'GB21',n:65,q:'Who discovered the natural classification system of plants?',o:['Theophrastus','Bentham and Hooker','Carl Linnaeus','G.M. Smith'],a:1},
+        {id:'GB21_66',p:'GB21',n:66,q:'Which of the following is the causal organism of Wheat Rust disease?',o:['Puccinia graminis tritici','Xanthomonas citri','Puccinia purpurea','Plasmopara viticola'],a:0},
+        {id:'GB21_67',p:'GB21',n:67,q:'In agriculture, groundwater is tapped by',o:['canals','sinking wells','ponds','tanks'],a:1},
+        {id:'GB21_68',p:'GB21',n:68,q:'Which of the following cholesterol is considered as good cholesterol?',o:['LDL cholesterol','VLDL cholesterol','LDL and VLDL cholesterol','HDL cholesterol'],a:3},
+        {id:'GB21_69',p:'GB21',n:69,q:'When kidney tubular reabsorption fails, copious urination follows. What is this disease (metabolic disorder) called?',o:['Diabetes mellitus','Diabetes insipidus','Juvenile onset diabetes','Non-insulin dependent diabetes mellitus'],a:1},
+        {id:'GB21_70',p:'GB21',n:70,q:'Which of the following vaccines is administered by the oral route?',o:['Bacillus Calmette-Guerin','Sabin','Salk','Mumps, Measles, Rubella'],a:1},
+
+        // Group B 2022 (Q71-85)
+        {id:'GB22_71',p:'GB22',n:71,q:'Which of the following substances has the highest thermal conductivity?',o:['Wood','Aluminium','Glass','Silver'],a:3},
+        {id:'GB22_72',p:'GB22',n:72,q:'Light enters the eye through a thin membrane called the',o:['Iris','Pupil','Retina','Cornea'],a:3},
+        {id:'GB22_73',p:'GB22',n:73,q:'Echo is heard if the distance between the source of sound and the obstacle is',o:['Less than 17 meters','More than or equal to 17 meters','Less than 7 meters','None of the above'],a:1},
+        {id:'GB22_74',p:'GB22',n:74,q:'In ____ model of an atom, the angular momentum (mvr) of an electron is an integral multiple of the quantity h/2π.',o:["Rutherford's","Dalton's","Bohr's","Fermi's"],a:2},
+        {id:'GB22_75',p:'GB22',n:75,q:'Choose the incorrect answer.',o:['Bonding molecular orbitals are formed by the additive effect of the atomic orbitals.','The electron density in the internuclear region in a bonding molecular orbital is very low.','Energy of the antibonding molecular orbital is higher than that of the combining atomic orbitals.','Antibonding molecular orbitals are represented by σ*, π*, δ*, etc.'],a:1},
+        {id:'GB22_76',p:'GB22',n:76,q:'During biological nitrogen fixation, nitrifying bacteria convert',o:['NO3⁻ to NH4⁺','N2 to NH4⁺','NH4⁺ to NO3⁻','NO3⁻ to N2'],a:2},
+        {id:'GB22_77',p:'GB22',n:77,q:'Match the following:\n(a) Python molurus (b) Naja naja (c) Viper russelli (d) Typhlops braminus\n(i) Haemotoxic (ii) Blind snake (iii) Neurotoxic (iv) Non-poisonous',o:['a-iv, b-iii, c-i, d-ii','a-iii, b-iv, c-ii, d-i','a-i, b-ii, c-iv, d-iii','a-iii, b-i, c-ii, d-iv'],a:0},
+        {id:'GB22_78',p:'GB22',n:78,q:'Which is the correct sequence of larval stages of Aurelia?',o:['Planula, Hydratuba, Scyphistoma, Ephyra','Planula, Ephyra, Scyphistoma, Hydratuba','Scyphistoma, Planula, Hydratuba, Ephyra','Hydratuba, Ephyra, Planula, Scyphistoma'],a:0},
+        {id:'GB22_79',p:'GB22',n:79,q:'Which of the following is/are group/s of reptilian animals?\n(a) Lizard, Snake, Frog and Loris\n(b) Turtle, Gharial, Caiman and Tuatara\n(c) Turtle, Crocodile, Salamander and Lizard\n(d) Salamander, Calotes, Turtle and Frog',o:['Only (b)','Only (b) and (c)','Only (c) and (d)','All of the above'],a:0},
+        {id:'GB22_80',p:'GB22',n:80,q:'Irrigation in the fields of saline tract affects the productivity of crops because of:\n(a) Degradation of soil structure\n(b) Growth inhibition of plants\n(c) Leaf discolouration\n(d) Salt accumulation in soil',o:['(a) only','(a) and (b) only','(a), (b) and (c) only','(a) and (d) only'],a:3},
+        {id:'GB22_81',p:'GB22',n:81,q:'How is the occurrence of an endemic pest defined?',o:['Occurs frequently in months','Occurs in few localities','Occurs in the same area year after year','Occurs in an area in severe form'],a:2},
+        {id:'GB22_82',p:'GB22',n:82,q:'Plants whose seeds are naked are classified in which group?',o:['Angiosperms','Gymnosperms','Tracheophyta','Cryptogams'],a:1},
+        {id:'GB22_83',p:'GB22',n:83,q:'Which of the following viruses is transferred from one person to another via infected needles or unprotected sex?',o:['Dengue virus','Rota virus','Hepatitis A','Hepatitis B'],a:3},
+        {id:'GB22_84',p:'GB22',n:84,q:'Which scientist discovered the small pox vaccine?',o:['Louis Pasteur','Edward Jenner','Alexander Fleming','Selman Waksman'],a:1},
+        {id:'GB22_85',p:'GB22',n:85,q:'Which of the following is used to disinfect surfaces?',o:['Ultraviolet light','Autoclave','Infrared light','Sodium Carbonate'],a:0},
+
+        // Combined B & C 2023 (Q66-80)
+        {id:'CB23_66',p:'CB23',n:66,q:"The 'Chaetophorales' group belongs to which algal class?",o:['Chlorophyta','Charophyta','Cyanophyta','Rhodophyta'],a:0},
+        {id:'CB23_67',p:'CB23',n:67,q:'A plant is killed by over watering because',o:['Water neutralizes the pH of the soil','The roots are deprived of oxygen','Water supports the growth of root parasites','Water does not have all the necessary minerals for plant growth'],a:1},
+        {id:'CB23_68',p:'CB23',n:68,q:'Which group of algae plays a dominant role in nitrogen fixation?',o:['Chlorophyceae','Myxophyceae','Rhodophyceae','Phaeophyceae'],a:1},
+        {id:'CB23_69',p:'CB23',n:69,q:'Which is the correct order of phases of meiosis?',o:['Leptotene, Pachytene, Zygotene, Diplotene, Diakinesis','Leptotene, Diakinesis, Pachytene, Diplotene, Zygotene','Leptotene, Zygotene, Pachytene, Diplotene, Diakinesis','Diakinesis, Diplotene, Pachytene, Zygotene, Leptotene'],a:2},
+        {id:'CB23_70',p:'CB23',n:70,q:'Antimony compounds are recommended for the treatment of',o:['Elephantiasis','Fasciolopsiasis','Schistosomiasis','None of the above'],a:2},
+        {id:'CB23_71',p:'CB23',n:71,q:'Normally in porifera the gametes are formed by',o:['Choanocytes','Archaeocytes','Myocytes','Pinacocytes'],a:1},
+        {id:'CB23_72',p:'CB23',n:72,q:'For each 1°C rise in temperature, the speed of sound in air increases by ____ cm/s.',o:['6.1','0.61','61','16'],a:2},
+        {id:'CB23_73',p:'CB23',n:73,q:'Unit of specific heat in C.G.S. system is',o:['Calories/gram','Calories/gram °C','Calories °C/gram','None of the above'],a:1},
+        {id:'CB23_74',p:'CB23',n:74,q:'The power expended by a current in a resistance is proportional to',o:['Square of the current in the resistance','Cube of the current in the resistance','Square root of the current in the resistance','Square of the potential difference across it'],a:-1},
+        {id:'CB23_75',p:'CB23',n:75,q:'Whooping cough is caused by which bacterial infection?',o:['Staphylococcus aureus','Bordetella pertussis','Streptococcus pyogenes','Salmonella species'],a:1},
+        {id:'CB23_76',p:'CB23',n:76,q:'Which of the following vitamins acts as an antioxidant?',o:['Vitamin A','Vitamin D','Vitamin E','Vitamin K'],a:2},
+        {id:'CB23_77',p:'CB23',n:77,q:'____ are drugs which bind to receptors present in the central nervous system and gastro-intestinal tract.',o:['Cannabinoids','Opioids','Morphine','Coca-alkaloids'],a:1},
+        {id:'CB23_78',p:'CB23',n:78,q:'German Silver is an alloy of',o:['Cu, Zn, Sn','Cu, Ni, Zn','Cu, Zn','Cu, Sn'],a:1},
+        {id:'CB23_79',p:'CB23',n:79,q:'Chemical name of aspirin is',o:['O-Acetyl Salicylic Acid','O-Ethyl Salicylic Acid','O-Methyl Salicylic Acid','O-Benzoyl Salicylic Acid'],a:0},
+        {id:'CB23_80',p:'CB23',n:80,q:'The terms Hard and Soft Acids and Bases were given by',o:['Bronsted','Lewis','Pearson','Franklin'],a:2},
+
+        // Group B 2024 (Q66-80)
+        {id:'GB24_66',p:'GB24',n:66,q:'Match the algae group with a suitable example:\na. Chlorophyceae b. Phaeophyceae c. Rhodophyceae d. Xanthophyceae\ni. Sargassum ii. Botrydium iii. Spirogyra iv. Polysiphonia',o:['a-i, b-ii, c-iii, d-iv','a-ii, b-iv, c-i, d-iii','a-iii, b-i, c-iv, d-ii','a-iv, b-iii, c-ii, d-i'],a:2},
+        {id:'GB24_67',p:'GB24',n:67,q:'Which of the following is called the fruit ripening hormone?',o:['Auxin','Gibberellin','Ethylene','Cytokinin'],a:2},
+        {id:'GB24_68',p:'GB24',n:68,q:'Match the plant disease with the causal agent:\na. Loose smut of wheat b. Black stem rust of wheat c. Tikka disease of groundnut d. Leaf spot of turmeric\ni. Taphrina maculans ii. Cercosporidium personatum iii. Ustilago segetum iv. Puccinia graminis',o:['a-i, b-ii, c-iv, d-iii','a-ii, b-i, c-iii, d-iv','a-iii, b-iv, c-ii, d-i','a-iv, b-iii, c-i, d-ii'],a:2},
+        {id:'GB24_69',p:'GB24',n:69,q:'Which of the following vaccines is given intradermally?',o:['TT','BCG','Japanese Encephalitis','Yellow fever'],a:1},
+        {id:'GB24_70',p:'GB24',n:70,q:'Which colour coded bag is used for human anatomical biomedical waste?',o:['Red bag','Yellow bag','Blue bag','White translucent bag'],a:1},
+        {id:'GB24_71',p:'GB24',n:71,q:'The deficiency of protein in diet is responsible for which disease?',o:['Arthritis','Diabetes','Kwashiorkor',"Parkinson's"],a:2},
+        {id:'GB24_72',p:'GB24',n:72,q:'Characteristics of mammals:\na. Hair present on the body.\nb. Three chambered heart.\nc. Mammary glands are present in females.\nd. Some mammals lay eggs.\nWhich is/are correct?',o:['a and b only','b, c and d','a and c only','a, c and d'],a:3},
+        {id:'GB24_73',p:'GB24',n:73,q:'The class Pisces includes fishes because\na. They are completely adapted to aquatic life.\nb. They have three chambered heart.\nc. They are cold blooded animals.\nd. The body is covered with scales.',o:['only a','only a and b','a, c and d','a, b and c'],a:2},
+        {id:'GB24_74',p:'GB24',n:74,q:'Name the poison found in the nematoblast of Hydra.',o:['Glutathione','Hypnotoxin','Malathion','No poison is found'],a:1},
+        {id:'GB24_75',p:'GB24',n:75,q:'Bronze is an alloy of',o:['Cu/Sn','Cu/Zn','Cu/Pb','Cu/Ni'],a:0},
+        {id:'GB24_76',p:'GB24',n:76,q:'"Zeolites" are used as ____ in the chemical industry.',o:['Catalyst','Lubricant','Mordant','Alloy'],a:0},
+        {id:'GB24_77',p:'GB24',n:77,q:'How many grams of hydrogen can be obtained from two moles of formaldehyde (HCHO) considering 100% reaction and recovery? (H=1, C=12, O=16)',o:['1 gram','2 gram','4 gram','30 gram'],a:2},
+        {id:'GB24_78',p:'GB24',n:78,q:'State whether true or false:\ni. In "Solar PV" technology, solar radiation is directly converted into electrical energy.\nii. In "Solar thermal" technology, solar radiation is converted to heat energy.\niii. Biomass material contains nitrogen only.',o:['False, False, False','True, True, False','True, True, True','True, False, True'],a:1},
+        {id:'GB24_79',p:'GB24',n:79,q:'What kind of waves are produced in a cylinder containing a liquid by moving its piston back and forth?',o:['Longitudinal','Transverse','Both transverse and longitudinal','Neither transverse nor longitudinal'],a:0},
+        {id:'GB24_80',p:'GB24',n:80,q:'In the electromagnetic spectrum, what is the wavelength range of visible light?',o:['1 mm to 700 nm','0.1 m to 1 mm','1 nm to 400 nm','400 nm to 700 nm'],a:3},
+
+        // Group B 2025 (Q66-80)
+        {id:'GB25_66',p:'GB25',n:66,q:'State whether true or false:\n(a) X-rays are electromagnetic waves.\n(b) The wavelength of X-rays is very short.\n(c) X-rays have negative charge.\n(d) X-rays are deflected by electric and magnetic fields.',o:['True, True, False, False','False, False, True, False','True, False, True, False','True, True, True, False'],a:0},
+        {id:'GB25_67',p:'GB25',n:67,q:'Match the pairs:\n(a) Alpha particle (b) Beta particle (c) Unit of radioactivity (d) Gamma rays\n(i) Curie (ii) Electron (iii) Helium nucleus 2He4 (iv) Photon of high energy',o:['a-i, b-ii, c-iii, d-iv','a-i, b-iv, c-ii, d-iii','a-iii, b-i, c-iv, d-ii','a-iii, b-ii, c-i, d-iv'],a:3},
+        {id:'GB25_68',p:'GB25',n:68,q:'Latent heat of fusion is defined as',o:['the amount of heat required to heat unit mass of the substance','the amount of heat required to raise the temperature of a unit mass through 1°C','the amount of heat required to convert unit mass of the substance from solid to liquid at its melting point without rise of temperature','None of the above'],a:2},
+        {id:'GB25_69',p:'GB25',n:69,q:'Which is the correct order of atmospheric layers from ground upwards?',o:['Stratosphere, Mesosphere, Thermosphere, Troposphere','Mesosphere, Thermosphere, Troposphere, Stratosphere','Thermosphere, Troposphere, Stratosphere, Mesosphere','Troposphere, Stratosphere, Mesosphere, Thermosphere'],a:3},
+        {id:'GB25_70',p:'GB25',n:70,q:'Which is the principal ore of Aluminium?',o:['Bauxite','Malachite','Galena','Dolomite'],a:0},
+        {id:'GB25_71',p:'GB25',n:71,q:'What is the atomic mass number of the most abundant isotope of carbon?',o:['6','14','13','12'],a:3},
+        {id:'GB25_72',p:'GB25',n:72,q:'Dentalium belongs to Phylum:',o:['Mollusca','Annelida','Arthropoda','Echinodermata'],a:0},
+        {id:'GB25_73',p:'GB25',n:73,q:'Many species of catfish have taste buds on whisker like projections which help in finding food. These are called:',o:['Interdigitating pharyngeal teeth','Barbels','Molariform teeth','Caniniform teeth'],a:1},
+        {id:'GB25_74',p:'GB25',n:74,q:'Which animal belongs to the group Agnatha, the most primitive vertebrates?',o:['Scoliodon (Dog fish)','Rattus rattus (Black rat)','Petromyzon (Lamprey)','Loris'],a:2},
+        {id:'GB25_75',p:'GB25',n:75,q:'Match the plant group with the correct example:\n(a) Algae (b) Bryophyte (c) Pteridophyte (d) Gymnosperm\n(i) Cycas (ii) Lycopodium (iii) Funaria (iv) Chlamydomonas',o:['a-i, b-ii, c-iii, d-iv','a-ii, b-iv, c-i, d-iii','a-iv, b-iii, c-ii, d-i','a-iii, b-i, c-iv, d-ii'],a:2},
+        {id:'GB25_76',p:'GB25',n:76,q:'Which symptom of phosphorus deficiency is characterised by stunted growth of the entire plant, dark green leaves which may be malformed and contain small areas of dead tissue?',o:['Chlorosis','Wilting','Necrotic spots','Leaf curling'],a:2},
+        {id:'GB25_77',p:'GB25',n:77,q:'Which mineral plays an important role in calcium metabolism of plants?',o:['Manganese','Copper','Zinc','Boron'],a:3},
+        {id:'GB25_78',p:'GB25',n:78,q:'____ vitamin helps in blood clotting.',o:['K','E','D','C'],a:0},
+        {id:'GB25_79',p:'GB25',n:79,q:'ABO blood group was discovered by',o:['William Harvey','Di-castello','Sturli','Karl Landsteiner'],a:3},
+        {id:'GB25_80',p:'GB25',n:80,q:'World Diabetes Day is celebrated on',o:['14 June','29 September','7 April','14 November'],a:3},
+
+        // Group B 2026 (Q66-80)
+        {id:'GB26_66',p:'GB26',n:66,q:'Choose the right answer:\ni. X-rays are ultrasonic waves.\nii. X-rays travel in straight lines.\niii. Soft X-rays have less wavelength than hard X-rays.\niv. Speed of X-rays is less than speed of light.',o:['Only iv is correct','Only i, iii are correct','Only ii, iii are correct','Only i is correct'],a:-1},
+        {id:'GB26_67',p:'GB26',n:67,q:'Say whether true or false:\ni. In fission reaction heavy uranium atoms are used.\nii. Fission reaction releases a large amount of energy.\niii. In fission a heavy atom splits.\niv. In fission, neutrons cause a chain reaction.',o:['True, True, True, False','True, True, True, True','False, True, False, False','False, False, False, True'],a:1},
+        {id:'GB26_68',p:'GB26',n:68,q:'Sound energy is the',o:['Mechanical energy of the vibrating source','Electrical energy of the vibrating source','Magnetic energy of the vibrating source','All of the above'],a:0},
+        {id:'GB26_69',p:'GB26',n:69,q:'Which metal can be obtained from Haematite?',o:['Aluminium (Al)','Zinc (Zn)','Copper (Cu)','Iron (Fe)'],a:3},
+        {id:'GB26_70',p:'GB26',n:70,q:"Which element belongs to the 'p' block in the modern periodic table?",o:['Francium (Fr)','Uranium (U)','Indium (In)','Copper (Cu)'],a:2},
+        {id:'GB26_71',p:'GB26',n:71,q:'How many neutrons are there in an atom of 92U238?\na. 92  b. 238  c. 330  d. 184',o:['(b - a)','(c - a)','(a + d)','(b - d)'],a:0},
+        {id:'GB26_72',p:'GB26',n:72,q:'Which of the following does not belong to phylum coelenterata?',o:['Sea pen','Blue coral','Sea cucumber','Sea fan'],a:2},
+        {id:'GB26_73',p:'GB26',n:73,q:'Which of the following amphibians are blind?',o:['Frogs','Toads','Caecilians','Salamanders'],a:2},
+        {id:'GB26_74',p:'GB26',n:74,q:'Diplodocus belongs to which suborder?',o:['Ornithopoda','Pterodactyloidea','Sauropoda','Amphisbaenia'],a:2},
+        {id:'GB26_75',p:'GB26',n:75,q:'The loss of the upper fertile layer of soil is known as',o:['Pedogenesis','Podzolization','Soil erosion','None of the above'],a:2},
+        {id:'GB26_76',p:'GB26',n:76,q:'Citrus canker disease is caused by',o:['Ustilago maydis','Xanthomonas citri','Claviceps microcephala','Sphacelotheca sorghi'],a:1},
+        {id:'GB26_77',p:'GB26',n:77,q:'____ is considered the best soil for vigorous plant growth.',o:['Sandy soil','Clay soil','Loam soil','None of the above'],a:2},
+        {id:'GB26_78',p:'GB26',n:78,q:'Cerebro-spinal fluid is secreted by the choroid plexuses and circulates in the sub-arachnoid space around the brain and spinal cord.\nA. It is the medium by which oxygen is supplied to the brain.\nB. It carries away waste products.\nC. It supplies nourishment to the brain.\nD. It acts as a buffer protecting the brain and spinal cord.',o:['Only A and B','Only D','A, B, C and D','Only B and C'],a:2},
+        {id:'GB26_79',p:'GB26',n:79,q:'In the human body, regulation of water balance, salt concentration, blood pH, and excretion of waste products and excess salts are performed mainly by',o:['Skin','Small intestine','Liver','Kidney'],a:3},
+        {id:'GB26_80',p:'GB26',n:80,q:'Which of the following are water-soluble vitamins?',o:['Vitamin A and Vitamin D','Vitamin E and Vitamin K','Vitamin B-complex and Vitamin C','Vitamin A and Vitamin K'],a:2},
+
+        // Group C 2021 (Q71-85)
+        {id:'GC21_71',p:'GC21',n:71,q:'Who discovered radioactivity?',o:['Marie Curie','Rutherford','Einstein','Henry Becquerel'],a:3},
+        {id:'GC21_72',p:'GC21',n:72,q:'____ are commonly used as rear view mirrors in vehicles.',o:['Planoconvex mirror','Plane mirror','Concave mirror','Convex mirror'],a:3},
+        {id:'GC21_73',p:'GC21',n:73,q:'Energy equivalent of mass 1 u is',o:['911 MeV','921 MeV','931 MeV','941 MeV'],a:2},
+        {id:'GC21_74',p:'GC21',n:74,q:'Which metal cannot be extracted from an aqueous solution of its salt?',o:['K','Cu','Ag','Au'],a:0},
+        {id:'GC21_75',p:'GC21',n:75,q:'____ is an important ore of aluminium.',o:['Halite','Cryolite','Pyrolusite','Chalcocite'],a:1},
+        {id:'GC21_76',p:'GC21',n:76,q:'The set of elements belonging to the s-block is',o:['Ca, Ba, Ra, Ta','Ca, Ba, Ra, Pa','Be, Re, Ge, Se','Na, Ca, Ba, Ra'],a:3},
+        {id:'GC21_77',p:'GC21',n:77,q:'Which set of terms is best applicable to Obelia?',o:['Polymorphic, Colonial, Aquatic','Marine, Sedentary and Colonial','Marine, Sedentary, Polymorphic','Marine, Sedentary, Colonial, Polymorphic with true alternation of generation'],a:3},
+        {id:'GC21_78',p:'GC21',n:78,q:'The number of legs found in Peripatus is',o:['10-15 pairs','10-20 pairs','14-43 pairs','15-40 pairs'],a:2},
+        {id:'GC21_79',p:'GC21',n:79,q:"The generic name of cockroach 'Periplaneta' was assigned by:",o:['Linnaeus (1758)','De Beer (1973)','Burmeister (1838)','Bentham (1664)'],a:2},
+        {id:'GC21_80',p:'GC21',n:80,q:'Which of the following are known as the Amphibians of the plant kingdom?',o:['Pteridophytes','Bryophytes','Gymnosperms','Angiosperms'],a:1},
+        {id:'GC21_81',p:'GC21',n:81,q:'Insecticides poison insect pests by affecting their',o:['Respiratory system','Nervous system','Muscular system','Circulatory system'],a:1},
+        {id:'GC21_82',p:'GC21',n:82,q:'Which statement/s about inorganic nutrients in plants is/are correct?\n(a) N, S and Fe are macronutrients\n(b) O, Ca and Mg are micronutrients\n(c) Cu, Zn and Mn are essential elements\n(d) B, Mo and Cl are non-essential elements',o:['(a) only','(a) and (b)','(a) and (c)','Only (c)'],a:2},
+        {id:'GC21_83',p:'GC21',n:83,q:'West Nile Encephalitis is the inflammation of the ____ caused by West Nile Virus. It was first diagnosed in the West Nile region of ____.',o:['Brain, Uganda in 1937','Brain, South Africa in 1999','Nervous system, Uganda in 1937','Nervous system, South Africa in 1999'],a:0},
+        {id:'GC21_84',p:'GC21',n:84,q:'White Button Mushrooms are scientifically named as',o:['Pleurotus florida','Volvariella volvaceae','Agaricus bisporus','Eremothecium ashbyi'],a:2},
+        {id:'GC21_85',p:'GC21',n:85,q:'____ hormone is released when water content of blood fluids is less than normal.',o:['Creatinine','Renin','Vasopressin','Angiotensin'],a:2},
+
+        // Group C 2022 (Q71-85)
+        {id:'GC22_71',p:'GC22',n:71,q:'____ are used to know the speed of any vehicle.',o:['Eddy currents','Electric currents','Magnetic induction','None of these'],a:0},
+        {id:'GC22_72',p:'GC22',n:72,q:'A normal eye is not able to see objects closer than 25 cm because:',o:['the focal length of the eye is 25 cm','the distance of the retina from the eye-lens is 25 cm','the eye is not able to decrease the distance between the eye-lens and the retina beyond a limit','the eye is not able to decrease the focal length beyond a limit'],a:-1},
+        {id:'GC22_73',p:'GC22',n:73,q:'When there is relative motion between a source of sound and an observer, there is an apparent change in the frequency heard. This is called',o:["Huygen's effect","Joule's effect",'Doppler effect','Raman effect'],a:2},
+        {id:'GC22_74',p:'GC22',n:74,q:'Which element was responsible for the Minamata epidemic in Japan?',o:['Au','Pt','Ag','Hg'],a:3},
+        {id:'GC22_75',p:'GC22',n:75,q:'Phosphorus pentachloride is formed by ____ hybridisation.',o:['sp2d','sp2d2','sp3d2','sp3d'],a:3},
+        {id:'GC22_76',p:'GC22',n:76,q:'If the valence shell of an element has only one electron with quantum numbers n=2, l=0, m=0, s=+1/2, then the element is',o:['Lithium','Beryllium','Boron','Hydrogen'],a:0},
+        {id:'GC22_77',p:'GC22',n:77,q:'Match the following:\n(a) Salamander (b) Duckbilled Platypus (c) Leech (d) Paramecium\n(i) Poikilothermic (ii) Sanguivorous (iii) Asymmetrical (iv) Egg laying mammal',o:['a-ii, b-i, c-iii, d-iv','a-i, b-iv, c-ii, d-iii','a-i, b-ii, c-iv, d-iii','a-ii, b-iv, c-i, d-iii'],a:1},
+        {id:'GC22_78',p:'GC22',n:78,q:'In heteronereis the gonads are developed in the posterior part of the body. These gonad bearing segments are called:',o:['Epitoke','Atoke','Heterogamy','Metaboly'],a:0},
+        {id:'GC22_79',p:'GC22',n:79,q:'Which of the following fish belongs to class Osteichthyes?',o:['Shark','Sting ray','Catla','Electric ray'],a:2},
+        {id:'GC22_80',p:'GC22',n:80,q:'____ insecticide is present in the neem plant.\n(a) DDT  (b) Azadirachtin  (c) Aldrin  (d) B.H.C.',o:['(a) and (b) only','(b) only','(c) only','(c) and (d) only'],a:1},
+        {id:'GC22_81',p:'GC22',n:81,q:'A plant that does not produce fruit is called\n(a) acarpous  (b) fertile  (c) apocarpus  (d) parthenocarpus',o:['(a) only','(a) and (b) only','(b) and (c) only','(d) only'],a:0},
+        {id:'GC22_82',p:'GC22',n:82,q:'Statement I: Bacillus thuringiensis (Bt) is a microbial pesticide.\nStatement II: Beauveria bassiana is a fungus used as a pesticide.',o:['I is correct and II is incorrect','I is incorrect and II is correct','Both are incorrect','Both are correct'],a:3},
+        {id:'GC22_83',p:'GC22',n:83,q:'The search for an effective malaria vaccine is hampered due to the fact that:',o:['Plasmodium lives inside cells hidden from immune response','Plasmodium changes its surface proteins','Plasmodium requires two hosts to complete life cycle','Both (1) and (2)'],a:3},
+        {id:'GC22_84',p:'GC22',n:84,q:'Which WBC type has the lowest percentage in the blood of a healthy human?',o:['Lymphocytes','Monocytes','Eosinophils','Basophils'],a:3},
+        {id:'GC22_85',p:'GC22',n:85,q:'How does insulin reduce blood glucose?\n(a) Promoting uptake of glucose  (b) Glycogen formation\n(c) Protein synthesis  (d) Fat storage',o:['(a) and (b)','(b) and (d)','(a) and (c)','(a), (b), (c) and (d)'],a:3},
+
+        // Group C 2024 (Q66-80)
+        {id:'GC24_66',p:'GC24',n:66,q:'Which electronic device converts light energy into electric energy?',o:['Photovoltaic diode','Photodiode','L.E.D.','Tunnel Diode'],a:0},
+        {id:'GC24_67',p:'GC24',n:67,q:'Ball bearings are used in machines to reduce',o:['Static Friction','Rolling Friction','Sliding Friction','Fluid Friction'],a:2},
+        {id:'GC24_68',p:'GC24',n:68,q:"Choose the right answer:\n(a) Humans can hear sound of frequency 20 to 20000 Hz.\n(b) Infrasonic waves have frequency more than 20000 Hz.\n(c) Ultrasonic waves have frequency less than 20 Hz.\n(d) Sound waves can't travel through solids.",o:['Only (d) is correct','Only (c) and (d) are correct','All are correct','Only (a) is correct'],a:3},
+        {id:'GC24_69',p:'GC24',n:69,q:'CS2 is used as',o:['Synthetic work','Insecticide','Herbicide','Fungicide'],a:-1},
+        {id:'GC24_70',p:'GC24',n:70,q:'Bronze alloy is a combination of',o:['Copper and Tin','Copper and Zinc','Copper and Nickel','Copper and Iron'],a:0},
+        {id:'GC24_71',p:'GC24',n:71,q:'Which molecule has the largest dipole moment?',o:['CH4','CHCl3','CCl4','CHI3'],a:1},
+        {id:'GC24_72',p:'GC24',n:72,q:'Match the animal with its order:\n(a) Indian earthworm (b) Indian cattle leech (c) Honey bee (d) Bedbug\n(i) Hemiptera (ii) Opisthopora (iii) Gnathobdellida (iv) Hymenoptera',o:['a-iv, b-i, c-iii, d-ii','a-ii, b-iii, c-i, d-iv','a-iii, b-i, c-ii, d-iv','a-ii, b-iii, c-iv, d-i'],a:3},
+        {id:'GC24_73',p:'GC24',n:73,q:'In Petromyzon, the anticoagulant is secreted by',o:['Goblet gland','Mucous gland','Salivary gland','Zymogen cells'],a:2},
+        {id:'GC24_74',p:'GC24',n:74,q:'"Kangaroo" is an animal that belongs to Phylum',o:['Reptilia','Mammalia','Amphibia','Aves'],a:1},
+        {id:'GC24_75',p:'GC24',n:75,q:'Biofertilizers bring about:',o:['addition of Mercury to the soil','nutrient enrichment to the soil','increase in the acidity of soil','decrease in soil fertility'],a:1},
+        {id:'GC24_76',p:'GC24',n:76,q:'Tikka disease of groundnut is caused by:',o:['Fusarium','Cercospora','Colletotrichum','Puccinia'],a:1},
+        {id:'GC24_77',p:'GC24',n:77,q:'Which statement is incorrect about bryophytes?',o:['They are known as amphibians of the plant kingdom.','They require water for reproduction.','They have rhizoids instead of roots.','Rhizopus is an example of them.'],a:3},
+        {id:'GC24_78',p:'GC24',n:78,q:'Oral Polio Vaccine is manufactured in which of these laboratories?\n(a) Haffkine Biopharmaceutical Corporation Ltd.\n(b) Panacea Biotech\n(c) Biomed, Ghaziabad\n(d) National Institute of Nutrition, Hyderabad',o:['(a) only','(a) and (b) only','(a), (b) and (c) only','(d) only'],a:2},
+        {id:'GC24_79',p:'GC24',n:79,q:'The interaction in which one species benefits and the other is neither harmed nor benefited is termed',o:['Mutualism','Parasitism','Amensalism','Commensalism'],a:3},
+        {id:'GC24_80',p:'GC24',n:80,q:'____ mineral deficiency is the most common cause of goiter.',o:['Iodine','Iron','Calcium','Sodium'],a:0},
+
+        // Group C 2025 (Q66-80)
+        {id:'GC25_66',p:'GC25',n:66,q:'Which of the following is not an adverse effect of a hydroelectric power plant?',o:['Air pollution','Soil erosion','Disruption of natural flow','Disruption of natural habitat of aquatic animals'],a:0},
+        {id:'GC25_67',p:'GC25',n:67,q:'A house uses 1 fan of 100 W for 10 hours/day and 2 bulbs of 50 W each for 5 hours/day. If electricity costs Rs 5 per unit (kWh), calculate the bill for 30 days.',o:['150','225','300','375'],a:1},
+        {id:'GC25_68',p:'GC25',n:68,q:'Which rays will not change direction in the presence of a magnetic field?',o:['Alpha rays','Beta rays','Gamma rays','Cathodic rays'],a:2},
+        {id:'GC25_69',p:'GC25',n:69,q:'Brass is an alloy of',o:['Copper and tin','Iron and carbon','Iron and chromium','Copper and zinc'],a:3},
+        {id:'GC25_70',p:'GC25',n:70,q:'Malachite is an ore of',o:['Copper','Iron','Aluminium','Sulphur'],a:0},
+        {id:'GC25_71',p:'GC25',n:71,q:'Calcium and chlorine combine to form calcium chloride by',o:['Covalent bonding','Ionic bonding','Metallic bonding','Hydrogen bonding'],a:1},
+        {id:'GC25_72',p:'GC25',n:72,q:'Which zooids in Cnidarians have a protective cover?',o:['Dactylozooid','Tentaculozooid','Trophozooid','Phyllozooid'],a:3},
+        {id:'GC25_73',p:'GC25',n:73,q:'Kangaroo is a pouched mammal.\na. Found in Australia and Tasmania on grassy plains.\nb. It is terrestrial and herbivorous.\nc. Fore limbs are very long and powerful while hind limbs are very short and weak.\nd. Females have a brood pouch known as Marsupium.\nWhich is/are correct?',o:['Only a','Only a and b','a, b and c','a, b and d'],a:3},
+        {id:'GC25_74',p:'GC25',n:74,q:'Malignant subtertian malaria is caused by',o:['Plasmodium vivax','Plasmodium falciparum','Plasmodium ovale','Plasmodium malariae'],a:1},
+        {id:'GC25_75',p:'GC25',n:75,q:'With the help of which micro-organism do leguminous plants absorb nitrogen from air?\na. Rhizobium  b. Virus  c. Fungus  d. Protozoa',o:['Only a','Only a and b','Only c','Only c and d'],a:0},
+        {id:'GC25_76',p:'GC25',n:76,q:'Which is the causal organism of Tikka disease of groundnut?',o:['Puccinia species','Cercospora personata','Aspergillus species','Ustilago species'],a:1},
+        {id:'GC25_77',p:'GC25',n:77,q:"Mirabilis jalapa (four o'clock plant) belongs to the ____ family.",o:['Acanthaceae','Amaranthaceae','Solanaceae','Nyctaginaceae'],a:3},
+        {id:'GC25_78',p:'GC25',n:78,q:'Which of the following is a natural blood anticoagulant medicine?',o:['Heparin','Sodium citrate','Sodium nitrate','Gum'],a:0},
+        {id:'GC25_79',p:'GC25',n:79,q:'Match the viral diseases and causative viruses:\na. AIDS b. Chickenpox c. Liver damage and cirrhosis d. Hemorrhagic fever\nI. Dengue virus II. Hepatitis B virus III. Varicella-zoster virus IV. Human Immunodeficiency virus',o:['a-III, b-II, c-IV, d-I','a-II, b-IV, c-III, d-I','a-IV, b-III, c-II, d-I','a-III, b-IV, c-I, d-II'],a:2},
+        {id:'GC25_80',p:'GC25',n:80,q:"How much % of 'plasma' is present in human blood?",o:['45','55','60','20'],a:1}
+      ];
+
+      const PYQ_STORE_KEY = 'mpsc_science_pyq165_v1';
+      let pyqStore = { answers: {}, flags: [] };
+      try {
+        const raw = localStorage.getItem(PYQ_STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          pyqStore = {
+            answers: p.answers || {},
+            flags: Array.isArray(p.flags) ? p.flags : []
+          };
+        }
+      } catch (_) {}
+      const pyqFlagSet = new Set(pyqStore.flags);
+      function savePyqStore() {
+        try {
+          localStorage.setItem(PYQ_STORE_KEY, JSON.stringify({
+            answers: pyqStore.answers,
+            flags: Array.from(pyqFlagSet)
+          }));
+        } catch (_) {}
+      }
+
+      let pFlagOnly = false;
+      let pIdx = 0;
+      let pSeconds = 90 * 60;
+      let pTimer = null;
+      const pTimerEl = document.getElementById('pyq-timer');
+      const pTimerBtn = document.getElementById('pyq-timer-btn');
+      function updatePyqTimerText() {
+        const m = String(Math.floor(pSeconds / 60)).padStart(2, '0');
+        const s = String(pSeconds % 60).padStart(2, '0');
+        pTimerEl.textContent = `${m}:${s}`;
+      }
+      pTimerBtn.addEventListener('click', () => {
+        if (pTimer) { clearInterval(pTimer); pTimer = null; pTimerBtn.textContent = 'Resume Timer'; }
+        else {
+          pTimer = setInterval(() => {
+            if (pSeconds > 0) { pSeconds--; updatePyqTimerText(); }
+            else { clearInterval(pTimer); pTimer = null; pTimerBtn.textContent = 'Time Up!'; }
+          }, 1000);
+          pTimerBtn.textContent = 'Pause Timer';
+        }
+      });
+      document.getElementById('pyq-timer-reset').addEventListener('click', () => {
+        clearInterval(pTimer); pTimer = null; pSeconds = 90 * 60; updatePyqTimerText(); pTimerBtn.textContent = 'Start Timer';
+      });
+
+      function renderPYQ() {
+        const paperF = document.getElementById('pyq-paper-filter').value;
+        const useNeg = document.getElementById('pyq-neg-toggle').checked;
+
+        let attempted = 0, correct = 0, wrong = 0, cancelledCount = 0;
+        pyq165.forEach(item => {
+          if (item.a === -1) { cancelledCount++; return; }
+          if (pyqStore.answers[item.id] !== undefined) {
+            attempted++;
+            if (Number(pyqStore.answers[item.id]) === item.a) correct++; else wrong++;
+          }
+        });
+        const totalKeyed = pyq165.length - cancelledCount;
+        const unatt = totalKeyed - attempted;
+        const net = (correct - (useNeg ? wrong * 0.25 : 0)).toFixed(2);
+        const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+        document.getElementById('pyq-scorecard').innerHTML = `
+          <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[10px] text-slate-500 font-bold">Attempted</div><div class="text-base font-extrabold">${attempted}/${totalKeyed}</div></div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40"><div class="text-[10px] text-emerald-700 font-bold">Correct</div><div class="text-base font-extrabold text-emerald-700">${correct}</div></div>
+          <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40"><div class="text-[10px] text-rose-700 font-bold">Wrong</div><div class="text-base font-extrabold text-rose-700">${wrong}</div></div>
+          <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[10px] text-slate-500 font-bold">Unattempted</div><div class="text-base font-extrabold">${unatt}</div></div>
+          <div class="p-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/40"><div class="text-[10px] text-teal-700 font-bold">Net Score</div><div class="text-base font-extrabold text-teal-700">${net}</div></div>
+          <div class="p-2.5 rounded-xl bg-cyan-50 dark:bg-cyan-950/40"><div class="text-[10px] text-cyan-700 font-bold">Accuracy</div><div class="text-base font-extrabold text-cyan-700">${acc}%</div></div>`;
+
+        document.getElementById('pyq-flag-filter').textContent = `🚩 Flagged Only (${pyqFlagSet.size})`;
+
+        const filtered = pyq165.filter(x =>
+          (paperF === 'all' || x.p === paperF) &&
+          (!pFlagOnly || pyqFlagSet.has(x.id))
+        );
+        const host = document.getElementById('pyq-cbt-host');
+        if (!filtered.length) {
+          host.innerHTML = '<div class="p-6 text-center text-xs text-slate-500 border border-dashed rounded-xl">No questions match this filter.</div>';
+          return;
+        }
+        if (pIdx >= filtered.length) pIdx = 0;
+        const q = filtered[pIdx];
+        const isCancelled = q.a === -1;
+        const chosen = pyqStore.answers[q.id] !== undefined ? Number(pyqStore.answers[q.id]) : null;
+        const isFlagged = pyqFlagSet.has(q.id);
+
+        host.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-teal-800 dark:text-cyan-300">${paperMeta[q.p]} • Q${q.n} (${pIdx + 1}/${filtered.length})</span>
+                ${isCancelled
+                  ? '<span class="px-2.5 py-0.5 rounded-full font-extrabold text-[10px] bg-amber-100 text-amber-900 border border-amber-300">Cancelled by MPSC (Excluded from Scoring)</span>'
+                  : '<span class="px-2 py-0.5 rounded font-bold text-[10px] bg-teal-100 text-teal-900 dark:bg-teal-900/50 dark:text-cyan-200">Official Key: Set A</span>'}
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm font-bold whitespace-pre-line leading-relaxed">${q.q}</div>
+              <div class="space-y-2">
+                ${q.o.map((opt, oi) => {
+                  let cls = 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 hover:border-teal-500';
+                  if (isCancelled) {
+                    cls = 'bg-slate-100 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 text-slate-500';
+                  } else if (chosen !== null) {
+                    if (oi === q.a) cls = 'border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/40 font-bold text-emerald-950 dark:text-emerald-200';
+                    else if (oi === chosen) cls = 'border-2 border-rose-600 bg-rose-50 dark:bg-rose-900/40 font-bold text-rose-950 dark:text-rose-200';
+                  }
+                  return `<button type="button" class="p-opt w-full text-left px-3.5 py-2.5 rounded-xl border text-xs transition ${cls}" data-oi="${oi}" ${isCancelled ? 'disabled' : ''}><span class="font-extrabold mr-1.5">(${oi + 1})</span>${opt}</button>`;
+                }).join('')}
+              </div>
+              ${isCancelled
+                ? '<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200"><strong>Cancelled by MPSC:</strong> This question was cancelled in the official final answer key and is excluded from your score and negative marking.</div>'
+                : (chosen !== null
+                  ? `<div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-xs"><strong>${chosen === q.a ? '✅ Correct!' : '❌ Incorrect.'}</strong> Official Set A Answer: <strong>(${q.a + 1}) ${q.o[q.a]}</strong></div>`
+                  : '')}
+              <div class="flex flex-wrap justify-between gap-2 pt-2">
+                <div class="flex gap-2">
+                  <button type="button" id="p-flag-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${isFlagged ? 'bg-purple-600 text-white' : 'bg-white dark:bg-slate-800 border-slate-300'}">${isFlagged ? '🚩 Marked' : 'Mark for Review'}</button>
+                  <button type="button" id="p-clear-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800" ${isCancelled ? 'disabled' : ''}>Clear</button>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" id="p-prev-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">← Prev</button>
+                  <button type="button" id="p-next-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-800 text-white">Next →</button>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 max-h-[380px] overflow-y-auto">
+              <div class="text-xs font-extrabold mb-2">PYQ Palette (${filtered.length})</div>
+              <div class="grid grid-cols-6 gap-1.5">
+                ${filtered.map((item, pi) => {
+                  const ans = pyqStore.answers[item.id] !== undefined;
+                  const flg = pyqFlagSet.has(item.id);
+                  const canc = item.a === -1;
+                  let pcls = 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200';
+                  if (canc) pcls = 'bg-amber-200 text-amber-950 border border-amber-400';
+                  else if (ans && flg) pcls = 'bg-purple-700 text-white ring-2 ring-emerald-400';
+                  else if (flg) pcls = 'bg-purple-600 text-white';
+                  else if (ans) pcls = 'bg-emerald-600 text-white';
+                  if (pi === pIdx) pcls += ' ring-2 ring-offset-1 ring-teal-500';
+                  return `<button type="button" class="p-pal h-7 rounded text-[10px] font-bold ${pcls}" data-pi="${pi}" title="${paperMeta[item.p]} Q${item.n}">${pi + 1}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>`;
+
+        host.querySelectorAll('.p-opt').forEach(b => b.addEventListener('click', () => {
+          if (isCancelled) return;
+          pyqStore.answers[q.id] = Number(b.dataset.oi); savePyqStore(); renderPYQ();
+        }));
+        document.getElementById('p-flag-btn').addEventListener('click', () => {
+          if (pyqFlagSet.has(q.id)) pyqFlagSet.delete(q.id); else pyqFlagSet.add(q.id);
+          savePyqStore(); renderPYQ();
+        });
+        document.getElementById('p-clear-btn').addEventListener('click', () => {
+          delete pyqStore.answers[q.id]; savePyqStore(); renderPYQ();
+        });
+        document.getElementById('p-prev-btn').addEventListener('click', () => { if (pIdx > 0) { pIdx--; renderPYQ(); } });
+        document.getElementById('p-next-btn').addEventListener('click', () => { if (pIdx < filtered.length - 1) { pIdx++; renderPYQ(); } });
+        host.querySelectorAll('.p-pal').forEach(b => b.addEventListener('click', () => { pIdx = Number(b.dataset.pi); renderPYQ(); }));
+      }
+
+      document.getElementById('pyq-paper-filter').addEventListener('change', () => { pIdx = 0; renderPYQ(); });
+      document.getElementById('pyq-neg-toggle').addEventListener('change', renderPYQ);
+      document.getElementById('pyq-flag-filter').addEventListener('click', () => { pFlagOnly = !pFlagOnly; pIdx = 0; renderPYQ(); });
+      document.getElementById('pyq-reset-all').addEventListener('click', () => {
+        pyqStore.answers = {}; pyqFlagSet.clear(); pIdx = 0; savePyqStore(); renderPYQ();
+      });
+
+      renderPYQ();
     });
   </script>
 </body>
