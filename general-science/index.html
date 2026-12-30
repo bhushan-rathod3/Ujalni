@@ -1,3 +1,894 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="ujalni-placeholder"><title>General Science: coming soon</title></head>
-<body style="font-family:sans-serif;text-align:center;padding:4rem 1rem"><h1>General Science</h1><p>Coming soon.</p><p><a href="../">All subjects</a></p></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPSC Group C Prelims — General Science &amp; High-Yield PYQ Atlas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+    .sci-node { cursor: pointer; transition: filter 0.15s ease, transform 0.15s ease; }
+    .sci-node:hover { filter: brightness(1.08) drop-shadow(0 3px 6px rgba(15, 23, 42, 0.22)); }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; break-after: page; margin-bottom: 18px; }
+      .tab-panel:last-child { page-break-after: auto; break-after: auto; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; color: #0f172a !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Sticky Header -->
+  <header class="bg-teal-950 text-white shadow-lg sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="../" class="text-xs font-semibold text-white underline underline-offset-2">All subjects</a>
+          <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-cyan-400/20 text-cyan-300 border border-cyan-400/40 rounded-full">MPSC Group C Prelims</span>
+          <span class="text-xs text-teal-200/90">General Science • 60-Q CBT Engine</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5">General Science &amp; High-Yield PYQ Atlas</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="theme-toggle" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-teal-900 hover:bg-teal-800 border border-teal-700/60 transition">
+          🌙 Dark Mode
+        </button>
+        <button type="button" onclick="window.print()" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow transition">
+          🖨️ Print / Save as PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-teal-900/95 border-t border-teal-800 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 py-1.5 min-w-max">
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-teal-950 shadow-sm" data-target="tab-class">1. Classification</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-teal-100 hover:bg-teal-800" data-target="tab-plants">2. Plant Diseases</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-teal-100 hover:bg-teal-800" data-target="tab-human">3. Human Health</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-teal-100 hover:bg-teal-800" data-target="tab-chem">4. Chemistry &amp; Alloys</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-teal-100 hover:bg-teal-800" data-target="tab-phys">5. Physics &amp; Space</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-teal-100 hover:bg-teal-800" data-target="tab-grand">6. Grand CBT Mock (60 Qs)</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+    <!-- ================= TAB 1: PLANT & ANIMAL CLASSIFICATION ================= -->
+    <section id="tab-class" class="tab-panel active space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-cyan-400">Module 1 • Highest ROI (3–4+ Qs)</span>
+        <h2 class="text-lg font-extrabold mt-0.5 mb-3">Plant &amp; Animal Classification — Core Taxonomy</h2>
+
+        <!-- 4-Step Story-First Mental Model Banner -->
+        <div class="mb-4 p-4 rounded-2xl bg-gradient-to-r from-teal-50 via-cyan-50 to-sky-50 dark:from-teal-950/40 dark:via-slate-900 dark:to-cyan-950/30 border border-teal-200 dark:border-teal-800/70">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-900 dark:text-cyan-300">🧭 How to Crack MPSC Classification (4-Step Mental Model)</span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-200/70 dark:bg-teal-900/60 text-teal-950 dark:text-cyan-200">Exam Shortcut</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-teal-200 dark:border-teal-800/50 shadow-sm">
+              <div class="font-extrabold text-teal-900 dark:text-cyan-300">1. Cell Type First</div>
+              <div class="text-[11px] font-bold italic text-teal-700 dark:text-cyan-400">“Prokaryote vs. Eukaryote”</div>
+              <p class="mt-1 text-slate-700 dark:text-slate-300">Only <strong>Monera</strong> (bacteria, cyanobacteria) is prokaryotic. All other 4 kingdoms are eukaryotic.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-cyan-200 dark:border-cyan-800/50 shadow-sm">
+              <div class="font-extrabold text-cyan-900 dark:text-cyan-300">2. Plant Evolution</div>
+              <div class="text-[11px] font-bold italic text-cyan-700 dark:text-cyan-400">“Water → Vascular → Seed”</div>
+              <p class="mt-1 text-slate-700 dark:text-slate-300">Thallophyta (no stem/root) → Bryophyta (amphibians) → Pteridophyta (1st vascular) → Gymnosperm (naked seed) → Angiosperm.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-sky-200 dark:border-sky-800/50 shadow-sm">
+              <div class="font-extrabold text-sky-900 dark:text-sky-300">3. Spot the Odd Phylum</div>
+              <div class="text-[11px] font-bold italic text-sky-700 dark:text-sky-400">“Connecting Links &amp; Larvae”</div>
+              <p class="mt-1 text-slate-700 dark:text-slate-300"><em>Peripatus</em> links Annelida &amp; Arthropoda. <em>Hydra/Obelia/Aurelia</em> are Cnidaria; <em>Dentalium</em> is Mollusca.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-emerald-200 dark:border-emerald-800/50 shadow-sm">
+              <div class="font-extrabold text-emerald-900 dark:text-emerald-300">4. Vertebrate Traits</div>
+              <div class="text-[11px] font-bold italic text-emerald-700 dark:text-emerald-400">“Jawless → Cold → Warm”</div>
+              <p class="mt-1 text-slate-700 dark:text-slate-300"><em>Petromyzon</em> (Agnatha, jawless) → Pisces (2-ch. heart) → Amphibia/Reptilia (3-ch.) → Aves/Mammalia (4-ch., warm-blooded).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Classification Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs mb-5">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Five-Kingdom System (Whittaker, 1969)</div>
+            <p class="mt-1"><strong>Monera:</strong> Prokaryotic unicellular (Bacteria, BGA). <strong>Protista:</strong> Eukaryotic unicellular (<em>Amoeba</em>, <em>Euglena</em>). <strong>Fungi:</strong> Heterotrophic, chitin cell wall (Button mushroom <em>Agaricus</em>). <strong>Plantae &amp; Animalia:</strong> Multicellular eukaryotes. <strong>Bentham &amp; Hooker</strong> gave the natural seed-plant classification.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Thallophyta &amp; Algal Groups</div>
+            <p class="mt-1">No true roots, stems, or leaves. Includes <strong>Algae</strong> (<em>Spirogyra</em>, <em>Ulothrix</em>, <em>Chaetophorales</em>) &amp; Fungi (older grouping). Blue-green algae (Cyanobacteria like <em>Anabaena, Nostoc</em>) fix atmospheric nitrogen in paddy fields.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Bryophyta, Pteridophyta &amp; Gymnosperms</div>
+            <p class="mt-1"><strong>Bryophyta</strong> (<em>Riccia, Funaria</em>): "Amphibians of the plant kingdom"; need water for fertilization, no vascular tissue. <strong>Pteridophyta</strong> (Ferns): 1st vascular plants, reproduce by spores. <strong>Gymnosperms</strong> (<em>Cycas, Pinus</em>): Naked seeds, no fruits.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Invertebrate Phyla (Key PYQs)</div>
+            <p class="mt-1"><strong>Porifera:</strong> Sponges (choanocytes, pores). <strong>Coelenterata/Cnidaria:</strong> <em>Hydra</em> (nematoblast), <em>Obelia</em> (zooids), <em>Aurelia</em> (planula/ephyra larvae). <strong>Annelida:</strong> <em>Nereis</em> (heteronereis). <strong>Mollusca:</strong> <em>Dentalium</em> (tusk shell). <strong>Arthropoda:</strong> <em>Periplaneta</em> (cockroach), largest phylum. <strong><em>Peripatus</em>:</strong> Connecting link (Annelida–Arthropoda).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Vertebrate Classes</div>
+            <p class="mt-1"><strong>Agnatha (Cyclostomata):</strong> Jawless (<em>Petromyzon</em>/Lamprey). <strong>Pisces:</strong> Osteichthyes (bony fish, air bladder, gill cover/operculum), catfish barbels. <strong>Amphibia:</strong> 1st land vertebrates; blind amphibians (Caecilians/<em>Ichthyophis</em>).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800">
+            <div class="font-extrabold text-teal-900 dark:text-cyan-300">Reptilia, Aves &amp; Mammalia</div>
+            <p class="mt-1"><strong>Reptilia:</strong> Cold-blooded, scales; venomous snakes vs. non-venomous. Dinosaurs (e.g., <em>Diplodocus</em>). <strong>Aves:</strong> Feathers, hollow bones, 4-chambered heart. <strong>Mammalia:</strong> Mammary glands, hair, diaphragm; <em>Kangaroo</em> (Marsupial/Metatheria).</p>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Diagram: Plant & Animal Kingdom Flow -->
+        <h3 class="text-sm font-extrabold mb-2">Interactive SVG Diagram: Plant &amp; Animal Kingdom Flow (Click any node)</h3>
+        <div class="svg-box bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
+          <svg viewBox="0 0 880 140" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top Row: Plants -->
+            <text x="15" y="22" font-size="10" font-weight="800" fill="#0f766e">PLANTAE FLOW:</text>
+            <line x1="120" y1="42" x2="820" y2="42" stroke="#0d9488" stroke-width="3" />
+            <g class="sci-node" data-sci="thallo"><rect x="105" y="26" width="110" height="32" rx="8" fill="#0f766e" /><text x="160" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Thallophyta</text></g>
+            <g class="sci-node" data-sci="bryo"><rect x="255" y="26" width="110" height="32" rx="8" fill="#0d9488" /><text x="310" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Bryophyta</text></g>
+            <g class="sci-node" data-sci="pteri"><rect x="405" y="26" width="110" height="32" rx="8" fill="#0891b2" /><text x="460" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Pteridophyta</text></g>
+            <g class="sci-node" data-sci="gymno"><rect x="555" y="26" width="115" height="32" rx="8" fill="#0284c7" /><text x="612" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Gymnosperms</text></g>
+            <g class="sci-node" data-sci="angio"><rect x="710" y="26" width="115" height="32" rx="8" fill="#0369a1" /><text x="767" y="46" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Angiosperms</text></g>
+
+            <!-- Bottom Row: Animals -->
+            <text x="15" y="84" font-size="10" font-weight="800" fill="#0f766e">ANIMALIA FLOW:</text>
+            <line x1="120" y1="106" x2="820" y2="106" stroke="#0891b2" stroke-width="3" />
+            <g class="sci-node" data-sci="pori"><rect x="105" y="90" width="100" height="32" rx="8" fill="#115e59" /><text x="155" y="110" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Porifera</text></g>
+            <g class="sci-node" data-sci="cnid"><rect x="235" y="90" width="105" height="32" rx="8" fill="#0f766e" /><text x="287" y="110" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Cnidaria</text></g>
+            <g class="sci-node" data-sci="moll"><rect x="370" y="90" width="105" height="32" rx="8" fill="#0d9488" /><text x="422" y="110" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Mollusca</text></g>
+            <g class="sci-node" data-sci="arth"><rect x="505" y="90" width="110" height="32" rx="8" fill="#0891b2" /><text x="560" y="110" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Arthropoda</text></g>
+            <g class="sci-node" data-sci="vert"><rect x="645" y="90" width="180" height="32" rx="8" fill="#0369a1" /><text x="735" y="110" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">Vertebrata (Agnatha→Mammals)</text></g>
+          </svg>
+        </div>
+        <div id="sci-node-detail" class="mt-2 p-3 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-xs">
+          Click any Plant or Animal group node above to inspect its high-yield MPSC exam traits and example organisms.
+        </div>
+      </div>
+
+      <div id="cbt-m1" class="cbt-host bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm no-print"></div>
+    </section>
+
+    <!-- ================= TAB 2: PLANT DISEASES, PHYSIOLOGY & BIOFERTILIZERS ================= -->
+    <section id="tab-plants" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-cyan-400">Module 2 • Plant Pathology &amp; Agri-Science</span>
+            <h2 class="text-lg font-extrabold">Searchable Plant Diseases &amp; Biofertilizers Table</h2>
+          </div>
+          <input id="plant-search" type="text" placeholder="Search crop, pathogen, biofertilizer..." class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 no-print" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-teal-900 text-white">
+                <th class="p-2 border border-teal-800">Disease / Agent</th>
+                <th class="p-2 border border-teal-800">Crop / Target</th>
+                <th class="p-2 border border-teal-800">Causal Organism / Type</th>
+                <th class="p-2 border border-teal-800">High-Yield Exam Note</th>
+              </tr>
+            </thead>
+            <tbody id="plant-tbody" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+          </table>
+        </div>
+
+        <!-- 2 Look-Alike Trap Cards -->
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
+            <div class="font-extrabold text-rose-800 dark:text-rose-300">Trap 1: Fungal vs. Bacterial vs. Viral Plant Diseases</div>
+            <p class="mt-1"><strong>Fungal:</strong> Tikka of groundnut, Wheat rust &amp; loose smut, Late blight of potato, Turmeric leaf spot. <strong>Bacterial:</strong> Citrus canker (<em>Xanthomonas citri</em>). <strong>Viral:</strong> Tobacco Mosaic Virus (TMV) — discovered by Ivanovsky/Beijerinck.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Trap 2: Nutrient Deficiencies &amp; Plant Hormones</div>
+            <p class="mt-1"><strong>Phosphorus (P):</strong> Purpling of leaves, stunted roots. <strong>Calcium (Ca):</strong> Dying growing tips, blossom-end rot. <strong>Boron (B):</strong> Heart rot of beet, hollow stem. <strong>Ethylene (C<sub>2</sub>H<sub>4</sub>):</strong> Only <em>gaseous</em> plant hormone — fruit ripening!</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="cbt-m2" class="cbt-host bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm no-print"></div>
+    </section>
+
+    <!-- ================= TAB 3: HUMAN DISEASES, IMMUNITY, NUTRITION & PHYSIOLOGY ================= -->
+    <section id="tab-human" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-cyan-400">Module 3 • Human Biology &amp; Public Health</span>
+        <h2 class="text-lg font-extrabold mb-3">Human Diseases, Immunity, Nutrition &amp; Physiology</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Protozoan &amp; Bacterial Diseases</div>
+            <p class="mt-1"><strong>Malaria:</strong> <em>Plasmodium falciparum</em> (most fatal); toxic pigment <strong>hemozoin</strong> causes chills/fever. <strong>Sleeping Sickness:</strong> <em>Trypanosoma</em> (Tsetse fly). <strong>Whooping Cough:</strong> <em>Bordetella pertussis</em>.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Viral Diseases &amp; Vaccines</div>
+            <p class="mt-1"><strong>Hepatitis B, West Nile, Smallpox</strong> (eradicated; Edward Jenner), <strong>Polio:</strong> Sabin = Oral Polio Vaccine (OPV, live attenuated). <strong>BCG (TB):</strong> Given <strong>intradermally</strong> on left upper arm. <strong>Yellow bag:</strong> Anatomical/infected biomedical waste.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Vitamins &amp; Deficiencies</div>
+            <p class="mt-1"><strong>Water-soluble:</strong> Vitamin <strong>B &amp; C</strong> (excreted in urine). <strong>Fat-soluble:</strong> <strong>A, D, E, K</strong>. <strong>Vit E</strong> (Tocopherol): fertility/antioxidant. <strong>Vit K:</strong> Blood clotting. <strong>Kwashiorkor:</strong> Severe protein deficiency in children.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Endocrine System &amp; Hormones</div>
+            <p class="mt-1"><strong>Diabetes Insipidus:</strong> Deficiency of <strong>ADH / Vasopressin</strong> (excess dilute urine). <strong>Diabetes Mellitus:</strong> Deficiency of <strong>Insulin</strong> (pancreas beta cells; World Diabetes Day = <strong>14 Nov</strong>). <strong>Goiter:</strong> Iodine deficiency.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Blood &amp; Immunity Essentials</div>
+            <p class="mt-1"><strong>Plasma:</strong> ~<strong>55%</strong> of total blood volume (90–92% water). <strong>Heparin:</strong> Natural anticoagulant. <strong>Basophils:</strong> Release histamine/heparin (allergy). <strong>ABO groups:</strong> O = universal donor, AB = universal recipient. <strong>HDL:</strong> "Good" cholesterol.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800">
+            <div class="font-extrabold text-teal-900 dark:text-cyan-300">Nervous System &amp; Kidney</div>
+            <p class="mt-1"><strong>CSF (Cerebrospinal Fluid):</strong> Cushions brain &amp; spinal cord inside ventricles/subarachnoid space. <strong>Nephron:</strong> Functional unit of kidney (ultrafiltration &amp; reabsorption).</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="cbt-m3" class="cbt-host bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm no-print"></div>
+    </section>
+
+    <!-- ================= TAB 4: CHEMISTRY — ALLOYS, ORES, PERIODIC TABLE & BONDING ================= -->
+    <section id="tab-chem" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-cyan-400">Module 4 • Inorganic &amp; General Chemistry</span>
+        <h2 class="text-lg font-extrabold mb-3">High-Yield Alloys &amp; Ores Tables</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+          <div class="overflow-x-auto">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-teal-800 dark:text-cyan-300 mb-1.5">Must-Know Alloys (Direct PYQs)</h3>
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-teal-900 text-white">
+                  <th class="p-2 border border-teal-800">Alloy</th>
+                  <th class="p-2 border border-teal-800">Composition</th>
+                  <th class="p-2 border border-teal-800">Exam Trap</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr><td class="p-2 font-bold">Bronze</td><td class="p-2">Copper (Cu) + Tin (Sn)</td><td class="p-2">Do not confuse with Brass!</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-bold">Brass</td><td class="p-2">Copper (Cu) + Zinc (Zn)</td><td class="p-2">Used in musical instruments, fittings.</td></tr>
+                <tr><td class="p-2 font-bold">German Silver</td><td class="p-2">Cu + Zn + Nickel (Ni)</td><td class="p-2 font-semibold text-rose-600 dark:text-rose-400">Contains NO Silver (0% Ag)!</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="overflow-x-auto">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-teal-800 dark:text-cyan-300 mb-1.5">Important Ores &amp; Metals</h3>
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-teal-900 text-white">
+                  <th class="p-2 border border-teal-800">Ore</th>
+                  <th class="p-2 border border-teal-800">Metal</th>
+                  <th class="p-2 border border-teal-800">Formula / Role</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr><td class="p-2 font-bold">Bauxite</td><td class="p-2">Aluminium (Al)</td><td class="p-2">Al<sub>2</sub>O<sub>3</sub>·2H<sub>2</sub>O (primary ore)</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-bold">Cryolite</td><td class="p-2">Aluminium (Al)</td><td class="p-2">Na<sub>3</sub>AlF<sub>6</sub> (lowers melting point in Hall–Héroult)</td></tr>
+                <tr><td class="p-2 font-bold">Haematite</td><td class="p-2">Iron (Fe)</td><td class="p-2">Fe<sub>2</sub>O<sub>3</sub> (red iron ore)</td></tr>
+                <tr class="bg-slate-50/70 dark:bg-slate-800/40"><td class="p-2 font-bold">Malachite</td><td class="p-2">Copper (Cu)</td><td class="p-2">Cu<sub>2</sub>CO<sub>3</sub>(OH)<sub>2</sub> (green ore)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Periodic Table &amp; Blocks</div>
+            <p class="mt-1"><strong>Henry Moseley (1913):</strong> Modern Periodic Law based on <strong>atomic number</strong>. <strong>s-block:</strong> Alkali &amp; alkaline earth metals (Groups 1–2). <strong>p-block:</strong> Groups 13–18 (metals, non-metals, metalloids, noble gases).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Atomic Structure &amp; Carbon-12</div>
+            <p class="mt-1"><strong>Bohr Model:</strong> Quantized electron orbits. <strong>Carbon-12:</strong> Standard reference for 1 amu (atomic mass unit). <strong>U-238:</strong> Atomic number 92 → Neutrons = 238 − 92 = <strong>146</strong>.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Bonding, Solids &amp; Pollution</div>
+            <p class="mt-1"><strong>Diamond:</strong> Covalent network crystalline solid (sp<sup>3</sup>), hardest natural substance. <strong>CaCl<sub>2</sub>:</strong> Ionic bonding. <strong>PCl<sub>5</sub>:</strong> sp<sup>3</sup>d hybridization (trigonal bipyramidal). <strong>Minamata disease:</strong> Mercury (Hg) poisoning.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="cbt-m4" class="cbt-host bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm no-print"></div>
+    </section>
+
+    <!-- ================= TAB 5: PHYSICS, ASTRONOMY & ENVIRONMENT ================= -->
+    <section id="tab-phys" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-cyan-400">Module 5 • Applied Physics &amp; Space</span>
+        <h2 class="text-lg font-extrabold mb-3">Physics, Astronomy &amp; Environment</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs mb-5">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Optics &amp; Human Eye</div>
+            <p class="mt-1"><strong>Cornea:</strong> Does maximum refraction of light entering the eye. <strong>Near point:</strong> <strong>25 cm</strong> for normal adult eye. <strong>Convex mirror:</strong> Rear-view mirror (erect, diminished, wide field). <strong>Visible light:</strong> ~400–700 nm.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Sound &amp; Acoustics</div>
+            <p class="mt-1"><strong>Audible range:</strong> <strong>20 Hz to 20,000 Hz (20 kHz)</strong>. <strong>Echo condition:</strong> Minimum reflector distance ≥ <strong>17 m</strong> (17.2 m at 20°C). <strong>Doppler effect:</strong> Apparent frequency change due to relative motion.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Electricity &amp; Magnetism</div>
+            <p class="mt-1"><strong>1 Unit (1 kWh):</strong> 1000 W × 1 hour = 3.6 × 10<sup>6</sup> J. Bill = (Watts × Hours × Days / 1000) × Rate. <strong>Eddy currents:</strong> Used in induction furnaces, magnetic braking, speedometers.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Heat &amp; Nuclear Physics</div>
+            <p class="mt-1"><strong>Latent heat:</strong> Heat absorbed/released at constant temperature during phase change. <strong>1 amu energy:</strong> <strong>931.5 MeV</strong>. <strong>Nuclear fission:</strong> Splitting heavy nuclei (e.g., U-235 by thermal neutrons).</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-teal-800 dark:text-cyan-300">Energy Sources</div>
+            <p class="mt-1"><strong>Solar PV cell:</strong> Photovoltaic diode converting light directly to DC electricity (Silicon). <strong>Hydroelectric:</strong> Potential → Kinetic → Electrical. <strong>Biomass:</strong> Renewable organic energy.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800">
+            <div class="font-extrabold text-teal-900 dark:text-cyan-300">Atmosphere &amp; Astronomy</div>
+            <p class="mt-1">Layers (bottom→top): <strong>Troposphere</strong> (weather) → <strong>Stratosphere</strong> (ozone layer) → <strong>Mesosphere</strong> (coldest, meteors burn) → <strong>Thermosphere</strong> (ionosphere) → <strong>Exosphere</strong>. <strong>Parallax:</strong> Measures distance to nearby stars.</p>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Electromagnetic Spectrum -->
+        <h3 class="text-sm font-extrabold mb-2">Interactive SVG: Electromagnetic Spectrum (Click any wave band)</h3>
+        <div class="svg-box bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 p-3">
+          <svg viewBox="0 0 880 105" xmlns="http://www.w3.org/2000/svg">
+            <line x1="40" y1="22" x2="840" y2="22" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="45" y="15" font-size="9" font-weight="700" fill="#475569">← Shorter λ / Higher Frequency &amp; Energy</text>
+            <text x="835" y="15" font-size="9" font-weight="700" text-anchor="end" fill="#475569">Longer λ / Lower Energy →</text>
+
+            <g class="sci-node" data-em="gamma"><rect x="40" y="34" width="120" height="48" rx="8" fill="#581c87" /><text x="100" y="62" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">Gamma Rays</text></g>
+            <g class="sci-node" data-em="xray"><rect x="175" y="34" width="120" height="48" rx="8" fill="#1d4ed8" /><text x="235" y="62" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">X-Rays</text></g>
+            <g class="sci-node" data-em="uv"><rect x="310" y="34" width="120" height="48" rx="8" fill="#0891b2" /><text x="370" y="62" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">UV Rays</text></g>
+            <g class="sci-node" data-em="vis"><rect x="445" y="34" width="120" height="48" rx="8" fill="#10b981" /><text x="505" y="62" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">Visible Light</text></g>
+            <g class="sci-node" data-em="ir"><rect x="580" y="34" width="120" height="48" rx="8" fill="#ea580c" /><text x="640" y="62" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">Infrared (IR)</text></g>
+            <g class="sci-node" data-em="radio"><rect x="715" y="34" width="125" height="48" rx="8" fill="#be123c" /><text x="777" y="62" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">Radio Waves</text></g>
+          </svg>
+        </div>
+        <div id="em-detail" class="mt-2 p-3 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-800 text-xs">
+          Click any band on the Electromagnetic Spectrum above to view wavelength, discovery, and exam applications.
+        </div>
+      </div>
+
+      <div id="cbt-m5" class="cbt-host bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm no-print"></div>
+    </section>
+
+    <!-- ================= TAB 6: GRAND CBT MOCK TEST (60 Qs) ================= -->
+    <section id="tab-grand" class="tab-panel space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm print-card space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-cyan-400">60 Deep Questions • Live Timer • -0.25 Negative Marking</span>
+            <h2 class="text-lg font-extrabold">Grand CBT Mock Test &amp; 5-Module Mastery Dashboard</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <span id="grand-timer" class="px-3 py-1.5 rounded-lg bg-slate-900 text-cyan-300 font-mono text-xs font-bold">45:00</span>
+            <button id="grand-timer-btn" type="button" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold">Start Timer</button>
+            <button id="grand-timer-reset" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Reset Timer</button>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-[11px] font-bold text-rose-900 dark:text-rose-200 cursor-pointer">
+              <input id="grand-neg-toggle" type="checkbox" checked class="accent-rose-600" /> -0.25 Neg.
+            </label>
+            <button id="grand-reset-all" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold">Clear All 60</button>
+          </div>
+        </div>
+
+        <!-- 5-Module Mastery Grid -->
+        <div id="mastery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs"></div>
+
+        <!-- Scorecard Strip -->
+        <div id="grand-scorecard" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-center text-xs"></div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <select id="grand-mod-filter" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
+            <option value="all">All 5 Modules (60 Qs)</option>
+            <option value="m1">1. Classification (12)</option>
+            <option value="m2">2. Plant Diseases (12)</option>
+            <option value="m3">3. Human Health (12)</option>
+            <option value="m4">4. Chemistry &amp; Alloys (12)</option>
+            <option value="m5">5. Physics &amp; Space (12)</option>
+          </select>
+          <select id="grand-diff-filter" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800">
+            <option value="all">All Difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+          <button id="grand-flag-filter" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-teal-300 bg-teal-50 dark:bg-teal-950/40 text-teal-900 dark:text-cyan-200">
+            🚩 Flagged Only (0)
+          </button>
+        </div>
+
+        <div id="grand-cbt-host" class="no-print"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dark Mode Toggle
+      const themeBtn = document.getElementById('theme-toggle');
+      themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        themeBtn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      });
+
+      // Tab Switching
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.target;
+          tabBtns.forEach(b => b.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-teal-100 hover:bg-teal-800');
+          btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-teal-950 shadow-sm';
+          tabPanels.forEach(p => p.classList.toggle('active', p.id === targetId));
+          if (targetId === 'tab-grand') renderGrandCBT();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Tab 1 SVG Node Details
+      const sciInfo = {
+        thallo: '<strong>Thallophyta:</strong> Undifferentiated plant body (thallus). No true roots, stems, or leaves. Includes Algae (<em>Spirogyra, Ulothrix</em>) and historically Fungi.',
+        bryo: '<strong>Bryophyta:</strong> "Amphibians of the plant kingdom." Live on land but need water for fertilization. No vascular tissue (xylem/phloem). Examples: <em>Riccia, Marchantia, Funaria</em> (moss).',
+        pteri: '<strong>Pteridophyta:</strong> First terrestrial vascular plants (xylem &amp; phloem present). Reproduce via spores, no seeds. Examples: Ferns (<em>Nephrolepis, Marsilea</em>).',
+        gymno: '<strong>Gymnosperms:</strong> Naked seeds (ovules not enclosed inside ovary/fruit). Usually evergreen perennials. Examples: <em>Cycas, Pinus</em>.',
+        angio: '<strong>Angiosperms:</strong> Flowering plants with seeds enclosed inside fruits. Divided into Monocots (parallel venation) and Dicots (reticulate venation).',
+        pori: '<strong>Porifera:</strong> Pore-bearing aquatic animals (sponges). Cellular level organization, water canal system, choanocytes. Example: <em>Sycon, Spongilla</em>.',
+        cnid: '<strong>Cnidaria (Coelenterata):</strong> Stinging cells (nematoblasts). Radial symmetry. Examples: <em>Hydra, Obelia</em> (zooids), <em>Aurelia</em> (jellyfish).',
+        moll: '<strong>Mollusca:</strong> Soft-bodied, unsegmented, muscular foot, often calcareous shell. Second largest phylum. Examples: <em>Dentalium</em> (tusk shell), <em>Octopus, Pila</em>.',
+        arth: '<strong>Arthropoda:</strong> Largest animal phylum. Jointed appendages, chitinous exoskeleton. Examples: <em>Periplaneta</em> (cockroach), insects, prawns. <em>Peripatus</em> links Annelida &amp; Arthropoda.',
+        vert: '<strong>Vertebrata:</strong> Dorsal vertebral column replaces notochord. Includes Agnatha (<em>Petromyzon</em>), Pisces (<em>Osteichthyes</em>), Amphibia, Reptilia, Aves, Mammalia (<em>Kangaroo</em>).'
+      };
+      document.querySelectorAll('.sci-node[data-sci]').forEach(n => {
+        n.addEventListener('click', () => {
+          document.getElementById('sci-node-detail').innerHTML = sciInfo[n.dataset.sci] || '';
+        });
+      });
+
+      // Tab 5 SVG EM Spectrum Details
+      const emInfo = {
+        gamma: '<strong>Gamma Rays:</strong> Shortest wavelength (&lt; 0.01 nm), highest frequency &amp; penetrating power. Produced in radioactive decay; used in cancer radiotherapy.',
+        xray: '<strong>X-Rays:</strong> Discovered by W.C. Röntgen (1895). Wavelength 0.01–10 nm. Used in medical imaging (bone fractures), baggage scanning, and crystallography.',
+        uv: '<strong>UV Rays:</strong> Absorbed by stratospheric ozone layer. Causes skin tanning/cancer; used in water disinfection (UV purifiers) and sterilization.',
+        vis: '<strong>Visible Light:</strong> Wavelength ~400 nm (violet) to 700 nm (red). Only band visible to human eye; essential for photosynthesis.',
+        ir: '<strong>Infrared (IR):</strong> Heat waves. Used in TV remotes, night-vision goggles, thermal cameras, and physiotherapy.',
+        radio: '<strong>Radio Waves:</strong> Longest wavelength, lowest energy. Used in radio/TV broadcasting, mobile communication, radar, and astronomy.'
+      };
+      document.querySelectorAll('.sci-node[data-em]').forEach(n => {
+        n.addEventListener('click', () => {
+          document.getElementById('em-detail').innerHTML = emInfo[n.dataset.em] || '';
+        });
+      });
+
+      // Tab 2 Searchable Plant Diseases & Biofertilizers Table
+      const plantRows = [
+        ['Tikka Disease', 'Groundnut', 'Fungus (Cercospora personata)', 'Dark brown/black leaf spots with yellow halo; very frequent MPSC PYQ.'],
+        ['Late Blight', 'Potato / Tomato', 'Fungus-like (Phytophthora infestans)', 'Caused the Great Irish Famine; brown water-soaked patches on leaves.'],
+        ['Wheat Rust (Black/Brown)', 'Wheat', 'Fungus (Puccinia graminis)', 'Reddish-brown/black pustules on stems & leaves.'],
+        ['Loose Smut', 'Wheat', 'Fungus (Ustilago tritici)', 'Converts grain heads into black powdery spore masses.'],
+        ['Citrus Canker', 'Citrus (Lemon/Orange)', 'Bacterium (Xanthomonas citri)', 'Cork-like raised lesions on fruits, leaves, and twigs.'],
+        ['Tobacco Mosaic (TMV)', 'Tobacco', 'Virus (TMV)', 'Mottled light/dark green mosaic pattern on leaves.'],
+        ['Turmeric Leaf Spot', 'Turmeric', 'Fungus (Colletotrichum capsici)', 'Oblong brown spots with grey center on turmeric leaves.'],
+        ['Rhizobium', 'Legumes (Pulses)', 'Symbiotic Bacterium', 'Fixes atmospheric nitrogen in root nodules.'],
+        ['Blue-Green Algae (BGA)', 'Paddy / Rice', 'Cyanobacteria (Anabaena, Nostoc)', 'Major biofertilizer enriching flooded rice fields with nitrogen.'],
+        ['Bacillus thuringiensis (Bt)', 'Cotton / Crops', 'Biopesticide Bacterium', 'Produces Cry protein lethal to bollworm larvae.'],
+        ['Beauveria bassiana', 'Insect Pests', 'Entomopathogenic Fungus', 'Biological control agent infecting agricultural pests.'],
+        ['Azadirachtin', 'Wide Crop Range', 'Botanical (Neem)', 'Active insecticidal/antifeedant compound extracted from Neem.']
+      ];
+      const plantTbody = document.getElementById('plant-tbody');
+      const plantSearch = document.getElementById('plant-search');
+      function renderPlants() {
+        const q = plantSearch.value.trim().toLowerCase();
+        const filtered = plantRows.filter(r => r.join(' ').toLowerCase().includes(q));
+        plantTbody.innerHTML = filtered.map(r => `
+          <tr class="odd:bg-slate-50/70 dark:odd:bg-slate-800/40">
+            <td class="p-2 font-bold">${r[0]}</td><td class="p-2 font-semibold">${r[1]}</td><td class="p-2">${r[2]}</td><td class="p-2 text-slate-600 dark:text-slate-300">${r[3]}</td>
+          </tr>`).join('');
+      }
+      plantSearch.addEventListener('input', renderPlants);
+      renderPlants();
+
+      // 60-Question Verified Science CBT Question Bank (12 per Module)
+      const qBank = {
+        m1: [
+          { id:'s1_1', d:'Easy', q:'Which plant group is known as the "Amphibians of the Plant Kingdom"?', o:['Thallophyta','Bryophyta','Pteridophyta','Gymnosperms'], a:1, e:'Bryophytes (e.g., Riccia, Funaria) live on land but require water for fertilization.' },
+          { id:'s1_2', d:'Easy', q:'Who proposed the Five-Kingdom classification system (Monera, Protista, Fungi, Plantae, Animalia) in 1969?', o:['Carolus Linnaeus','R.H. Whittaker','Bentham & Hooker','Ernst Haeckel'], a:1, e:'R.H. Whittaker introduced the Five-Kingdom system in 1969.' },
+          { id:'s1_3', d:'Medium', q:'Which organism serves as a connecting link between Annelida and Arthropoda?', o:['Peripatus','Obelia','Dentalium','Petromyzon'], a:0, e:'Peripatus possesses both annelidan and arthropodan traits.' },
+          { id:'s1_4', d:'Medium', q:'Nematoblasts (stinging cells) are a characteristic feature of which phylum?', o:['Porifera','Cnidaria (Coelenterata)','Mollusca','Echinodermata'], a:1, e:'Hydra, Obelia, and Aurelia belong to Cnidaria and possess nematoblasts.' },
+          { id:'s1_5', d:'Hard', q:'Which of the following belongs to Agnatha (jawless vertebrates)?', o:['Catfish','Petromyzon (Lamprey)','Kangaroo','Ichthyophis'], a:1, e:'Petromyzon (Lamprey) belongs to Cyclostomata/Agnatha (jawless fish).' },
+          { id:'s1_6', d:'Medium', q:'Dentalium (tusk shell) belongs to which animal phylum?', o:['Annelida','Mollusca','Arthropoda','Coelenterata'], a:1, e:'Dentalium is a marine mollusk belonging to class Scaphopoda.' },
+          { id:'s1_7', d:'Easy', q:'What is the primary characteristic of Gymnosperms (e.g., Cycas, Pinus)?', o:['Seeds enclosed in fruits','Naked seeds without fruits','No vascular tissue','Flowers present'], a:1, e:'Gymnosperms bear naked ovules/seeds not enclosed within an ovary or fruit.' },
+          { id:'s1_8', d:'Medium', q:'Which of the following is an example of a button mushroom (edible fungus)?', o:['Agaricus','Spirogyra','Amoeba','Funaria'], a:0, e:'Agaricus bisporus is the common cultivated button mushroom (Fungi).' },
+          { id:'s1_9', d:'Hard', q:'Bentham and Hooker are famous for which system of classification?', o:['Artificial system','Natural system of seed plants','Five-kingdom system','Phylogenetic animal system'], a:1, e:'Bentham & Hooker proposed a widely used Natural System of classification for flowering plants.' },
+          { id:'s1_10', d:'Medium', q:'Marsupials like the Kangaroo belong to which subclass of Mammalia?', o:['Prototheria','Metatheria','Eutheria','Agnatha'], a:1, e:'Kangaroos are pouched mammals (Metatheria/Marsupialia).' },
+          { id:'s1_11', d:'Easy', q:'Which animal phylum is the largest in terms of number of species?', o:['Mollusca','Arthropoda','Chordata','Porifera'], a:1, e:'Arthropoda (insects, spiders, crustaceans, Periplaneta) is the largest phylum.' },
+          { id:'s1_12', d:'Medium', q:'Which vertebrate class represents the FIRST land vertebrates?', o:['Pisces','Amphibia','Reptilia','Aves'], a:1, e:'Amphibians were the first vertebrates to adapt to terrestrial life.' }
+        ],
+        m2: [
+          { id:'s2_1', d:'Easy', q:'Tikka disease of groundnut is caused by which type of pathogen?', o:['Virus','Bacterium','Fungus (Cercospora)','Protozoa'], a:2, e:'Tikka disease of groundnut is a fungal disease caused by Cercospora / Cercosporidium personatum.' },
+          { id:'s2_2', d:'Easy', q:'Late blight of potato is caused by:', o:['Phytophthora infestans','Xanthomonas citri','Ustilago tritici','Puccinia graminis'], a:0, e:'Phytophthora infestans causes late blight of potato and tomato.' },
+          { id:'s2_3', d:'Medium', q:'Citrus canker is a ______ disease caused by Xanthomonas citri.', o:['Fungal','Bacterial','Viral','Nematode'], a:1, e:'Citrus canker is a classic bacterial plant disease.' },
+          { id:'s2_4', d:'Easy', q:'Which gaseous plant hormone is primarily responsible for fruit ripening?', o:['Auxin','Gibberellin','Ethylene','Abscisic acid'], a:2, e:'Ethylene (C2H4) is the only gaseous plant hormone and triggers fruit ripening.' },
+          { id:'s2_5', d:'Medium', q:'Which biofertilizer is most widely used in flooded paddy (rice) fields?', o:['Rhizobium','Blue-green algae (Cyanobacteria)','Azadirachtin','Beauveria'], a:1, e:'Blue-green algae (Anabaena, Nostoc) fix nitrogen in paddy fields.' },
+          { id:'s2_6', d:'Easy', q:'Rhizobium forms a symbiotic nitrogen-fixing relationship in the root nodules of:', o:['Wheat','Legumes (Pulses)','Sugarcane','Cotton'], a:1, e:'Rhizobium bacteria live inside legume root nodules and fix atmospheric N2.' },
+          { id:'s2_7', d:'Medium', q:'Azadirachtin, used as a natural botanical pesticide, is obtained from which plant?', o:['Tulsi','Neem','Eucalyptus','Turmeric'], a:1, e:'Azadirachtin is extracted from Neem (Azadirachta indica).' },
+          { id:'s2_8', d:'Medium', q:'Tobacco Mosaic Disease is caused by a:', o:['Fungus','Bacterium','Virus','Mycoplasma'], a:2, e:'Tobacco Mosaic Virus (TMV) causes mottled mosaic patterns on tobacco leaves.' },
+          { id:'s2_9', d:'Hard', q:'Which nutrient deficiency commonly causes purple coloration in leaves and stunted root growth?', o:['Nitrogen','Phosphorus (P)','Iron','Zinc'], a:1, e:'Phosphorus deficiency leads to anthocyanin buildup (purpling) and poor root development.' },
+          { id:'s2_10', d:'Medium', q:'Wheat rust is caused by which fungal genus?', o:['Puccinia','Cercospora','Colletotrichum','Phytophthora'], a:0, e:'Puccinia graminis causes stem/black rust in wheat.' },
+          { id:'s2_11', d:'Medium', q:'Beauveria bassiana is used in sustainable agriculture as a:', o:['Chemical herbicide','Entomopathogenic fungal biopesticide','Nitrogen fertilizer','Plant hormone'], a:1, e:'Beauveria bassiana is a fungus that acts as a biological insecticide.' },
+          { id:'s2_12', d:'Hard', q:'Which micronutrient deficiency is classically linked to heart rot of beet and hollow stem in cauliflower?', o:['Boron (B)','Copper (Cu)','Cobalt (Co)','Molybdenum (Mo)'], a:0, e:'Boron deficiency causes growing-tip disorders such as heart rot and hollow stem.' }
+        ],
+        m3: [
+          { id:'s3_1', d:'Easy', q:'Which toxic pigment released during the rupture of RBCs causes periodic chills and fever in malaria?', o:['Heparin','Hemozoin','Bilirubin','Melanin'], a:1, e:'Hemozoin is produced by Plasmodium from digested hemoglobin inside RBCs.' },
+          { id:'s3_2', d:'Medium', q:'Sleeping sickness is caused by which protozoan parasite?', o:['Plasmodium falciparum','Trypanosoma','Entamoeba histolytica','Leishmania'], a:1, e:'Trypanosoma (transmitted by Tsetse fly) causes African sleeping sickness.' },
+          { id:'s3_3', d:'Easy', q:'Which of the following vitamins are water-soluble?', o:['A and D','B and C','E and K','A and K'], a:1, e:'Vitamins B-complex and C are water-soluble; A, D, E, K are fat-soluble.' },
+          { id:'s3_4', d:'Easy', q:'Kwashiorkor in children is caused by severe deficiency of:', o:['Carbohydrates','Proteins','Vitamin C','Iodine'], a:1, e:'Kwashiorkor results from severe dietary protein deficiency.' },
+          { id:'s3_5', d:'Medium', q:'Diabetes insipidus is caused by the deficiency of which hormone?', o:['Insulin','Vasopressin (ADH)','Thyroxine','Adrenaline'], a:1, e:'Lack of Antidiuretic Hormone (ADH/Vasopressin) causes excretion of large volumes of dilute urine.' },
+          { id:'s3_6', d:'Easy', q:'Which natural anticoagulant prevents blood from clotting inside blood vessels?', o:['Fibrinogen','Heparin','Prothrombin','Albumin'], a:1, e:'Heparin (secreted by basophils/mast cells and liver) prevents intravascular clotting.' },
+          { id:'s3_7', d:'Medium', q:'Approximately what percentage of total human blood volume is composed of plasma?', o:['25%','45%','55%','80%'], a:2, e:'Plasma forms about 55% of blood volume; formed elements (RBC/WBC/platelets) make up ~45%.' },
+          { id:'s3_8', d:'Medium', q:'Sabin’s Oral Polio Vaccine (OPV) is an example of a:', o:['Killed vaccine','Live attenuated vaccine','Toxoid','Subunit vaccine'], a:1, e:'Sabin OPV contains live weakened (attenuated) poliovirus.' },
+          { id:'s3_9', d:'Hard', q:'By which route is the BCG vaccine (against tuberculosis) administered to newborns?', o:['Oral','Intradermal','Intramuscular','Subcutaneous'], a:1, e:'BCG is given intradermally on the left upper arm.' },
+          { id:'s3_10', d:'Easy', q:'Deficiency of Vitamin K directly impairs:', o:['Night vision','Blood clotting','Bone density','Red blood cell formation'], a:1, e:'Vitamin K is essential for synthesis of clotting factors in the liver.' },
+          { id:'s3_11', d:'Easy', q:'World Diabetes Day is observed globally on which date every year?', o:['7 April','14 November','1 December','28 February'], a:1, e:'14 November marks World Diabetes Day (Frederick Banting’s birthday).' },
+          { id:'s3_12', d:'Medium', q:'Which type of blood cholesterol is popularly called "good cholesterol"?', o:['LDL','HDL','VLDL','Triglycerides'], a:1, e:'HDL (High-Density Lipoprotein) removes excess cholesterol from blood vessels.' }
+        ],
+        m4: [
+          { id:'s4_1', d:'Easy', q:'Which metal is completely ABSENT in the alloy "German Silver"?', o:['Copper (Cu)','Zinc (Zn)','Nickel (Ni)','Silver (Ag)'], a:3, e:'German Silver is Cu + Zn + Ni; it contains 0% silver!' },
+          { id:'s4_2', d:'Easy', q:'Bronze is an alloy composed primarily of:', o:['Copper and Zinc','Copper and Tin','Lead and Tin','Iron and Carbon'], a:1, e:'Bronze = Cu + Sn; Brass = Cu + Zn.' },
+          { id:'s4_3', d:'Easy', q:'Brass is an alloy of:', o:['Copper and Tin','Copper and Zinc','Copper and Nickel','Aluminium and Magnesium'], a:1, e:'Brass is composed of Copper (Cu) and Zinc (Zn).' },
+          { id:'s4_4', d:'Easy', q:'Bauxite is the principal ore of which metal?', o:['Iron','Copper','Aluminium','Zinc'], a:2, e:'Bauxite (Al2O3·2H2O) is the primary ore of Aluminium.' },
+          { id:'s4_5', d:'Medium', q:'Cryolite (Na3AlF6) is added during the extraction of aluminium to:', o:['Oxidize bauxite','Lower the melting point of alumina & increase conductivity','Remove iron impurities','Add colour'], a:1, e:'Cryolite lowers the melting point in the Hall–Héroult electrolytic process.' },
+          { id:'s4_6', d:'Easy', q:'Haematite (Fe2O3) is an important ore of:', o:['Copper','Iron','Aluminium','Mercury'], a:1, e:'Haematite is a major iron ore.' },
+          { id:'s4_7', d:'Medium', q:'Malachite is a green-colored ore of which metal?', o:['Iron','Copper','Tin','Lead'], a:1, e:'Malachite is a basic copper carbonate ore.' },
+          { id:'s4_8', d:'Easy', q:'Henry Moseley’s Modern Periodic Table arranges elements in increasing order of:', o:['Atomic mass','Atomic number','Number of neutrons','Valency'], a:1, e:'Modern Periodic Law is based on atomic number (Z).' },
+          { id:'s4_9', d:'Medium', q:'How many neutrons are present in a Uranium-238 (atomic number 92) nucleus?', o:['92','146','238','330'], a:1, e:'Neutrons = Mass number − Atomic number = 238 − 92 = 146.' },
+          { id:'s4_10', d:'Easy', q:'Minamata disease is caused by environmental poisoning with:', o:['Lead (Pb)','Mercury (Hg)','Cadmium (Cd)','Arsenic (As)'], a:1, e:'Methylmercury contamination caused Minamata disease in Japan.' },
+          { id:'s4_11', d:'Medium', q:'Which type of chemical bond is present in Calcium Chloride (CaCl2)?', o:['Covalent bond','Ionic (electrovalent) bond','Metallic bond','Hydrogen bond'], a:1, e:'Ca transfers 2 electrons to two Cl atoms, forming an ionic bond.' },
+          { id:'s4_12', d:'Hard', q:'What is the hybridization of the central Phosphorus atom in PCl5?', o:['sp3','sp3d','sp2','sp3d2'], a:1, e:'PCl5 has 5 bonding pairs → sp3d hybridization (trigonal bipyramidal).' }
+        ],
+        m5: [
+          { id:'s5_1', d:'Easy', q:'What is the audible frequency range for a normal human ear?', o:['0–20 Hz','20 Hz–20,000 Hz','20 kHz–100 kHz','1 Hz–1000 Hz'], a:1, e:'Humans hear sound waves between 20 Hz and 20 kHz.' },
+          { id:'s5_2', d:'Easy', q:'What is the minimum distance required between a source and a reflecting surface to hear a distinct echo?', o:['5 m','10 m','17 m','34 m'], a:2, e:'At ~344 m/s, persistence of hearing (0.1 s) requires at least ~17.2 m.' },
+          { id:'s5_3', d:'Easy', q:'What is the least distance of distinct vision (near point) for a normal human eye?', o:['10 cm','25 cm','50 cm','100 cm'], a:1, e:'The normal near point of the human eye is 25 cm.' },
+          { id:'s5_4', d:'Medium', q:'Which part of the human eye performs most of the refraction of incoming light rays?', o:['Retina','Cornea','Iris','Optic nerve'], a:1, e:'The cornea provides the largest change in refractive index and bends light most strongly.' },
+          { id:'s5_5', d:'Easy', q:'Which type of mirror is used as a rear-view mirror in vehicles?', o:['Concave mirror','Convex mirror','Plane mirror','Cylindrical mirror'], a:1, e:'Convex mirrors always form erect, diminished images with a wide field of view.' },
+          { id:'s5_6', d:'Medium', q:'How much energy is approximately equivalent to 1 atomic mass unit (1 amu)?', o:['9.31 MeV','931 MeV','100 MeV','3.6 MeV'], a:1, e:'From E = mc², 1 amu ≈ 931.5 MeV.' },
+          { id:'s5_7', d:'Easy', q:'If a 100 W bulb runs for 10 hours a day for 30 days, how many electrical units (kWh) are consumed?', o:['3 units','30 units','300 units','100 units'], a:1, e:'Units = (100 × 10 × 30) / 1000 = 30 kWh (units).' },
+          { id:'s5_8', d:'Medium', q:'Which atmospheric layer contains the protective ozone layer?', o:['Troposphere','Stratosphere','Mesosphere','Thermosphere'], a:1, e:'The ozone layer lies in the lower Stratosphere.' },
+          { id:'s5_9', d:'Easy', q:'Which electromagnetic waves have the shortest wavelength and highest penetrating power?', o:['Radio waves','Infrared rays','X-rays','Gamma rays'], a:3, e:'Gamma rays have the shortest wavelength and highest frequency/energy.' },
+          { id:'s5_10', d:'Medium', q:'The apparent change in frequency of sound due to relative motion between source and observer is called:', o:['Tyndall effect','Doppler effect','Photoelectric effect','Raman effect'], a:1, e:'The Doppler effect explains the pitch shift of a moving siren.' },
+          { id:'s5_11', d:'Easy', q:'A solar photovoltaic cell converts solar energy directly into:', o:['Thermal energy','Electrical energy (DC)','Mechanical energy','Nuclear energy'], a:1, e:'PV diodes convert photons directly into DC electricity.' },
+          { id:'s5_12', d:'Medium', q:'Heat absorbed or released during a change of state at constant temperature is called:', o:['Specific heat','Latent heat','Sensible heat','Radiant heat'], a:1, e:'Latent heat changes the phase (e.g., ice to water) without raising temperature.' }
+        ]
+      };
+
+      const modMeta = {
+        m1: { name: 'Plant & Animal Classification', short: '1. Classification' },
+        m2: { name: 'Plant Diseases & Biofertilizers', short: '2. Plant Diseases' },
+        m3: { name: 'Human Health & Physiology', short: '3. Human Health' },
+        m4: { name: 'Chemistry, Alloys & Ores', short: '4. Chemistry' },
+        m5: { name: 'Physics, Space & Environment', short: '5. Physics' }
+      };
+
+      // LocalStorage Persistence
+      const STORE_KEY = 'mpsc_science_cbt_v1';
+      let store = { answers: {}, flags: [], visited: [] };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          store = {
+            answers: p.answers || {},
+            flags: Array.isArray(p.flags) ? p.flags : [],
+            visited: Array.isArray(p.visited) ? p.visited : []
+          };
+        }
+      } catch (_) {}
+      const flagSet = new Set(store.flags);
+      const visitSet = new Set(store.visited);
+      function saveStore() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify({
+            answers: store.answers,
+            flags: Array.from(flagSet),
+            visited: Array.from(visitSet)
+          }));
+        } catch (_) {}
+      }
+
+      // Integrated Module CBT Engine Renderer (12 Qs each)
+      function renderModuleCBT(modKey) {
+        const host = document.getElementById(`cbt-${modKey}`);
+        if (!host) return;
+        const qs = qBank[modKey];
+        if (host.dataset.idx === undefined) host.dataset.idx = '0';
+        if (host.dataset.neg === undefined) host.dataset.neg = '1';
+        let idx = Math.max(0, Math.min(qs.length - 1, Number(host.dataset.idx)));
+        const useNeg = host.dataset.neg === '1';
+        const q = qs[idx];
+        visitSet.add(q.id);
+        saveStore();
+
+        const chosen = store.answers[q.id] !== undefined ? Number(store.answers[q.id]) : null;
+        const isFlagged = flagSet.has(q.id);
+
+        let correct = 0, wrong = 0;
+        qs.forEach(item => {
+          if (store.answers[item.id] !== undefined) {
+            if (Number(store.answers[item.id]) === item.a) correct++; else wrong++;
+          }
+        });
+        const net = (correct - (useNeg ? wrong * 0.25 : 0)).toFixed(2);
+
+        host.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-teal-600 dark:text-cyan-400">Integrated CBT Mock Test • 12 Deep MCQs</span>
+              <h3 class="text-base font-extrabold">${modMeta[modKey].name} — Practice Test</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-full font-extrabold bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200">Net: ${net} / ${qs.length}</span>
+              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 font-bold text-rose-900 dark:text-rose-200 cursor-pointer">
+                <input type="checkbox" class="cbt-neg accent-rose-600" ${useNeg ? 'checked' : ''} /> -0.25
+              </label>
+              <button type="button" class="cbt-reset-mod px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 font-semibold">Reset Module</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-4">
+            <div class="lg:col-span-8 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-600 dark:text-slate-300">Question ${idx + 1} of ${qs.length}</span>
+                <span class="px-2 py-0.5 rounded font-bold text-[10px] ${q.d==='Easy'?'bg-emerald-100 text-emerald-900':q.d==='Medium'?'bg-amber-100 text-amber-900':'bg-rose-100 text-rose-900'}">${q.d}</span>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm font-bold leading-relaxed">${q.q}</div>
+              <div class="space-y-2">
+                ${q.o.map((opt, oi) => {
+                  let cls = 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 hover:border-teal-500';
+                  if (chosen !== null) {
+                    if (oi === q.a) cls = 'border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/40 font-bold text-emerald-950 dark:text-emerald-200';
+                    else if (oi === chosen) cls = 'border-2 border-rose-600 bg-rose-50 dark:bg-rose-900/40 font-bold text-rose-950 dark:text-rose-200';
+                  }
+                  return `<button type="button" class="cbt-opt w-full text-left px-3.5 py-2.5 rounded-xl border text-xs transition ${cls}" data-oi="${oi}"><span class="font-extrabold mr-1.5">${String.fromCharCode(65 + oi)}.</span>${opt}</button>`;
+                }).join('')}
+              </div>
+              ${chosen !== null ? `<div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-xs leading-relaxed"><strong>${chosen === q.a ? '✅ Correct!' : '❌ Incorrect.'}</strong> ${q.e}</div>` : ''}
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <div class="flex gap-2">
+                  <button type="button" class="cbt-flag px-3 py-1.5 rounded-lg text-xs font-bold border ${isFlagged ? 'bg-purple-600 text-white border-purple-700' : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600'}">${isFlagged ? '🚩 Marked' : 'Mark for Review'}</button>
+                  <button type="button" class="cbt-clear px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">Clear Response</button>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" class="cbt-prev px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800" ${idx === 0 ? 'disabled' : ''}>← Prev</button>
+                  <button type="button" class="cbt-next px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-800 hover:bg-teal-700 text-white" ${idx === qs.length - 1 ? 'disabled' : ''}>Next →</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-extrabold mb-2">Question Palette</div>
+              <div class="grid grid-cols-6 gap-1.5 mb-3">
+                ${qs.map((item, pi) => {
+                  const ans = store.answers[item.id] !== undefined;
+                  const flg = flagSet.has(item.id);
+                  const vis = visitSet.has(item.id);
+                  let pcls = 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200';
+                  if (ans && flg) pcls = 'bg-purple-700 text-white ring-2 ring-emerald-400';
+                  else if (flg) pcls = 'bg-purple-600 text-white';
+                  else if (ans) pcls = 'bg-emerald-600 text-white';
+                  else if (vis) pcls = 'bg-rose-100 text-rose-900 border border-rose-300';
+                  if (pi === idx) pcls += ' ring-2 ring-offset-1 ring-teal-500';
+                  return `<button type="button" class="cbt-pal h-8 rounded-lg text-[11px] font-bold transition ${pcls}" data-pi="${pi}">${pi + 1}</button>`;
+                }).join('')}
+              </div>
+              <div class="grid grid-cols-2 gap-1 text-[10px] text-slate-600 dark:text-slate-300">
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-emerald-600 inline-block"></i>Answered</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-purple-600 inline-block"></i>Marked</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-rose-200 border border-rose-300 inline-block"></i>Visited</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-slate-300 inline-block"></i>Not Visited</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        host.querySelectorAll('.cbt-opt').forEach(b => b.addEventListener('click', () => {
+          store.answers[q.id] = Number(b.dataset.oi); saveStore(); renderModuleCBT(modKey);
+        }));
+        host.querySelector('.cbt-flag').addEventListener('click', () => {
+          if (flagSet.has(q.id)) flagSet.delete(q.id); else flagSet.add(q.id);
+          saveStore(); renderModuleCBT(modKey);
+        });
+        host.querySelector('.cbt-clear').addEventListener('click', () => {
+          delete store.answers[q.id]; saveStore(); renderModuleCBT(modKey);
+        });
+        host.querySelector('.cbt-prev').addEventListener('click', () => {
+          if (idx > 0) { host.dataset.idx = String(idx - 1); renderModuleCBT(modKey); }
+        });
+        host.querySelector('.cbt-next').addEventListener('click', () => {
+          if (idx < qs.length - 1) { host.dataset.idx = String(idx + 1); renderModuleCBT(modKey); }
+        });
+        host.querySelectorAll('.cbt-pal').forEach(b => b.addEventListener('click', () => {
+          host.dataset.idx = b.dataset.pi; renderModuleCBT(modKey);
+        }));
+        host.querySelector('.cbt-neg').addEventListener('change', e => {
+          host.dataset.neg = e.target.checked ? '1' : '0'; renderModuleCBT(modKey);
+        });
+        host.querySelector('.cbt-reset-mod').addEventListener('click', () => {
+          qs.forEach(item => { delete store.answers[item.id]; flagSet.delete(item.id); });
+          host.dataset.idx = '0'; saveStore(); renderModuleCBT(modKey);
+        });
+      }
+
+      Object.keys(qBank).forEach(renderModuleCBT);
+
+      // Tab 6: Grand CBT Mock Test & Mastery Dashboard
+      const all60 = Object.entries(qBank).flatMap(([mk, list]) => list.map(q => ({ ...q, mk })));
+      let gFlagOnly = false;
+      let gIdx = 0;
+
+      let gSeconds = 45 * 60;
+      let gTimer = null;
+      const gTimerEl = document.getElementById('grand-timer');
+      const gTimerBtn = document.getElementById('grand-timer-btn');
+      function updateTimerText() {
+        const m = String(Math.floor(gSeconds / 60)).padStart(2, '0');
+        const s = String(gSeconds % 60).padStart(2, '0');
+        gTimerEl.textContent = `${m}:${s}`;
+      }
+      gTimerBtn.addEventListener('click', () => {
+        if (gTimer) { clearInterval(gTimer); gTimer = null; gTimerBtn.textContent = 'Resume Timer'; }
+        else {
+          gTimer = setInterval(() => {
+            if (gSeconds > 0) { gSeconds--; updateTimerText(); }
+            else { clearInterval(gTimer); gTimer = null; gTimerBtn.textContent = 'Time Up!'; }
+          }, 1000);
+          gTimerBtn.textContent = 'Pause Timer';
+        }
+      });
+      document.getElementById('grand-timer-reset').addEventListener('click', () => {
+        clearInterval(gTimer); gTimer = null; gSeconds = 45 * 60; updateTimerText(); gTimerBtn.textContent = 'Start Timer';
+      });
+
+      function renderGrandCBT() {
+        const modF = document.getElementById('grand-mod-filter').value;
+        const diffF = document.getElementById('grand-diff-filter').value;
+        const useNeg = document.getElementById('grand-neg-toggle').checked;
+
+        document.getElementById('mastery-grid').innerHTML = Object.keys(qBank).map(mk => {
+          const list = qBank[mk];
+          const ok = list.filter(x => store.answers[x.id] !== undefined && Number(store.answers[x.id]) === x.a).length;
+          const pct = Math.round((ok / list.length) * 100);
+          return `
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold truncate">${modMeta[mk].short}</div>
+              <div class="text-[11px] font-extrabold text-teal-700 dark:text-cyan-300 mt-0.5">${ok}/${list.length} (${pct}%)</div>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 mt-1 overflow-hidden"><div class="h-full bg-emerald-600" style="width:${pct}%"></div></div>
+            </div>`;
+        }).join('');
+
+        let attempted = 0, correct = 0, wrong = 0;
+        all60.forEach(item => {
+          if (store.answers[item.id] !== undefined) {
+            attempted++;
+            if (Number(store.answers[item.id]) === item.a) correct++; else wrong++;
+          }
+        });
+        const unatt = all60.length - attempted;
+        const net = (correct - (useNeg ? wrong * 0.25 : 0)).toFixed(2);
+        const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+
+        document.getElementById('grand-scorecard').innerHTML = `
+          <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[10px] text-slate-500 font-bold">Attempted</div><div class="text-base font-extrabold">${attempted}/60</div></div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40"><div class="text-[10px] text-emerald-700 font-bold">Correct</div><div class="text-base font-extrabold text-emerald-700">${correct}</div></div>
+          <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40"><div class="text-[10px] text-rose-700 font-bold">Wrong</div><div class="text-base font-extrabold text-rose-700">${wrong}</div></div>
+          <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[10px] text-slate-500 font-bold">Unattempted</div><div class="text-base font-extrabold">${unatt}</div></div>
+          <div class="p-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/40"><div class="text-[10px] text-teal-700 font-bold">Net Score</div><div class="text-base font-extrabold text-teal-700">${net}</div></div>
+          <div class="p-2.5 rounded-xl bg-cyan-50 dark:bg-cyan-950/40"><div class="text-[10px] text-cyan-700 font-bold">Accuracy</div><div class="text-base font-extrabold text-cyan-700">${acc}%</div></div>`;
+
+        document.getElementById('grand-flag-filter').textContent = `🚩 Flagged Only (${flagSet.size})`;
+
+        const filtered = all60.filter(x =>
+          (modF === 'all' || x.mk === modF) &&
+          (diffF === 'all' || x.d === diffF) &&
+          (!gFlagOnly || flagSet.has(x.id))
+        );
+        const host = document.getElementById('grand-cbt-host');
+        if (!filtered.length) {
+          host.innerHTML = '<div class="p-6 text-center text-xs text-slate-500 border border-dashed rounded-xl">No questions match this filter.</div>';
+          return;
+        }
+        if (gIdx >= filtered.length) gIdx = 0;
+        const q = filtered[gIdx];
+        const chosen = store.answers[q.id] !== undefined ? Number(store.answers[q.id]) : null;
+        const isFlagged = flagSet.has(q.id);
+
+        host.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold">${modMeta[q.mk].name} • Q${gIdx + 1} of ${filtered.length}</span>
+                <span class="px-2 py-0.5 rounded font-bold text-[10px] ${q.d==='Easy'?'bg-emerald-100 text-emerald-900':q.d==='Medium'?'bg-amber-100 text-amber-900':'bg-rose-100 text-rose-900'}">${q.d}</span>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm font-bold">${q.q}</div>
+              <div class="space-y-2">
+                ${q.o.map((opt, oi) => {
+                  let cls = 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 hover:border-teal-500';
+                  if (chosen !== null) {
+                    if (oi === q.a) cls = 'border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/40 font-bold text-emerald-950 dark:text-emerald-200';
+                    else if (oi === chosen) cls = 'border-2 border-rose-600 bg-rose-50 dark:bg-rose-900/40 font-bold text-rose-950 dark:text-rose-200';
+                  }
+                  return `<button type="button" class="g-opt w-full text-left px-3.5 py-2.5 rounded-xl border text-xs transition ${cls}" data-oi="${oi}"><span class="font-extrabold mr-1.5">${String.fromCharCode(65 + oi)}.</span>${opt}</button>`;
+                }).join('')}
+              </div>
+              ${chosen !== null ? `<div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-xs"><strong>${chosen === q.a ? '✅ Correct!' : '❌ Incorrect.'}</strong> ${q.e}</div>` : ''}
+              <div class="flex flex-wrap justify-between gap-2 pt-2">
+                <div class="flex gap-2">
+                  <button type="button" id="g-flag-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${isFlagged ? 'bg-purple-600 text-white' : 'bg-white dark:bg-slate-800 border-slate-300'}">${isFlagged ? '🚩 Marked' : 'Mark for Review'}</button>
+                  <button type="button" id="g-clear-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">Clear</button>
+                </div>
+                <div class="flex gap-2">
+                  <button type="button" id="g-prev-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800">← Prev</button>
+                  <button type="button" id="g-next-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-teal-800 text-white">Next →</button>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 max-h-[340px] overflow-y-auto">
+              <div class="text-xs font-extrabold mb-2">Grand Palette (${filtered.length})</div>
+              <div class="grid grid-cols-6 gap-1.5">
+                ${filtered.map((item, pi) => {
+                  const ans = store.answers[item.id] !== undefined;
+                  const flg = flagSet.has(item.id);
+                  let pcls = 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200';
+                  if (ans && flg) pcls = 'bg-purple-700 text-white ring-2 ring-emerald-400';
+                  else if (flg) pcls = 'bg-purple-600 text-white';
+                  else if (ans) pcls = 'bg-emerald-600 text-white';
+                  if (pi === gIdx) pcls += ' ring-2 ring-offset-1 ring-teal-500';
+                  return `<button type="button" class="g-pal h-7 rounded text-[10px] font-bold ${pcls}" data-pi="${pi}">${pi + 1}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>`;
+
+        host.querySelectorAll('.g-opt').forEach(b => b.addEventListener('click', () => {
+          store.answers[q.id] = Number(b.dataset.oi); saveStore(); renderModuleCBT(q.mk); renderGrandCBT();
+        }));
+        document.getElementById('g-flag-btn').addEventListener('click', () => {
+          if (flagSet.has(q.id)) flagSet.delete(q.id); else flagSet.add(q.id);
+          saveStore(); renderModuleCBT(q.mk); renderGrandCBT();
+        });
+        document.getElementById('g-clear-btn').addEventListener('click', () => {
+          delete store.answers[q.id]; saveStore(); renderModuleCBT(q.mk); renderGrandCBT();
+        });
+        document.getElementById('g-prev-btn').addEventListener('click', () => { if (gIdx > 0) { gIdx--; renderGrandCBT(); } });
+        document.getElementById('g-next-btn').addEventListener('click', () => { if (gIdx < filtered.length - 1) { gIdx++; renderGrandCBT(); } });
+        host.querySelectorAll('.g-pal').forEach(b => b.addEventListener('click', () => { gIdx = Number(b.dataset.pi); renderGrandCBT(); }));
+      }
+
+      document.getElementById('grand-mod-filter').addEventListener('change', () => { gIdx = 0; renderGrandCBT(); });
+      document.getElementById('grand-diff-filter').addEventListener('change', () => { gIdx = 0; renderGrandCBT(); });
+      document.getElementById('grand-neg-toggle').addEventListener('change', renderGrandCBT);
+      document.getElementById('grand-flag-filter').addEventListener('click', () => { gFlagOnly = !gFlagOnly; gIdx = 0; renderGrandCBT(); });
+      document.getElementById('grand-reset-all').addEventListener('click', () => {
+        store.answers = {}; flagSet.clear(); visitSet.clear(); gIdx = 0; saveStore();
+        Object.keys(qBank).forEach(renderModuleCBT); renderGrandCBT();
+      });
+
+      renderGrandCBT();
+    });
+  </script>
+</body>
+</html>
