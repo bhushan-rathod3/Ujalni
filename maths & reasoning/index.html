@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPSC Group C Prelims — Maths &amp; Reasoning Visual Atlas &amp; PYQ Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .svg-card { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+    .dark .svg-card { fill: #0f172a; stroke: #334155; }
+    .svg-ink { fill: #1e293b; }
+    .dark .svg-ink { fill: #e2e8f0; }
+    .svg-muted { fill: #64748b; }
+    .dark .svg-muted { fill: #94a3b8; }
+    .svg-line { stroke: #475569; stroke-width: 1.5; }
+    .dark .svg-line { stroke: #94a3b8; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      header, nav, .no-print, #cbt-grand, #cbt-pyq, aside { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; font-size: 11px !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; margin-bottom: 16px; }
+      .print-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-indigo-950 text-white shadow-md border-b border-indigo-800/70">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../index.html" class="no-print text-[11px] font-semibold bg-indigo-900 hover:bg-indigo-800 border border-violet-400/30 text-violet-200 px-2.5 py-1.5 rounded-lg transition whitespace-nowrap">
+          ← All subjects
+        </a>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">
+            MPSC Group C Prelims — <span class="text-violet-400">Maths &amp; Reasoning Atlas</span>
+          </h1>
+          <p class="text-[10px] sm:text-xs text-indigo-200/90 truncate">
+            Visual Type-Wise Playbooks • 60-Q Module CBT • Official 2020–2026 PYQ Vault
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 no-print">
+        <button type="button" onclick="window.print()" class="text-xs font-semibold bg-indigo-900 hover:bg-indigo-800 border border-indigo-700 px-3 py-1.5 rounded-lg transition">
+          🖨️ Print / PDF
+        </button>
+        <button type="button" id="themeToggle" onclick="toggleTheme()" class="text-xs font-semibold bg-violet-600 hover:bg-violet-500 px-3 py-1.5 rounded-lg shadow transition">
+          🌙 Dark Mode
+        </button>
+      </div>
+    </div>
+
+    <!-- 8-TAB HORIZONTAL NAV -->
+    <nav class="bg-indigo-900/95 border-t border-indigo-800/80">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-500 text-white shadow transition" data-tab="tab-1">1. %, P&amp;L &amp; SI/CI</button>
+        <button type="button" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-100 hover:bg-indigo-800 transition" data-tab="tab-2">2. Ratio, Avg &amp; Ages</button>
+        <button type="button" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-100 hover:bg-indigo-800 transition" data-tab="tab-3">3. Work, Speed &amp; Mens.</button>
+        <button type="button" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-100 hover:bg-indigo-800 transition" data-tab="tab-4">4. Verbal Reasoning</button>
+        <button type="button" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-100 hover:bg-indigo-800 transition" data-tab="tab-5">5. Non-Verbal &amp; DI</button>
+        <button type="button" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-100 hover:bg-indigo-800 transition" data-tab="tab-6">6. PYQ Buckets Cheat Sheet</button>
+        <button type="button" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-100 hover:bg-indigo-800 transition" data-tab="tab-7">7. Grand CBT Mock (60 Qs)</button>
+        <button type="button" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-100 hover:bg-indigo-800 transition" data-tab="tab-8">8. Official PYQ Vault</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 flex-1 space-y-6">
+
+    <!-- ==================== TAB 1: %, P&L & SI/CI ==================== -->
+    <section id="tab-1" class="tab-panel space-y-6">
+      <div class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-violet-900 text-white rounded-2xl p-5 shadow">
+        <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-violet-500/30 border border-violet-300/30 px-2.5 py-0.5 rounded-full mb-2">Module 1 Playbook</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">Percentages (All 6 Types), Profit/Loss &amp; SI/CI</h2>
+        <p class="text-xs sm:text-sm text-indigo-100 mt-1">Read the visual trigger, memorize the shortest formula, walk through the worked example, then drill the 12-question module CBT below.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-violet-300 px-2 py-0.5 rounded-full">% Type 1</span><span class="text-[10px] font-semibold text-slate-400">GC25 Q81</span></div>
+          <h3 class="text-sm font-bold">Percent ↔ Fraction Equivalence</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300"><b>Trigger:</b> “4/5 of a number”, “3/6 unread”, or repeating decimals like 37.5%.</p>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800 rounded-xl p-2.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">
+            1/2=50% • 1/3=33⅓% • 1/4=25% • 1/5=20%<br/>1/6=16⅔% • 1/7=14 2/7% • 1/8=12.5% • 3/8=37.5%
+          </div>
+          <div class="text-xs bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5">
+            <b>Worked Example:</b> 4/5 of x exceeds 60% of x by 10.<br/>4/5 = 80% ⇒ (80% − 60%) = 20% of x = 10 ⇒ <b>x = 50</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-violet-300 px-2 py-0.5 rounded-full">% Type 2</span><span class="text-[10px] font-semibold text-slate-400">GB25 Q88</span></div>
+          <h3 class="text-sm font-bold">Percentage Increase / Decrease</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300"><b>Trigger:</b> Value jumps from old base A to new B (“relative to A”).</p>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800 rounded-xl p-2.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">
+            % Change = [(New − Old) / Old] × 100
+          </div>
+          <div class="text-xs bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5">
+            <b>Worked Example:</b> Users rise from 43% to 65%. Relative % increase?<br/>(65 − 43)/43 × 100 = 22/43 × 100 = <b>51.16%</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-violet-300 px-2 py-0.5 rounded-full">% Type 3</span><span class="text-[10px] font-semibold text-slate-400">GB21 Q85</span></div>
+          <h3 class="text-sm font-bold">Simultaneous / Successive %</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300"><b>Trigger:</b> Two back-to-back % changes on price, salary, or visitors.</p>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800 rounded-xl p-2.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">
+            Net % = a + b + (a × b) / 100
+          </div>
+          <div class="text-xs bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5">
+            <b>Worked Example:</b> Entry fee −35%, visitors +40%.<br/>−35 + 40 + (−35×40)/100 = +5 − 14 = <b>−9% (decrease)</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-violet-300 px-2 py-0.5 rounded-full">% Type 4</span><span class="text-[10px] font-semibold text-slate-400">GC21 Q92</span></div>
+          <h3 class="text-sm font-bold">Expenditure / Constant Budget</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300"><b>Trigger:</b> Price rises by R%, reduce consumption so budget stays same.</p>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800 rounded-xl p-2.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">
+            Cut % = [R / (100 + R)] × 100
+          </div>
+          <div class="text-xs bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5">
+            <b>Worked Example:</b> Sugar price +60%. Cut usage?<br/>60/(100+60) × 100 = 60/160 × 100 = <b>37.5%</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-violet-300 px-2 py-0.5 rounded-full">% Type 5</span><span class="text-[10px] font-semibold text-slate-400">GC25 Q88</span></div>
+          <h3 class="text-sm font-bold">Area-Based % Change</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300"><b>Trigger:</b> Side of square/rectangle/circle changes by x%.</p>
+          <svg viewBox="0 0 220 68" class="w-full h-auto"><rect width="220" height="68" rx="8" class="svg-card"/><rect x="18" y="14" width="36" height="36" fill="#6366f1" fill-opacity="0.25" stroke="#6366f1" stroke-width="2"/><text x="36" y="36" text-anchor="middle" font-size="9" font-weight="700" class="svg-ink">10×10</text><text x="72" y="36" font-size="12" font-weight="800" fill="#7c3aed">→</text><rect x="94" y="10" width="46" height="46" fill="#8b5cf6" fill-opacity="0.25" stroke="#8b5cf6" stroke-width="2"/><text x="117" y="36" text-anchor="middle" font-size="9" font-weight="700" class="svg-ink">12.5²</text><text x="180" y="36" text-anchor="middle" font-size="10" font-weight="800" fill="#059669">+56.25%</text></svg>
+          <div class="text-xs bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5">
+            <b>Worked Example:</b> Square side +25% ⇒ Area change = 25 + 25 + (25×25)/100 = <b>+56.25%</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-violet-300 px-2 py-0.5 rounded-full">% Type 6</span><span class="text-[10px] font-semibold text-slate-400">GC21 Q100</span></div>
+          <h3 class="text-sm font-bold">Selection / Exam / Chain %</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300"><b>Trigger:</b> “35% passed, 455 failed” or “10% rotten, 80% of rest given”.</p>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800 rounded-xl p-2.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">
+            Remaining = Initial × (1 − r₁)(1 − r₂)
+          </div>
+          <div class="text-xs bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5">
+            <b>Worked Example:</b> 10% rotten, 80% of remaining given, 45 left.<br/>Init × 0.9 × 0.2 = 45 ⇒ Init = 45/0.18 = <b>250</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5 md:col-span-2 lg:col-span-2">
+          <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 px-2 py-0.5 rounded-full">P&amp;L &amp; Discount</span><span class="text-[10px] font-semibold text-slate-400">GB26 Q81 • GC24 Q89</span></div>
+          <h3 class="text-sm font-bold">MP–Discount–Profit Chain &amp; Same-SP Opposite-% Trap</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800 rounded-xl p-3">
+              <div class="font-bold mb-1">1. MP ↔ SP ↔ CP Chain</div>
+              <div class="font-mono text-indigo-900 dark:text-violet-200 mb-1">CP / MP = (100 − D%) / (100 + P%)</div>
+              <p>MP = ₹750, D = 10%, P = 25% ⇒ SP = 0.9×750 = 675 ⇒ CP = 675/1.25 = <b>₹540</b>.</p>
+            </div>
+            <div class="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-xl p-3">
+              <div class="font-bold mb-1">2. Same SP, +x% and −x%</div>
+              <div class="font-mono text-rose-800 dark:text-rose-200 mb-1">ALWAYS a LOSS of (x² / 100)%</div>
+              <p>2 phones sold at ₹3,600 each (+20%, −20%): 4% loss ⇒ Total CP = 7200/0.96 = 7500 ⇒ <b>₹300 loss</b>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between"><span class="text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full">SI / CI / TD</span><span class="text-[10px] font-semibold text-slate-400">GB21 Q83 • GB20 Q74</span></div>
+          <h3 class="text-sm font-bold">2-Year CI−SI Rule &amp; True Discount</h3>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800 rounded-xl p-2.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">
+            CI − SI (2 yr) = P(R/100)²<br/>TD = (A × RT) / (100 + RT)
+          </div>
+          <div class="text-xs bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5">
+            <b>Worked Example:</b> 2-yr SI = ₹1800, CI = ₹1890.<br/>1-yr SI = ₹900; extra = ₹90 ⇒ R = 90/900×100 = <b>10%</b>.
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-2">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-indigo-900 dark:text-violet-300">Module 1 Practice CBT (12 Questions)</h3>
+        <div id="cbt-m1"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: RATIO, AVG & AGES ==================== -->
+    <section id="tab-2" class="tab-panel hidden space-y-6">
+      <div class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-violet-900 text-white rounded-2xl p-5 shadow">
+        <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-violet-500/30 border border-violet-300/30 px-2.5 py-0.5 rounded-full mb-2">Module 2 Playbook</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">Ratio, Coins &amp; Alloys • Averages &amp; Alligation • Ages</h2>
+        <p class="text-xs sm:text-sm text-indigo-100 mt-1">Equalize parts before mixing alloys, use the cross-alligation diagram for weighted averages, and always shift total age sums by (n × years).</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <span class="text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-violet-300 px-2 py-0.5 rounded-full">Ratio • Coins • Alloys</span>
+          <h3 class="text-sm font-bold">Equal-Part Alloy &amp; Coin-Bag Rule</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300"><b>Alloy Rule:</b> Equalize total parts using LCM before adding components.</p>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5 text-xs">
+            <b>Worked Example (GC25 Q82):</b> A = 4:3 (sum 7), B = 9:5 (sum 14). Double A → 8:6 (sum 14). Mix = (8+9):(6+5) = <b>17 : 11</b>.
+          </div>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 rounded-xl p-2.5 text-xs">
+            <b>Coins (GB20 Q75):</b> ₹1, 50p, 25p in 5:6:8 = ₹420 ⇒ Value ratio 5x:3x:2x = 10x = 420 ⇒ x=42 ⇒ 50p coins = 6×42 = <b>252</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <span class="text-[10px] font-extrabold bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 px-2 py-0.5 rounded-full">Alligation Cross</span>
+          <h3 class="text-sm font-bold">Weighted Average Cross Diagram</h3>
+          <svg viewBox="0 0 220 96" class="w-full h-auto"><rect width="220" height="96" rx="8" class="svg-card"/><text x="44" y="24" text-anchor="middle" font-size="11" font-weight="800" class="svg-ink">10 (Boys)</text><text x="176" y="24" text-anchor="middle" font-size="11" font-weight="800" class="svg-ink">18 (Girls)</text><line x1="58" y1="30" x2="158" y2="70" class="svg-line"/><line x1="162" y1="30" x2="62" y2="70" class="svg-line"/><circle cx="110" cy="50" r="14" fill="#6366f1"/><text x="110" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">13</text><text x="44" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">5 parts</text><text x="176" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#059669">3 parts</text></svg>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5 text-xs">
+            <b>Worked Example (GC24 Q87):</b> Ratio 5:3. 5 parts = 25 boys ⇒ 1 part = 5 ⇒ Girls = 3×5 = <b>15</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <span class="text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full">Age Timeline</span>
+          <h3 class="text-sm font-bold">Age-Shift Sum Rule</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300"><b>Rule:</b> Shifting <i>k</i> persons by <i>t</i> years shifts their total sum by <b>k × t</b>, and their average by just <b>t</b>.</p>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 rounded-xl p-2.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">
+            New Sum = Present Sum ± (k × t)
+          </div>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5 text-xs">
+            <b>Worked Example (GB20 Q73):</b> Sum today = 72. 7 yrs ago (3 persons): 72 − 21 = 51. Ratio 4:6:7 (17 parts) ⇒ 1 part = 3 ⇒ Present: <b>19, 25, 28</b>.
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-2">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-indigo-900 dark:text-violet-300">Module 2 Practice CBT (12 Questions)</h3>
+        <div id="cbt-m2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: WORK, SPEED & MENSURATION ==================== -->
+    <section id="tab-3" class="tab-panel hidden space-y-6">
+      <div class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-violet-900 text-white rounded-2xl p-5 shadow">
+        <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-violet-500/30 border border-violet-300/30 px-2.5 py-0.5 rounded-full mb-2">Module 3 Playbook</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">Time-Work &amp; Pipes • Speed &amp; Trains • Number System &amp; Mensuration</h2>
+        <p class="text-xs sm:text-sm text-indigo-100 mt-1">Never add days—add efficiencies. Always convert km/hr to m/s with ×(5/18) and keep train + platform lengths combined.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <span class="text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-violet-300 px-2 py-0.5 rounded-full">LCM &amp; MDH Work</span>
+          <h3 class="text-sm font-bold">Work Grid &amp; Equivalence</h3>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 rounded-xl p-2.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">
+            M₁D₁H₁ / W₁ = M₂D₂H₂ / W₂<br/>Total Units = LCM(Days)
+          </div>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5 text-xs">
+            <b>Worked Example (GB22 Q100):</b> A+B = 15d, B = 20d. LCM = 60. (A+B)=4 u/d, B=3 u/d ⇒ A=1 u/d ⇒ <b>60 days</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <span class="text-[10px] font-extrabold bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 px-2 py-0.5 rounded-full">Trains &amp; Speed</span>
+          <h3 class="text-sm font-bold">Pole vs Platform Crossing</h3>
+          <svg viewBox="0 0 240 72" class="w-full h-auto"><rect width="240" height="72" rx="8" class="svg-card"/><rect x="16" y="18" width="64" height="16" rx="4" fill="#6366f1"/><text x="48" y="29" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Train L₁</text><rect x="86" y="22" width="120" height="12" rx="2" fill="#10b981" fill-opacity="0.35" stroke="#10b981"/><text x="146" y="31" text-anchor="middle" font-size="8" font-weight="700" class="svg-ink">Platform L₂</text><text x="120" y="56" text-anchor="middle" font-size="9" font-weight="700" class="svg-ink">Distance = L₁ + L₂ | Same Dir: S₁−S₂ | Opp: S₁+S₂</text></svg>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5 text-xs">
+            <b>Worked Example (GB22 Q97):</b> 250 m train + 250 m platform = 500 m. Speed 45×(5/18) = 12.5 m/s ⇒ Time = <b>40 s</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <span class="text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full">Number Sys &amp; Mens.</span>
+          <h3 class="text-sm font-bold">Algebra Identities &amp; Recast</h3>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 rounded-xl p-2.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">
+            a² − b² = (a+b)(a−b)<br/>Ring = π(R² − r²) • Vol/CSA = r/2
+          </div>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5 text-xs">
+            <b>Worked Example (GC24 Q81):</b> Sphere r=30 recast to cylinders r=10, h=4 ⇒ (4/3×30³)/(10²×4) = <b>90 cylinders</b>.
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-2">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-indigo-900 dark:text-violet-300">Module 3 Practice CBT (12 Questions)</h3>
+        <div id="cbt-m3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: VERBAL REASONING ==================== -->
+    <section id="tab-4" class="tab-panel hidden space-y-6">
+      <div class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-violet-900 text-white rounded-2xl p-5 shadow">
+        <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-violet-500/30 border border-violet-300/30 px-2.5 py-0.5 rounded-full mb-2">Module 4 Playbook</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">Series • Coding • Blood Relations • Direction Sense • Syllogisms</h2>
+        <p class="text-xs sm:text-sm text-indigo-100 mt-1">Cancel opposite turns (R+L) in direction sense, use EJOTY (5-10-15-20-25) for coding, and draw 2-generation family trees to avoid traps.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <span class="text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-violet-300 px-2 py-0.5 rounded-full">Compass Shortcut</span>
+          <h3 class="text-sm font-bold">Direction Sense &amp; Net Turns</h3>
+          <svg viewBox="0 0 200 100" class="w-full max-w-[200px] mx-auto h-auto"><rect width="200" height="100" rx="8" class="svg-card"/><line x1="100" y1="18" x2="100" y2="82" class="svg-line"/><line x1="56" y1="50" x2="144" y2="50" class="svg-line"/><text x="100" y="13" text-anchor="middle" font-size="10" font-weight="800" fill="#4f46e5">N</text><text x="100" y="94" text-anchor="middle" font-size="10" font-weight="800" class="svg-ink">S</text><text x="48" y="53" text-anchor="end" font-size="10" font-weight="800" class="svg-ink">W</text><text x="152" y="53" font-size="10" font-weight="800" class="svg-ink">E</text></svg>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5 text-xs">
+            <b>Worked Example (GB21 Q72):</b> North: R, L, R, R ⇒ cancel 1 R+L ⇒ 2 Rights = 180° ⇒ <b>South</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <span class="text-[10px] font-extrabold bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 px-2 py-0.5 rounded-full">Family Tree</span>
+          <h3 class="text-sm font-bold">Blood Relations &amp; EJOTY Coding</h3>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 rounded-xl p-2.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">
+            □ Male • ○ Female • = Married • — Sibling<br/>EJOTY: E=5, J=10, O=15, T=20, Y=25
+          </div>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5 text-xs">
+            <b>Worked Example (GC24 Q100):</b> M &amp; N are brothers; M’s son is brother of R &amp; Q ⇒ M is father ⇒ N is Q’s <b>Uncle</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <span class="text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full">Syllogism Venn</span>
+          <h3 class="text-sm font-bold">All / Some / No Rules</h3>
+          <svg viewBox="0 0 220 76" class="w-full h-auto"><rect width="220" height="76" rx="8" class="svg-card"/><circle cx="52" cy="38" r="24" fill="#6366f1" fill-opacity="0.18" stroke="#6366f1" stroke-width="2"/><circle cx="52" cy="38" r="11" fill="#8b5cf6" fill-opacity="0.4" stroke="#8b5cf6"/><text x="52" y="70" text-anchor="middle" font-size="8" font-weight="700" class="svg-ink">All A are B</text><circle cx="148" cy="38" r="18" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="2"/><circle cx="172" cy="38" r="18" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="2"/><text x="160" y="70" text-anchor="middle" font-size="8" font-weight="700" class="svg-ink">Some A are B</text></svg>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5 text-xs">
+            <b>Trap Alert:</b> “All A are B” NEVER implies “All B are A” (false converse).
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-2">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-indigo-900 dark:text-violet-300">Module 4 Practice CBT (12 Questions)</h3>
+        <div id="cbt-m4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: NON-VERBAL & DI ==================== -->
+    <section id="tab-5" class="tab-panel hidden space-y-6">
+      <div class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-violet-900 text-white rounded-2xl p-5 shadow">
+        <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-violet-500/30 border border-violet-300/30 px-2.5 py-0.5 rounded-full mb-2">Module 5 Playbook</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">Cubes/Dice • Seating &amp; Ranking • Counting Figures • Pie/Bar DI</h2>
+        <p class="text-xs sm:text-sm text-indigo-100 mt-1">Master counting triangles in 1 second with n(n+1)/2, remember chessboard squares = 204, and convert pie degrees with θ/360°.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <span class="text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-violet-300 px-2 py-0.5 rounded-full">Counting Figures</span>
+          <h3 class="text-sm font-bold">Triangles &amp; Chessboard Squares</h3>
+          <svg viewBox="0 0 200 84" class="w-full max-w-[200px] mx-auto h-auto"><rect width="200" height="84" rx="8" class="svg-card"/><polygon points="100,10 26,74 174,74" fill="none" stroke="#6366f1" stroke-width="2"/><line x1="100" y1="10" x2="62" y2="74" stroke="#6366f1"/><line x1="100" y1="10" x2="100" y2="74" stroke="#6366f1"/><line x1="100" y1="10" x2="138" y2="74" stroke="#6366f1"/><text x="44" y="69" font-size="8" font-weight="700" class="svg-ink">1</text><text x="80" y="69" font-size="8" font-weight="700" class="svg-ink">2</text><text x="118" y="69" font-size="8" font-weight="700" class="svg-ink">3</text><text x="152" y="69" font-size="8" font-weight="700" class="svg-ink">4</text></svg>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5 text-xs">
+            <b>Formula:</b> Triangles = n(n+1)/2 (n=4 ⇒ 10). Chessboard squares = 1²+…+8² = <b>204</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <span class="text-[10px] font-extrabold bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 px-2 py-0.5 rounded-full">Ranking &amp; Cubes</span>
+          <h3 class="text-sm font-bold">Left/Right Rank &amp; Adjacent Faces</h3>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 rounded-xl p-2.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">
+            Total = Left + Right − 1<br/>Right = Total − Left + 1
+          </div>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5 text-xs">
+            <b>Worked Example (GB25 Q92):</b> 21 girls; shifted 4R → 12th L. Earlier L = 8 ⇒ Earlier R = 21−8+1 = <b>14th</b>.
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2.5">
+          <span class="text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full">Pie / Bar DI</span>
+          <h3 class="text-sm font-bold">Degrees ↔ Percentage Shortcut</h3>
+          <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 rounded-xl p-2.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">
+            100% = 360° ⇒ 1% = 3.6°<br/>Diff Value = [(θ₁ − θ₂) / 360] × Total
+          </div>
+          <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 rounded-xl p-2.5 text-xs">
+            <b>Worked Example (GB24 Q85):</b> 110°+90°+70° = 270° = 3/4 of ₹40,000 = <b>₹30,000</b>.
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-2">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-indigo-900 dark:text-violet-300">Module 5 Practice CBT (12 Questions)</h3>
+        <div id="cbt-m5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PYQ BUCKETS CHEAT SHEET ==================== -->
+    <section id="tab-6" class="tab-panel hidden space-y-6">
+      <div class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-violet-900 text-white rounded-2xl p-5 shadow">
+        <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-violet-500/30 border border-violet-300/30 px-2.5 py-0.5 rounded-full mb-2">Quick Revision Sheet</span>
+        <h2 class="text-lg sm:text-xl font-extrabold">12 Fast PYQ-Mapped Buckets Cheat Sheet</h2>
+        <p class="text-xs sm:text-sm text-indigo-100 mt-1">1-line Trigger • Shortest Formula • Trap Alert mapped straight from 2020–2026 MPSC Prelims papers.</p>
+      </div>
+      <div id="bucketsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 7: GRAND CBT MOCK (60 Qs) ==================== -->
+    <section id="tab-7" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-indigo-950 dark:text-white">Grand CBT Mock (60 Questions)</h2>
+          <p class="text-xs text-slate-500">Pooled from Modules 1–5 • −0.25 negative marking • Saved in <code class="font-mono">mpsc_mr_cbt_v4</code></p>
+        </div>
+        <div class="flex items-center gap-2 bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 px-3 py-2 rounded-xl">
+          <span id="grandTimer" class="font-mono text-base font-extrabold text-indigo-900 dark:text-violet-300">45:00</span>
+          <button type="button" onclick="grandTimerStart()" class="text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded-lg">Start</button>
+          <button type="button" onclick="grandTimerPause()" class="text-[11px] font-bold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-lg">Pause</button>
+          <button type="button" onclick="grandTimerReset()" class="text-[11px] font-bold text-rose-600 px-2 py-1">Reset</button>
+        </div>
+      </div>
+      <div id="masteryBars" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+      <div id="cbt-grand"></div>
+    </section>
+
+    <!-- ==================== TAB 8: OFFICIAL PYQ VAULT ==================== -->
+    <section id="tab-8" class="tab-panel hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-indigo-950 dark:text-white">Official MPSC PYQ Vault (2020–2026)</h2>
+          <p class="text-xs text-slate-500">Full verbatim exam-length wording • Set A keys • Cancelled badge excluded • Saved in <code class="font-mono">mpsc_mr_pyq_v4</code></p>
+        </div>
+        <div class="flex items-center gap-2 bg-violet-50 dark:bg-violet-950/70 border border-violet-200 dark:border-violet-800 px-3 py-2 rounded-xl">
+          <span id="pyqTimer" class="font-mono text-base font-extrabold text-violet-900 dark:text-violet-300">90:00</span>
+          <button type="button" onclick="pyqTimerStart()" class="text-[11px] font-bold bg-violet-600 hover:bg-violet-500 text-white px-2.5 py-1 rounded-lg">Start</button>
+          <button type="button" onclick="pyqTimerPause()" class="text-[11px] font-bold bg-slate-200 dark:bg-slate-800 px-2.5 py-1 rounded-lg">Pause</button>
+          <button type="button" onclick="pyqTimerReset()" class="text-[11px] font-bold text-rose-600 px-2 py-1">Reset</button>
+        </div>
+      </div>
+      <div id="cbt-pyq"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 mt-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+      <span>MPSC Group C Prelims — Maths &amp; Reasoning Visual Atlas &amp; PYQ Engine</span>
+      <span>Progress saved locally: <code>mpsc_mr_cbt_v4</code> &amp; <code>mpsc_mr_pyq_v4</code></span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      localStorage.setItem('mpsc_mr_theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeToggle').textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+    if (localStorage.getItem('mpsc_mr_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.getElementById('themeToggle').textContent = '☀️ Light Mode';
+    }
+
+    const BUCKETS = [
+      { n:1, title:'Chain % Remaining', trig:'“10% rotten, then 80% of rest given away, 45 left”', form:'Left = Init × (1−r₁)(1−r₂)', trap:'Never add percentages (10%+80%=90%)—multiply surviving fractions.' },
+      { n:2, title:'Budget-Same % Cut', trig:'“Price rises R%, cut consumption to keep spend same”', form:'Cut % = R / (100 + R) × 100', trap:'A +60% rise needs a −37.5% cut, never −60%.' },
+      { n:3, title:'Simultaneous % Change', trig:'“Fee −35%, visitors +40%” or “Square side +25%”', form:'Net % = a + b + (a×b)/100', trap:'Don’t forget the (a×b)/100 cross term.' },
+      { n:4, title:'MP–Discount–Profit Chain', trig:'“Offers D% discount on MP yet earns P% profit”', form:'CP / MP = (100−D) / (100+P)', trap:'Discount applies on MP; profit applies on CP.' },
+      { n:5, title:'Same SP Opposite %', trig:'“Sold two items at same SP, +x% on one, −x% on other”', form:'Always LOSS of (x² / 100)%', trap:'Compute loss on Total CP, never on Total SP.' },
+      { n:6, title:'CI − SI 2-Year Rule', trig:'“Difference between CI and SI for 2 years”', form:'D = P(R/100)²  |  R = (D / 1-yr SI)×100', trap:'Use 1-year SI (not 2-year SI) in the denominator.' },
+      { n:7, title:'Equal-Part Alloy Mixing', trig:'“Alloys A (a:b) & B (c:d) mixed in equal parts”', form:'Equalize total parts via LCM, then add', trap:'Never add raw ratios before equalizing sums.' },
+      { n:8, title:'Coins & Bags Ratio', trig:'“₹1, 50p, 25p coins in ratio a:b:c total ₹T”', form:'Value Ratio = a(1) : b(0.5) : c(0.25)', trap:'Multiply solved unit x by the coin ratio, not value.' },
+      { n:9, title:'MDH / Equivalence Work', trig:'“10W take 7d, 10C take 14d; find 5W + 10C”', form:'M₁D₁H₁ = M₂D₂H₂  |  Equate 1-day rates', trap:'Convert everyone into the same worker unit first.' },
+      { n:10, title:'Train & Relative Speed', trig:'“Crosses pole vs platform” / “Same vs opp dir”', form:'Dist = L₁+L₂ | Same: S₁−S₂ | Opp: S₁+S₂', trap:'Multiply km/hr by 5/18 to get m/s.' },
+      { n:11, title:'Age-Shift Sum Rule', trig:'“Sum today = S; 7 yrs ago ratio was a:b:c”', form:'Past Sum = S − (n × t)', trap:'Subtract (n × t) for all n persons, not just t.' },
+      { n:12, title:'Counting Triangles & Pie DI', trig:'“Partitioned triangle” / “Pie degrees θ”', form:'Triangles = n(n+1)/2 | Value = (θ/360)×Total', trap:'Count base gaps (n), not dividing lines (n−1).' }
+    ];
+    document.getElementById('bucketsGrid').innerHTML = BUCKETS.map(b => `
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-2">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${b.n}</span>
+          <h3 class="text-sm font-bold">${b.title}</h3>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-300"><b>Trigger:</b> ${b.trig}</p>
+        <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/70 dark:border-indigo-800 rounded-lg px-2.5 py-1.5 text-xs font-mono font-semibold text-indigo-900 dark:text-violet-200">${b.form}</div>
+        <p class="text-[11px] text-rose-700 dark:text-rose-300"><b>⚠️ Trap:</b> ${b.trap}</p>
+      </div>`).join('');
+
+    const CBT_QS = [
+      { id:'m1_1', mod:'m1', type:'% Type 1', q:'If 3/4 of a number exceeds 45% of the same number by 90, what is the number?', opts:['250','300','320','360'], ans:1, sol:'3/4 = 75%. (75% − 45%) = 30% of x = 90 ⇒ x = 300.', trap:'Convert 3/4 to 75% first.' },
+      { id:'m1_2', mod:'m1', type:'% Type 2', q:'A town’s population increased from 40,000 to 46,000. What is the percentage increase?', opts:['12%','15%','18%','20%'], ans:1, sol:'(6000 / 40000) × 100 = 15%.', trap:'Always divide by the old base (40,000).' },
+      { id:'m1_3', mod:'m1', type:'% Type 3', q:'A salary is increased by 20% and then reduced by 20%. What is the net percentage change?', opts:['0%','4% increase','4% decrease','2% decrease'], ans:2, sol:'20 − 20 + (20×−20)/100 = −4% (4% decrease).', trap:'Never assume +20% and −20% cancel to 0%.' },
+      { id:'m1_4', mod:'m1', type:'% Type 4', q:'If petrol price rises by 25%, by what percent must a driver cut usage to keep expenditure unchanged?', opts:['25%','20%','18%','16.67%'], ans:1, sol:'25/(100+25) × 100 = 25/125 × 100 = 20%.', trap:'Do not answer 25%.' },
+      { id:'m1_5', mod:'m1', type:'% Type 5', q:'If the length of a rectangle increases by 20% and breadth increases by 10%, area increases by:', opts:['30%','32%','28%','35%'], ans:1, sol:'20 + 10 + (20×10)/100 = 32%.', trap:'Don’t ignore the +2% cross term.' },
+      { id:'m1_6', mod:'m1', type:'% Type 6', q:'In an exam, 42% passed and 290 failed. How many candidates appeared?', opts:['450','500','550','600'], ans:1, sol:'Failed = 58% = 290 ⇒ 100% = (290/58)×100 = 500.', trap:'290 matches 58%, not 42%.' },
+      { id:'m1_7', mod:'m1', type:'% Type 6', q:'A vendor loses 20% of apples to rot, sells 75% of the rest, and has 40 left. Initial apples:', opts:['160','180','200','250'], ans:2, sol:'Init × 0.80 × 0.25 = 0.20×Init = 40 ⇒ Init = 200.', trap:'Multiply surviving fractions (0.8 × 0.25).' },
+      { id:'m1_8', mod:'m1', type:'MP–D–P', q:'Marked price is ₹1,000. Discount is 10% and profit is 20%. Find the cost price:', opts:['₹720','₹750','₹800','₹780'], ans:1, sol:'SP = 900. CP = 900 / 1.20 = ₹750.', trap:'Profit is on CP, not SP.' },
+      { id:'m1_9', mod:'m1', type:'Same SP', q:'Two watches are sold at ₹1,980 each—one at +10% profit, one at −10% loss. Net percentage result:', opts:['0%','1% profit','1% loss','2% loss'], ans:2, sol:'Loss % = 10²/100 = 1% loss.', trap:'Always a loss when SP is equal.' },
+      { id:'m1_10', mod:'m1', type:'SI Basic', q:'At what rate % p.a. simple interest will ₹4,000 yield ₹960 interest in 3 years?', opts:['6%','7%','8%','9%'], ans:2, sol:'R = (960 × 100) / (4000 × 3) = 8%.', trap:'Remember time T=3 years.' },
+      { id:'m1_11', mod:'m1', type:'CI − SI', q:'For 2 years at 10% p.a., the difference between CI and SI is ₹120. Find the principal:', opts:['₹10,000','₹12,000','₹14,000','₹15,000'], ans:1, sol:'120 = P(0.10)² = 0.01P ⇒ P = ₹12,000.', trap:'Formula D = P(R/100)² applies to 2 years.' },
+      { id:'m1_12', mod:'m1', type:'Depreciation', q:'A scooter worth ₹50,000 depreciates 10% every year. Value after 2 years:', opts:['₹40,000','₹40,500','₹41,000','₹42,500'], ans:1, sol:'50000 × 0.9 × 0.9 = ₹40,500.', trap:'Flat 20% cut (₹40,000) is wrong.' },
+      { id:'m2_1', mod:'m2', type:'Combined Ratio', q:'If A : B = 2 : 3 and B : C = 4 : 5, then A : B : C is:', opts:['8:12:15','6:12:15','8:10:15','2:4:5'], ans:0, sol:'Multiply A:B by 4 (8:12) and B:C by 3 (12:15) ⇒ 8:12:15.', trap:'Make B equal via LCM(3,4)=12.' },
+      { id:'m2_2', mod:'m2', type:'Alloy Mixing', q:'Alloys X (2:1) and Y (5:1) of copper:zinc are mixed equally. Ratio in new alloy:', opts:['7:2','3:1','9:3','11:4'], ans:1, sol:'X=2:1 (sum 3 ⇒ 4:2 sum 6), Y=5:1 (sum 6). Mix = 9:3 = 3:1.', trap:'Equalize totals first!' },
+      { id:'m2_3', mod:'m2', type:'Coins & Bags', q:'₹1, 50p, 25p coins in ratio 2:3:4 total ₹180. Number of 50p coins:', opts:['100','120','150','90'], ans:1, sol:'Value ratio 2x:1.5x:1x = 4.5x = 180 ⇒ x=40. 50p coins = 3×40 = 120.', trap:'Multiply x by coin ratio (3).' },
+      { id:'m2_4', mod:'m2', type:'Mean Prop.', q:'What is the mean proportional between 9 and 16?', opts:['11','12','13','14'], ans:1, sol:'√(9 × 16) = √144 = 12.', trap:'Do not take arithmetic mean (12.5).' },
+      { id:'m2_5', mod:'m2', type:'Ratio Scaling', q:'Two numbers are in ratio 3:5. Adding 10 to each gives 5:7. Smaller number:', opts:['12','15','18','20'], ans:1, sol:'+2u = 10 ⇒ 1u = 5 ⇒ 3u = 15.', trap:'When both shifts match, solve in 1 line.' },
+      { id:'m2_6', mod:'m2', type:'Consec. Avg', q:'What is the average of the first 25 natural numbers?', opts:['12','12.5','13','13.5'], ans:2, sol:'(1 + 25) / 2 = 13.', trap:'For 1 to n, average is (n+1)/2.' },
+      { id:'m2_7', mod:'m2', type:'Innings Avg', q:'A cricketer scores 80 in the 11th innings, raising his average by 3. New average:', opts:['47','50','53','44'], ans:1, sol:'New avg = 80 − (10×3) = 50.', trap:'Old avg is 47; new avg is 50.' },
+      { id:'m2_8', mod:'m2', type:'Alligation', q:'Class avg is 60. Boys avg 55, girls avg 70. Ratio of boys to girls:', opts:['1:2','2:1','3:1','1:3'], ans:1, sol:'(70−60):(60−55) = 10:5 = 2:1.', trap:'Keep diagonal cross alignment exact.' },
+      { id:'m2_9', mod:'m2', type:'Age Shift', q:'Sum of present ages of A & B is 46. Five years ago, A was twice B. Present age of B:', opts:['15','17','18','19'], ans:1, sol:'5 yrs ago sum = 46−10 = 36. Ratio 2:1 ⇒ B past = 12 ⇒ Present = 17.', trap:'Subtract 10 (5×2), not 5.' },
+      { id:'m2_10', mod:'m2', type:'Age Shift Avg', q:'Average age of 4 brothers 3 years ago was 18. Average age after 4 years:', opts:['22','25','24','26'], ans:1, sol:'Shift = +3 + 4 = +7 ⇒ 18 + 7 = 25.', trap:'Average shifts directly by +7.' },
+      { id:'m2_11', mod:'m2', type:'Income–Saving', q:'Income:Expenditure = 7:5. Monthly saving is ₹6,000. Monthly income:', opts:['₹18,000','₹21,000','₹24,000','₹25,000'], ans:1, sol:'2u = 6000 ⇒ u = 3000 ⇒ 7u = ₹21,000.', trap:'Check monthly vs annual wording.' },
+      { id:'m2_12', mod:'m2', type:'Ratio Squares', q:'Two numbers in ratio 2:3 have sum of squares 52. Find the larger number:', opts:['4','6','8','9'], ans:1, sol:'(4+9)x² = 13x² = 52 ⇒ x=2 ⇒ larger = 6.', trap:'Square the ratio coefficients.' },
+      { id:'m3_1', mod:'m3', type:'LCM Work', q:'A does a job in 12 days, B in 24 days. Together they finish in:', opts:['6 d','8 d','9 d','10 d'], ans:1, sol:'LCM=24. A=2, B=1 ⇒ 24/3 = 8 days.', trap:'Add rates, never days.' },
+      { id:'m3_2', mod:'m3', type:'MDH Rule', q:'12 men complete a task in 10 days. How many days for 15 men?', opts:['6','8','9','12'], ans:1, sol:'12×10 / 15 = 8 days.', trap:'Inverse proportion.' },
+      { id:'m3_3', mod:'m3', type:'Efficiency', q:'A is twice as fast as B. Together they finish in 12 days. A alone takes:', opts:['18 d','24 d','30 d','36 d'], ans:0, sol:'(2+1)×12 = 36 units ⇒ A alone = 36/2 = 18 days.', trap:'Divide total work by A’s rate (2).' },
+      { id:'m3_4', mod:'m3', type:'Pipes', q:'Pipe A fills a tank in 10 hr, Pipe B empties in 15 hr. Together filled in:', opts:['25 hr','30 hr','20 hr','35 hr'], ans:1, sol:'LCM=30. Net = 3−2 = 1 u/hr ⇒ 30 hours.', trap:'Subtract emptying rate.' },
+      { id:'m3_5', mod:'m3', type:'Train Pole', q:'A train at 72 km/hr crosses a pole in 8 seconds. Train length:', opts:['140 m','150 m','160 m','180 m'], ans:2, sol:'72×(5/18) = 20 m/s ⇒ 20×8 = 160 m.', trap:'Convert km/hr to m/s.' },
+      { id:'m3_6', mod:'m3', type:'Train Platform', q:'150 m train at 54 km/hr crosses a 250 m platform in:', opts:['24 s','26.67 s','28 s','30 s'], ans:1, sol:'400 m / 15 m/s = 26.67 s.', trap:'Add both lengths.' },
+      { id:'m3_7', mod:'m3', type:'Avg Speed', q:'Equal distances covered at 20 km/hr and 30 km/hr. Average speed:', opts:['24 km/hr','25 km/hr','26 km/hr','22 km/hr'], ans:0, sol:'2×20×30 / 50 = 24 km/hr.', trap:'Never average speeds directly (25).' },
+      { id:'m3_8', mod:'m3', type:'Rel. Speed', q:'Two trains 200 km apart move towards each other at 40 & 60 km/hr. Meeting time:', opts:['1.5 hr','2 hr','2.5 hr','3 hr'], ans:1, sol:'200 / (40+60) = 2 hours.', trap:'Opposite directions ADD speeds.' },
+      { id:'m3_9', mod:'m3', type:'Number Sys.', q:'How many numbers from 1 to 100 are divisible by 7?', opts:['13','14','15','16'], ans:1, sol:'floor(100/7) = 14.', trap:'Check inclusive endpoints.' },
+      { id:'m3_10', mod:'m3', type:'Algebra', q:'Evaluate (7.5² − 2.5²) / (7.5 − 2.5):', opts:['5','10','12','15'], ans:1, sol:'a + b = 7.5 + 2.5 = 10.', trap:'Use (a²−b²)/(a−b) = a+b.' },
+      { id:'m3_11', mod:'m3', type:'Mensuration', q:'Perimeter of a rectangle with side 12 cm and diagonal 13 cm:', opts:['30 cm','34 cm','36 cm','40 cm'], ans:1, sol:'5–12–13 triplet ⇒ b=5. P = 2(12+5) = 34 cm.', trap:'Memorize 5–12–13.' },
+      { id:'m3_12', mod:'m3', type:'Volume Recast', q:'A cube of side 6 cm is melted into small cubes of side 2 cm. Count:', opts:['9','18','27','36'], ans:2, sol:'6³ / 2³ = 216 / 8 = 27.', trap:'Ratio of volumes scales as side³.' },
+      { id:'m4_1', mod:'m4', type:'Number Series', q:'Find the next term: 4, 9, 19, 39, ?', opts:['69','79','81','75'], ans:1, sol:'×2 + 1 pattern ⇒ 39×2 + 1 = 79.', trap:'Check doubling rules.' },
+      { id:'m4_2', mod:'m4', type:'Number Series', q:'Find the next term: 2, 5, 10, 17, 26, ?', opts:['35','37','39','41'], ans:1, sol:'n² + 1 ⇒ 6² + 1 = 37.', trap:'Odd differences +3,+5,+7,+9,+11.' },
+      { id:'m4_3', mod:'m4', type:'Coding', q:'If CAT = 24 and DOG = 26, then BAT =', opts:['21','22','23','24'], ans:2, sol:'Sum of alphabet positions: 2+1+20 = 23.', trap:'A=1, B=2, …, Z=26.' },
+      { id:'m4_4', mod:'m4', type:'Coding', q:'If PUNE is coded as QVOF, then GOA =', opts:['HPB','HPA','FNB','IQB'], ans:0, sol:'+1 letter shift ⇒ G→H, O→P, A→B = HPB.', trap:'Verify every letter shift.' },
+      { id:'m4_5', mod:'m4', type:'Blood Rel.', q:'A is father of B, B is sister of C, C is married to D. What is A to D?', opts:['Father','Father-in-law','Uncle','Brother'], ans:1, sol:'A is father of D’s spouse C ⇒ Father-in-law.', trap:'Watch in-law relations.' },
+      { id:'m4_6', mod:'m4', type:'Blood Rel.', q:'Pointing to a man, Rina said “He is the only son of my father’s father.” The man is Rina’s:', opts:['Brother','Uncle','Father','Grandfather'], ans:2, sol:'Only son of paternal grandfather = Father.', trap:'Trace from the end of the sentence.' },
+      { id:'m4_7', mod:'m4', type:'Direction', q:'Walk 3 km East, then 4 km North. Shortest distance from start:', opts:['5 km','7 km','6 km','4 km'], ans:0, sol:'√(3²+4²) = 5 km.', trap:'3–4–5 triplet.' },
+      { id:'m4_8', mod:'m4', type:'Direction', q:'Facing West, turn Right, Left, Right. Facing now:', opts:['North','South','East','West'], ans:0, sol:'Cancel R+L ⇒ 1 Right from West = North.', trap:'Cancel opposite turns.' },
+      { id:'m4_9', mod:'m4', type:'Syllogism', q:'Statements: All pens are books. All books are bags. Conclusion: All pens are bags.', opts:['Valid','Invalid','Either/Or','Cannot say'], ans:0, sol:'Transitive subset: Pens ⊂ Books ⊂ Bags.', trap:'Converse “All bags are pens” is invalid.' },
+      { id:'m4_10', mod:'m4', type:'Calendar', q:'If 1 Jan 2024 was Monday, what day was 8 Jan 2024?', opts:['Sunday','Monday','Tuesday','Wednesday'], ans:1, sol:'+7 days = exact same weekday (Monday).', trap:'Add modulo 7.' },
+      { id:'m4_11', mod:'m4', type:'Clock', q:'Angle between clock hands at 3:00:', opts:['60°','90°','120°','45°'], ans:1, sol:'3 × 30° = 90°.', trap:'Each hour mark is 30°.' },
+      { id:'m4_12', mod:'m4', type:'Critical', q:'Assertion: Solar use is rising. Reason: Solar panels have become cheaper.', opts:['R explains A','R false','A false','Unrelated'], ans:0, sol:'Lower cost directly explains rising adoption.', trap:'Verify cause-to-effect direction.' },
+      { id:'m5_1', mod:'m5', type:'Ranking', q:'In a row of 30, Amit is 12th from left. Position from right:', opts:['18th','19th','20th','17th'], ans:1, sol:'30 − 12 + 1 = 19th.', trap:'Always add +1.' },
+      { id:'m5_2', mod:'m5', type:'Ranking', q:'Riya is 7th from top and 14th from bottom. Total students:', opts:['20','21','22','19'], ans:0, sol:'7 + 14 − 1 = 20.', trap:'Subtract 1 to avoid double counting.' },
+      { id:'m5_3', mod:'m5', type:'Triangles', q:'A triangle partitioned from apex into 4 base segments contains how many triangles?', opts:['8','9','10','12'], ans:2, sol:'4×5/2 = 10.', trap:'Count base gaps (4).' },
+      { id:'m5_4', mod:'m5', type:'Squares', q:'How many total squares are on a 4×4 grid?', opts:['16','24','30','36'], ans:2, sol:'1²+2²+3²+4² = 1+4+9+16 = 30.', trap:'Include 2×2, 3×3, and 4×4 squares.' },
+      { id:'m5_5', mod:'m5', type:'Dice', q:'On a standard die, the number opposite 2 is:', opts:['4','5','6','3'], ans:1, sol:'Standard opposite faces sum to 7 ⇒ 7−2 = 5.', trap:'Check if standard or custom die.' },
+      { id:'m5_6', mod:'m5', type:'Pie DI', q:'A pie chart sector of 72° represents what percentage of total?', opts:['15%','18%','20%','25%'], ans:2, sol:'(72 / 360) × 100 = 20%.', trap:'360° = 100%.' },
+      { id:'m5_7', mod:'m5', type:'Pie DI', q:'Total budget ₹50,000. Education is 18%. Amount spent:', opts:['₹8,000','₹9,000','₹10,000','₹7,500'], ans:1, sol:'0.18 × 50,000 = ₹9,000.', trap:'10% is 5000, 8% is 4000.' },
+      { id:'m5_8', mod:'m5', type:'Bar DI', q:'Sales grew from 200 in 2022 to 250 in 2023. % growth:', opts:['20%','25%','30%','15%'], ans:1, sol:'50/200 × 100 = 25%.', trap:'Divide by old year (200).' },
+      { id:'m5_9', mod:'m5', type:'Venn', q:'Best Venn diagram for Dogs, Cats, Animals:', opts:['3 concentric','2 inside 1','3 separate','3 overlapping'], ans:1, sol:'Dogs and Cats are separate subsets inside Animals.', trap:'Dogs and Cats don’t overlap.' },
+      { id:'m5_10', mod:'m5', type:'Seating', q:'5 friends sit facing North. A is left of B, C is right of B, D is extreme left, E is extreme right. Middle:', opts:['A','B','C','D'], ans:1, sol:'Order: D, A, B, C, E ⇒ Middle is B.', trap:'Check left/right for North facing.' },
+      { id:'m5_11', mod:'m5', type:'Matrix', q:'Row rule: 3, 5 → 16; 4, 6 → 25; 5, 7 → ?', opts:['32','36','40','34'], ans:1, sol:'((a+b)/2)² ⇒ 6² = 36.', trap:'Test sum/difference squares.' },
+      { id:'m5_12', mod:'m5', type:'Poles', q:'5 poles spaced equally at 20 m. Distance from 1st to 5th pole:', opts:['100 m','80 m','60 m','120 m'], ans:1, sol:'4 gaps × 20 m = 80 m.', trap:'N poles have N−1 gaps.' }
+    ];
+
+    const PYQ_QS = [
+        { id:'gb20_61', paper:'GB20', qno:'Q61', ans:2, q:'Select the logical column of digits for replacing the column of question marks.', opts:['6, 4, 6, 6','6, 8, 4, 6','4, 6, 6, 6','6, 6, 4, 8'], svg:`<svg viewBox='0 0 260 120' class='w-full max-w-[260px] h-auto my-2'><rect width='260' height='120' rx='8' class='svg-card'/><g font-size='13' font-weight='700' text-anchor='middle'><text x='35' y='28' class='svg-ink'>5</text><text x='80' y='28' class='svg-ink'>4</text><text x='125' y='28' class='svg-ink'>6</text><text x='170' y='28' fill='#4f46e5'>?</text><text x='215' y='28' class='svg-ink'>2</text><text x='35' y='54' class='svg-ink'>6</text><text x='80' y='54' class='svg-ink'>4</text><text x='125' y='54' fill='#4f46e5'>?</text><text x='170' y='54' class='svg-ink'>6</text><text x='215' y='54' class='svg-ink'>4</text><text x='35' y='80' class='svg-ink'>8</text><text x='80' y='80' fill='#4f46e5'>?</text><text x='125' y='80' class='svg-ink'>3</text><text x='170' y='80' class='svg-ink'>5</text><text x='215' y='80' class='svg-ink'>4</text><text x='35' y='106' class='svg-ink'>5</text><text x='80' y='106' class='svg-ink'>5</text><text x='125' y='106' class='svg-ink'>4</text><text x='170' y='106' class='svg-ink'>4</text><text x='215' y='106' class='svg-ink'>8</text></g></svg>` },
+        { id:'gb20_62', paper:'GB20', qno:'Q62', ans:4, q:"Select the pair of words or word groups that fit in each of the sentences to make two separate sentences having equivalent meaning in the given context.\n\nThe stock market having plunged drastically, the investor's ________ mood on the trading floor seemed incongruous.", opts:['enervated and funereal','inconsolable and sardonic','sanguine and buoyant','enervated and sardonic'] },
+        { id:'gb20_63', paper:'GB20', qno:'Q63', ans:4, q:'Study the accompanying cube with numbers 1, 2, 3, 4, 5 and 6 on its six faces. Number 3 is not opposite to either 1 or 6 and number 6 is not opposite to 4. If this cube is rotated so as to keep number 1 on the top and right side face with number 6 takes the front place that has number 2 now, then which number will be on the right face?', opts:['5','4','3','More information is needed for selection'], svg:`<svg viewBox='0 0 180 110' class='w-full max-w-[180px] h-auto my-2'><rect width='180' height='110' rx='8' class='svg-card'/><polygon points='90,16 130,36 90,56 50,36' fill='#6366f1' stroke='#fff'/><text x='90' y='40' text-anchor='middle' fill='#fff' font-size='13' font-weight='800'>1</text><polygon points='50,36 90,56 90,94 50,74' fill='#4f46e5' stroke='#fff'/><text x='70' y='70' text-anchor='middle' fill='#fff' font-size='13' font-weight='800'>2</text><polygon points='130,36 90,56 90,94 130,74' fill='#059669' stroke='#fff'/><text x='110' y='70' text-anchor='middle' fill='#fff' font-size='13' font-weight='800'>6</text></svg>` },
+        { id:'gb20_64', paper:'GB20', qno:'Q64', ans:2, q:'Accompanying net is folded to get a cube. Select the number of vertices of the cube at which two or more diagonal lines on the faces meet.', opts:['2','3','4','5'], svg:`<svg viewBox='0 0 220 110' class='w-full max-w-[220px] h-auto my-2'><rect width='220' height='110' rx='8' class='svg-card'/><g stroke='#4f46e5' stroke-width='2' fill='none'><polygon points='60,92 100,92 80,56'/><polygon points='100,92 140,92 120,56'/><polygon points='80,56 120,56 100,20'/><polygon points='120,56 160,56 140,20'/><line x1='80' y1='56' x2='120' y2='92'/></g></svg>` },
+        { id:'gb20_65', paper:'GB20', qno:'Q65', ans:4, q:'Study accompanying transparent sheet of paper X and select the fold that is made using it.', opts:['Figure (1)','Figure (2)','Figure (3)','Figure (4)'], svg:`<svg viewBox='0 0 260 76' class='w-full max-w-[260px] h-auto my-2'><rect width='260' height='76' rx='8' class='svg-card'/><rect x='14' y='14' width='48' height='48' fill='none' stroke='#4f46e5' stroke-width='2'/><line x1='38' y1='14' x2='38' y2='62' stroke='#64748b' stroke-dasharray='3,2'/><text x='26' y='42' text-anchor='middle' class='svg-ink' font-size='14'>★</text><text x='50' y='42' text-anchor='middle' class='svg-ink' font-size='12'>↔</text><text x='160' y='42' text-anchor='middle' class='svg-muted' font-size='10' font-weight='600'>Fold Sheet X along dashed center line → Match (4)</text></svg>` },
+        { id:'gb20_66', paper:'GB20', qno:'Q66', ans:4, q:'The decline in voter turnout at elections is chiefly explained by the decline in voting by younger people who have very different lifestyles. Older people are much more likely to vote. If this trend continues, probably this will lead to a point at which no government can be said to have a mandate to govern as the number of voters will be too small to indicate the wishes of the majority. Society needs, therefore, to find an alternative to conventional elections so that the wishes of the people can be heard.\n\nSelect one option that best expresses the flaw in the above argument.', opts:['Elections are used in all democratic countries as the only well established process of choosing a government.','With the help of social media, young people may be more likely to join pressure groups than to vote in an election.','There may be problems in using alternatives such as internet and postal voting due to remote residential places.','People who are young now may become more likely to vote as they get older.'] },
+        { id:'gb20_67', paper:'GB20', qno:'Q67', ans:2, q:'I. A, B, C, D and E are five persons sitting in a line facing South - while M, N, O, P and Q are five persons sitting in the second line parallel to the first line and facing North, facing each other.\nII. E is opposite to O who is just next, right of M.\nIII. C and N are diagonally opposite to each other.\nIV. B who is just next to left of D, is opposite to Q.\nV. M is at one end of the line.\nVI. P who is just to the left of Q, is opposite to D.\n\nIf B shifts to the place of E, E shifts to the place of Q and Q shifts to the place of B, then who will be the second to the left of the person opposite to O?', opts:['Q','P','E','D'] },
+        { id:'gb20_68', paper:'GB20', qno:'Q68', ans:3, q:'Assertion: People, these days, are doing a lot of teleshopping.\nReasons:\nRI - People are watching TV a lot.\nRII - People, these days, are not finding time to shop in the market.', opts:['Only RI not RII is a possible reason','Only RII not RI is a possible reason','Either RI or RII but not both reasons','Neither RI nor RII is a possible reason'] },
+        { id:'gb20_69', paper:'GB20', qno:'Q69', ans:3, q:'Prashant starts from his house and travels 8 km towards North. Then he turns right, travels 5 km, then turns right again and travels 4 km and then travels 3 km towards East. Finally he turns left and travels 2 km. How far is he from his house, in kilometers?', opts:['14','12','10','7'] },
+        { id:'gb20_70', paper:'GB20', qno:'Q70', ans:2, q:'A survey is conducted on 6200 villagers staying in 4 villages A, B, C and D and having various favourite colours. 50% of people from village B have red as their favourite colour. How many people from other villages have the same favourite colour?', opts:['1240','527','713','1426'], svg:`<svg viewBox='0 0 360 120' class='w-full max-w-md h-auto my-2'><rect width='360' height='120' rx='8' class='svg-card'/><g transform='translate(85,54)'><circle r='38' fill='#e0e7ff' stroke='#4f46e5' stroke-width='1.5'/><path d='M0,0 L0,-38 A38,38 0 0,1 36,12 Z' fill='#ef4444' opacity='0.85'/><text y='52' text-anchor='middle' class='svg-ink' font-size='9' font-weight='700'>Colours (Red 20% | Blue 28% | Yel 15%)</text><text x='48' y='-16' class='svg-ink' font-size='8'>Blk 12%</text><text x='48' y='0' class='svg-ink' font-size='8'>Wht 11%</text><text x='-52' y='-16' class='svg-ink' font-size='8'>Grn 14%</text></g><g transform='translate(275,54)'><circle r='38' fill='#d1fae5' stroke='#059669' stroke-width='1.5'/><path d='M0,0 L0,-38 A38,38 0 0,1 38,5 Z' fill='#4f46e5' opacity='0.85'/><text y='52' text-anchor='middle' class='svg-ink' font-size='9' font-weight='700'>Villages (A 20% | B 23% | C 32% | D 25%)</text></g></svg>` },
+        { id:'gb20_71', paper:'GB20', qno:'Q71', ans:2, q:'If the diameter of a circular track is 28 m and there is a 7 m wide road around the track, then find the area of the road.', opts:['616 sq. m','770 sq. m','1386 sq. m','28 sq. m'] },
+        { id:'gb20_72', paper:'GB20', qno:'Q72', ans:2, q:'Five workers take 12 days to weed a field. How many days would 15 workers take to do the same task?', opts:['15','4','12','16'] },
+        { id:'gb20_73', paper:'GB20', qno:'Q73', ans:3, q:'The sum of the present ages of 3 persons is 72 years. Seven years ago, their ages were in the ratio 4 : 6 : 7. What are their present ages?', opts:['20, 30, 22 years','22, 24, 26 years','19, 25, 28 years','17, 25, 30 years'] },
+        { id:'gb20_74', paper:'GB20', qno:'Q74', ans:4, q:'The true discount on a bill due 10 months hence at 6% per annum is ₹26.25. The amount of the bill is:', opts:['₹1575','₹500','₹650.25','₹551.25'] },
+        { id:'gb20_75', paper:'GB20', qno:'Q75', ans:3, q:'A bag contains one-rupee, 50 paise and 25 paise coins in the ratio 5 : 6 : 8. If the total amount is ₹420, then the number of 50 paise coins is:', opts:['210','126','252','70'] },
+
+        { id:'gb21_71', paper:'GB21', qno:'Q71', ans:4, q:'A devotee, while going to pray in the temple, put flowers on each step that indicated its number. When he offered 9 flowers to God, he had 17 flowers in balance. If the temple had 24 steps, then how many flowers did the devotee have?', opts:['415','362','346','326'] },
+        { id:'gb21_72', paper:'GB21', qno:'Q72', ans:4, q:'Srikant stands facing north on the ground. He turns right and travels 30 km. Then he turns left and travels 20 km. Again he turns right and travels 40 km. Again he turns right and travels 35 km. Which direction is he facing now?', opts:['East','North-East','South-West','South'] },
+        { id:'gb21_73', paper:'GB21', qno:'Q73', ans:1, cancelled:true, q:'Choose the option which indicates a valid argument (3rd statement is a conclusion from preceding two).\na. Amit is a boy.  b. Some boys do not play cricket.  c. No girl plays cricket.  d. Amit plays cricket.  e. All those who play cricket are boys.', opts:['dca','ceb','abd','eda'] },
+        { id:'gb21_74', paper:'GB21', qno:'Q74', ans:3, q:'In a class of 100 students, 40 students passed in Mathematics and 60 passed in English. 8 students failed in both Mathematics and English. How many students passed in both the subjects?', opts:['5','15','8','16'] },
+        { id:'gb21_75', paper:'GB21', qno:'Q75', ans:4, q:'There are 8 points in a plane, no three of which are collinear. If lines are drawn by joining two points, how many such lines would be drawn?', opts:['25','29','27','28'] },
+        { id:'gb21_76', paper:'GB21', qno:'Q76', ans:2, q:"Niraj's watch is fast by 5½ minutes in a day. Piyush's watch lags behind by 35 seconds per hour. If their watches indicated the same time at 8 o'clock in the morning, then by how many minutes would Niraj's watch be ahead of Piyush's watch that night at 12 o'clock?", opts:['10 minutes','13 minutes','9 minutes','14 minutes'] },
+        { id:'gb21_77', paper:'GB21', qno:'Q77', ans:1, q:'By which Venn-diagram can the given sets of words be shown?\nTeachers, Writers, Married persons.', opts:['Diagram (1): 3 mutually overlapping','Diagram (2): 2 inside 1','Diagram (3): 3 concentric','Diagram (4): 3 separate'], svg:`<svg viewBox='0 0 320 70' class='w-full max-w-sm h-auto my-2'><rect width='320' height='70' rx='8' class='svg-card'/><g transform='translate(40,35)' stroke='#4f46e5' fill='none' stroke-width='1.5'><circle cx='-8' cy='-5' r='14'/><circle cx='8' cy='-5' r='14'/><circle cx='0' cy='8' r='14'/><text y='30' text-anchor='middle' class='svg-muted' font-size='8' stroke='none'>(1)</text></g><g transform='translate(120,35)' stroke='#64748b' fill='none' stroke-width='1.5'><circle r='20'/><circle cx='-7' r='7'/><circle cx='7' r='7'/><text y='30' text-anchor='middle' class='svg-muted' font-size='8' stroke='none'>(2)</text></g><g transform='translate(200,35)' stroke='#64748b' fill='none' stroke-width='1.5'><circle r='20'/><circle r='13'/><circle r='6'/><text y='30' text-anchor='middle' class='svg-muted' font-size='8' stroke='none'>(3)</text></g><g transform='translate(280,35)' stroke='#64748b' fill='none' stroke-width='1.5'><circle cx='-16' r='8'/><circle cx='0' r='8'/><circle cx='16' r='8'/><text y='30' text-anchor='middle' class='svg-muted' font-size='8' stroke='none'>(4)</text></g></svg>` },
+        { id:'gb21_78', paper:'GB21', qno:'Q78', ans:4, q:"If A = 1, B = 2, C = 3, ..., Z = 26, then how will you write the word 'GODFATHER'?", opts:['7-15-6-4-20-12-8-5-18','7-15-4-6-20-8-5-18-18','7-15-46-2-10-8-5-18','7-15-4-6-1-20-8-5-18'] },
+        { id:'gb21_79', paper:'GB21', qno:'Q79', ans:4, q:'Events:\nI. Mr. Hari was killed in a fire.\nII. A fire broke out in the company.\nDecide their nature of relationship.', opts:['I is the effect and II is its principal cause.','II is the effect and I is its principal cause.','II is the effect, but I is not its principal cause.','None of the above is correct.'] },
+        { id:'gb21_80', paper:'GB21', qno:'Q80', ans:3, q:'Find the odd man out from the following numbers: 343, 324, 3375, 10648, 64', opts:['64','3375','324','10648'] },
+        { id:'gb21_81', paper:'GB21', qno:'Q81', ans:1, q:'Niraj covered the first 20 km distance, out of a total of 60 km, at a speed of 10 km/hr, the next 20 km distance at 12 km/hr and the remaining 20 km distance at 15 km/hr. What is the average speed of Niraj?', opts:['12 km/hr','13 km/hr','14 km/hr','11 km/hr'] },
+        { id:'gb21_82', paper:'GB21', qno:'Q82', ans:1, q:'Neha can do a work in 6 days and Rekha can do it in 18 days. How many days would it take them to do the same work if they worked together?', opts:['4.5','4','5','3.5'] },
+        { id:'gb21_83', paper:'GB21', qno:'Q83', ans:1, q:'The simple interest and compound interest for 2 years of a sum is ₹1,800 and ₹1,890 respectively. What is the rate of interest per cent per annum?', opts:['10','9','12','15'] },
+        { id:'gb21_84', paper:'GB21', qno:'Q84', ans:3, q:'Which of the following is in descending order?', opts:['5/8, 9/13, 11/17','5/8, 11/17, 9/13','9/13, 11/17, 5/8','11/17, 9/13, 5/8'] },
+        { id:'gb21_85', paper:'GB21', qno:'Q85', ans:3, q:'On reducing the entry fee by 35% in a park, the number of visitors increased by 40%. Then the percent increase or decrease in the income from the entry fee is:', opts:['7% decrease','9% increase','9% decrease','5% decrease'] },
+
+        { id:'gb22_86', paper:'GB22', qno:'Q86', ans:3, q:"Statement: 'Cigarette smoking is injurious to Health', this information is given on the cigarette packet, because,\nAssumption: (i) People read the information given on the cigarette packet.\n(ii) Many people take seriously the warning given on cigarette packet.", opts:['Only (i) assumption is correct','Only (ii) assumption is correct','Both (i) and (ii) assumptions are correct','Both (i) and (ii) assumptions are not correct'] },
+        { id:'gb22_87', paper:'GB22', qno:'Q87', ans:3, q:'The percentage distribution of passengers in different trains is shown in the pie-chart. Total number of passengers = 8500. What is the average number of passengers in Trains S, M and L together?', opts:['1521','1641','1672','1651'], svg:`<svg viewBox='0 0 280 105' class='w-full max-w-xs h-auto my-2'><rect width='280' height='105' rx='8' class='svg-card'/><circle cx='65' cy='52' r='36' fill='#e0e7ff' stroke='#4f46e5' stroke-width='1.5'/><path d='M65,52 L65,16 A36,36 0 0,1 99,64 Z' fill='#059669' opacity='0.8'/><text x='185' y='28' text-anchor='middle' class='svg-ink' font-size='9.5' font-weight='700'>Train L: 15% • Train M: 20%</text><text x='185' y='48' text-anchor='middle' class='svg-ink' font-size='9.5' font-weight='700'>Train S: 24% • Train A: 13%</text><text x='185' y='68' text-anchor='middle' class='svg-muted' font-size='9.5'>Train Q: 19% • Train R: 9%</text></svg>` },
+        { id:'gb22_88', paper:'GB22', qno:'Q88', ans:4, q:'Mango tree is in the middle of Guava and Lemon tree. Papaya tree is near the Lemon tree but not near the Mango tree and Guava tree. At the right side of Papaya tree is Coconut tree but at the left side of Guava tree there is no tree.\nWhich statement/s is/are correct?\n(i) Lemon tree is between the Papaya and Mango tree.\n(ii) Papaya tree is between Coconut and Lemon tree.\n(iii) Papaya tree is near Coconut tree.', opts:['Only (i) and (ii)','Only (i) and (iii)','Only (ii) and (iii)','(i), (ii) and (iii) all statements are correct'] },
+        { id:'gb22_89', paper:'GB22', qno:'Q89', ans:3, q:'There are 80 players in a club, of which 36 play Kabaddi and 48 play Cricket. If 12 players play both Kabaddi and Cricket, what is the percentage of players who do not play either?', opts:['20%','15%','10%','5%'] },
+        { id:'gb22_90', paper:'GB22', qno:'Q90', ans:1, cancelled:true, q:'Six students A, B, C, D, E and F are standing in a row. B is between F and D. E is between A and C. A does not stand next to either F or D. C does not stand next to D. F is between which pair of students?', opts:['B and D','B and A','B and E','B and C'] },
+        { id:'gb22_91', paper:'GB22', qno:'Q91', ans:2, q:'If A to M represent 1 to 13 respectively, N represents zero, and O to Z correspond from −1 to −12, what will be the sum of integers for SUCCESS?', opts:['−11','11','16','20'] },
+        { id:'gb22_92', paper:'GB22', qno:'Q92', ans:3, q:'A school has four divisions A, B, C and D of ninth standard students. The results of half-yearly and annual examinations are shown in the table below. Which division has the maximum passing rate in the annual examinations?', opts:['B','A','D','C'], svg:`<div class='overflow-x-auto my-2'><table class='w-full text-xs border-collapse border border-slate-300 dark:border-slate-700'><thead class='bg-indigo-100 dark:bg-indigo-950'><tr><th class='border border-slate-300 dark:border-slate-700 px-2 py-1.5 text-left'>Result</th><th class='border border-slate-300 dark:border-slate-700 px-2 py-1.5'>Sec A</th><th class='border border-slate-300 dark:border-slate-700 px-2 py-1.5'>Sec B</th><th class='border border-slate-300 dark:border-slate-700 px-2 py-1.5'>Sec C</th><th class='border border-slate-300 dark:border-slate-700 px-2 py-1.5'>Sec D</th></tr></thead><tbody class='text-center'><tr><td class='border border-slate-300 dark:border-slate-700 px-2 py-1 text-left'>Failed in both exams</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>24</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>25</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>15</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>17</td></tr><tr><td class='border border-slate-300 dark:border-slate-700 px-2 py-1 text-left'>Failed half-yearly, passed annual</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>14</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>13</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>18</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>18</td></tr><tr><td class='border border-slate-300 dark:border-slate-700 px-2 py-1 text-left'>Passed half-yearly, failed annual</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>8</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>17</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>11</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>15</td></tr><tr><td class='border border-slate-300 dark:border-slate-700 px-2 py-1 text-left'>Passed in both exams</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>64</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>55</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>46</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>70</td></tr></tbody></table></div>` },
+        { id:'gb22_93', paper:'GB22', qno:'Q93', ans:3, q:'What will be the number at the place of question mark?', opts:['116','111','114','112'], svg:`<svg viewBox='0 0 220 120' class='w-full max-w-[220px] h-auto my-2'><rect width='220' height='120' rx='8' class='svg-card'/><rect x='70' y='20' width='80' height='80' fill='none' stroke='#4f46e5' stroke-width='2'/><line x1='70' y1='20' x2='150' y2='100' stroke='#4f46e5'/><line x1='150' y1='20' x2='70' y2='100' stroke='#4f46e5'/><g font-size='10' font-weight='700' text-anchor='middle'><text x='110' y='14' class='svg-ink'>12 | 18</text><text x='110' y='42' class='svg-ink'>55</text><text x='132' y='64' class='svg-ink'>79</text><text x='110' y='88' class='svg-ink'>45</text><text x='88' y='64' fill='#ef4444'>?</text><text x='110' y='114' class='svg-ink'>12 | 13</text><text x='42' y='64' class='svg-ink'>40 / 18</text><text x='178' y='64' class='svg-ink'>22 / 20</text></g></svg>` },
+        { id:'gb22_94', paper:'GB22', qno:'Q94', ans:2, q:'In a code language, RED = 9 and BLUE = 10. Then WHITE = ?', opts:['13','15','17','19'] },
+        { id:'gb22_95', paper:'GB22', qno:'Q95', ans:2, q:'Travelling in a train, a person is counting the number of electric poles. The distance between two poles is 50 metres and the speed of the train is 40 km/hour. How many hours will the person require to count 5601 poles?', opts:['7 hours','6 hours','5 hours','3 hours'] },
+        { id:'gb22_96', paper:'GB22', qno:'Q96', ans:4, q:'Find the average of natural numbers between 1 to 97.', opts:['47','37','48','49'] },
+        { id:'gb22_97', paper:'GB22', qno:'Q97', ans:2, q:'A train 250 metres long running at a speed of 45 km/hr, how long does it take to pass a platform of length 250 metres?', opts:['36 Seconds','40 Seconds','50 Seconds','45 Seconds'] },
+        { id:'gb22_98', paper:'GB22', qno:'Q98', ans:1, q:'Ravi sold an article to Sudhir at a profit of 6% who in turn sold that to Gopal at a loss of 5%. If Gopal paid Rs. 2014 for the article, find the cost price of the article for Ravi:', opts:['Rs. 2000','Rs. 2011','Rs. 2020','Rs. 1900'] },
+        { id:'gb22_99', paper:'GB22', qno:'Q99', ans:1, q:'A man goes to Mumbai from Pune at a speed of 4 km/hr and returns to Pune at a speed of 6 km/hr. What is his average speed of the entire journey?', opts:['4.8 km/hr','5 km/hr','4.2 km/hr','5.6 km/hr'] },
+        { id:'gb22_100', paper:'GB22', qno:'Q100', ans:1, q:'If A and B together can complete a piece of work in 15 days and B alone in 20 days. In how many days can A alone complete the work?', opts:['60','45','40','30'] },
+
+        { id:'cb23_81', paper:'CB23', qno:'Q81', ans:2, q:"If area of circle is 'x' sq.cm and perimeter of corresponding circle is 'x' cm, then which of the following will be radius of circle?", opts:['1 cm','2 cm','3 cm','4 cm'] },
+        { id:'cb23_82', paper:'CB23', qno:'Q82', ans:2, q:'A shopkeeper sold 15 shirts for Rs. 2,340. He suffered a loss of Rs. 60. What is cost price of each shirt?', opts:['Rs. 152','Rs. 160','Rs. 180','Rs. 230'] },
+        { id:'cb23_83', paper:'CB23', qno:'Q83', ans:3, q:'Solve: (0.1³ + 0.02³) / (0.2³ + 0.04³)', opts:['0.375','0.125','0.250','0.500'] },
+        { id:'cb23_84', paper:'CB23', qno:'Q84', ans:3, q:'The sum of present ages of 3 persons is 72 yrs. Seven years ago, their ages were in the ratio 4 : 6 : 7. What are their present ages in years?', opts:['20, 30, 22','22, 24, 26','19, 25, 28','17, 25, 30'] },
+        { id:'cb23_85', paper:'CB23', qno:'Q85', ans:3, q:'A man took a loan from a bank at the rate of 12% p.a. simple interest. After 3 years, he had to pay Rs. 5,400 as interest. Find the amount borrowed by him.', opts:['Rs. 12,000','Rs. 20,000','Rs. 15,000','Rs. 10,500'] },
+        { id:'cb23_86', paper:'CB23', qno:'Q86', ans:3, q:'The value of machine decreases at the rate of 5% every year. If the value of machine is Rs. 16,000, what will it be after two years?', opts:['Rs. 15,400','Rs. 13,640','Rs. 14,440','Rs. 15,540'] },
+        { id:'cb23_87', paper:'CB23', qno:'Q87', ans:1, q:'The railway fare increased by 20%. Again in next two successive months, it is increased by 10% and 25% respectively. What is the percentage increase in the original fare?', opts:['65','55','60','50'] },
+        { id:'cb23_88', paper:'CB23', qno:'Q88', ans:4, q:'Solve: [(-2 − 3) × (5 + 3) ÷ (-2 − 3)] ÷ [(-6 − 4) ÷ (-7 − 5)]', opts:['96','6.9','−9.6','9.6'] },
+        { id:'cb23_89', paper:'CB23', qno:'Q89', ans:4, q:'A batsman makes a score of 98 runs in the 19th innings and thus increases his average by 4. What is his average after 19th innings?', opts:['22','24','25','26'] },
+        { id:'cb23_90', paper:'CB23', qno:'Q90', ans:3, q:'Find the radius of circle whose area is equal to the sum of areas of three circles of radii 3 cm, 4 cm and 12 cm.', opts:['17 cm','14 cm','13 cm','16 cm'] },
+        { id:'cb23_91', paper:'CB23', qno:'Q91', ans:2, q:'How many squares are there on a chess board?', opts:['1092','204','1296','1500'] },
+        { id:'cb23_92', paper:'CB23', qno:'Q92', ans:4, q:'Find out the wrong term in the given series: 15, 21, 24, 30, 32, 39, 51', opts:['30','39','24','32'] },
+        { id:'cb23_93', paper:'CB23', qno:'Q93', ans:3, q:'Statements:\nA. All teachers are artists.\nB. Few artists live happily.\nConclusions:\nC. All teachers live happily.\nD. All those who live happily are artists.', opts:['Only C true','Only D true','Both C and D are false','Both C and D are true'] },
+        { id:'cb23_94', paper:'CB23', qno:'Q94', ans:3, q:"Ankita's mother's age is two and half times Ankita's age and four times her brother's age. Their total age is 66 years. What will be Ankita's brother's age after 2 years?", opts:['10 years','14 years','12 years','16 years'] },
+        { id:'cb23_95', paper:'CB23', qno:'Q95', ans:4, q:"A, B, C, D, E, F and G are sitting on a wall facing east. C is immediate right of D. B is at extreme end with E as his neighbour. G is between E and F. D is third from south end. Who is sitting to the right of 'G'?", opts:['A','C','D','F'] },
+        { id:'cb23_96', paper:'CB23', qno:'Q96', ans:3, q:'The International Yoga Day falls on Tuesday in 2016, then on which day will the National Science Day fall in the same year?', opts:['Friday','Saturday','Sunday','Monday'] },
+        { id:'cb23_97', paper:'CB23', qno:'Q97', ans:3, q:'If the series 4, 5, 8, 13, 14, 17, 22, ... is continued in the same pattern, which of the following is not a term of this series?', opts:['31','32','33','35'] },
+        { id:'cb23_98', paper:'CB23', qno:'Q98', ans:1, q:'If all the letters of the word "UNIDENTIFIED" are arranged in alphabetical order, then the position of how many letters will remain unchanged?', opts:['One','Two','Three','Four'] },
+        { id:'cb23_99', paper:'CB23', qno:'Q99', ans:1, q:'Sanvi walks some distance towards East and turns left 90°. Then she walks 50 m. Now she turns right 135° and walks 15 m. Now her left hand indicates which direction?', opts:['North-east','North-west','South-west','South-east'] },
+        { id:'cb23_100', paper:'CB23', qno:'Q100', ans:3, q:'Below Venn-diagram and three words are given in options. Which option represents the Venn-diagram correctly?', opts:['History, Geography, Civics','India, Asia, Europe','Flowers, Fragrant, White','Cup, Saucer, Tea'], svg:`<svg viewBox='0 0 180 95' class='w-full max-w-[180px] h-auto my-2'><rect width='180' height='95' rx='8' class='svg-card'/><g stroke='#4f46e5' fill='none' stroke-width='2'><circle cx='68' cy='38' r='22'/><circle cx='112' cy='38' r='22'/><circle cx='90' cy='60' r='22'/></g></svg>` },
+
+        { id:'gb24_81', paper:'GB24', qno:'Q81', ans:3, q:"A train starts from station 'A' with some passengers. At station 'B', 50% get down and 25 new get in. At station 'C', 40% get down and 40 new get in. Now passengers = 40% of those boarded at 'A'. How many got down at station 'B'?", opts:['140','220','275','440'] },
+        { id:'gb24_82', paper:'GB24', qno:'Q82', ans:1, q:'Solve: (3.49² − 0.51²) / (3.49 − 0.51) = ?', opts:['4','3','2','1'] },
+        { id:'gb24_83', paper:'GB24', qno:'Q83', ans:1, q:'Sameer purchased some apples for Rs. 360. Had he got discount of Rs. 3 on each apple, he could have purchased 25% more apples. How many apples did Sameer originally purchase?', opts:['24','30','32','20'] },
+        { id:'gb24_84', paper:'GB24', qno:'Q84', ans:2, q:'How many numbers between 150 and 500 are divisible by 11?', opts:['31','32','34','36'] },
+        { id:'gb24_85', paper:'GB24', qno:'Q85', ans:2, q:'If the monthly income of a family is ₹40,000, what is the total expenditure on house rent, groceries and travel?', opts:['₹35,000','₹30,000','₹25,000','₹20,000'], svg:`<svg viewBox='0 0 280 95' class='w-full max-w-xs h-auto my-2'><rect width='280' height='95' rx='8' class='svg-card'/><circle cx='56' cy='48' r='34' fill='#e0e7ff' stroke='#4f46e5' stroke-width='1.5'/><text x='178' y='28' text-anchor='middle' class='svg-ink' font-size='9.5' font-weight='700'>Saving 40° • Grocery 90° • Elec 50°</text><text x='178' y='48' text-anchor='middle' class='svg-ink' font-size='9.5' font-weight='700'>Travel 70° • House Rent 110°</text><text x='178' y='68' text-anchor='middle' class='svg-muted' font-size='9'>Rent + Grocery + Travel = 270° / 360°</text></svg>` },
+        { id:'gb24_86', paper:'GB24', qno:'Q86', ans:2, q:"'A' sells an article to 'B' at a profit of 10%. 'B' sells the article back to 'A' at a loss of 10%. What happened in this transaction?", opts:["'A' neither loses nor gains","'A' makes a profit of 11%","'A' makes a profit of 20%","'B' loses 20%"] },
+        { id:'gb24_87', paper:'GB24', qno:'Q87', ans:3, q:'If a square tile has side 30 cm, how many tiles will be required to cover a plot of length 18 m and breadth 12 m?', opts:['720','3200','2400','320'] },
+        { id:'gb24_88', paper:'GB24', qno:'Q88', ans:2, q:'If a train of length 700 m crosses a platform in 72 seconds with a speed of 80 km/hr, what is the length of platform?', opts:['700 m','900 m','600 m','800 m'] },
+        { id:'gb24_89', paper:'GB24', qno:'Q89', ans:4, q:'Bhushan completes a work in 80 days, but after 10 days leaves and Niraj does the remaining work in 35 days. In how many days will Niraj alone complete the same work?', opts:['32','38','42','40'] },
+        { id:'gb24_90', paper:'GB24', qno:'Q90', ans:1, q:'Five years ago the average age of Rekha and Neha was 34 years. Today the average age of Rekha, Neha and Niraj is 33 years. How old will Niraj be after 10 years?', opts:['31 years','33 years','30 years','35 years'] },
+        { id:'gb24_91', paper:'GB24', qno:'Q91', ans:4, q:'Six labours prepare 9600 bricks in four days. How many bricks will be prepared by 18 labours in two days?', opts:['15300','16400','17500','14400'] },
+        { id:'gb24_92', paper:'GB24', qno:'Q92', ans:3, q:'A train running at a speed of 54 km/h crosses a telegraph pole in 9 seconds. Find the length of the train.', opts:['130 metre','132 metre','135 metre','140 metre'] },
+        { id:'gb24_93', paper:'GB24', qno:'Q93', ans:4, q:'Which digit will come next in the following number series? 3, 6, 11, 18, ?', opts:['20','24','36','27'] },
+        { id:'gb24_94', paper:'GB24', qno:'Q94', ans:3, q:"Amar went 4 km West to school, then 2 km North to bank, then 4 km East to Bharat's house. What is the distance between him and his house?", opts:['4 km','3 km','2 km','1 km'] },
+        { id:'gb24_95', paper:'GB24', qno:'Q95', ans:4, q:'Statements:\n1: All mogara are shewanti.\n2: All shewanti are flowers.\nConclusions:\nA: All flowers are mogara.\nB: All flowers are shewanti.', opts:['Conclusion A is correct','Conclusion B is correct','Conclusion A and B both are correct','Conclusion A and B both are wrong'] },
+        { id:'gb24_96', paper:'GB24', qno:'Q96', ans:2, q:'How many triangles are in the adjoining 4-box X-grid figure?', opts:['38','60','46','42'], svg:`<svg viewBox='0 0 180 78' class='w-full max-w-[180px] h-auto my-2'><rect width='180' height='78' rx='8' class='svg-card'/><g stroke='#4f46e5' stroke-width='1.5' fill='none'><rect x='14' y='19' width='38' height='38'/><line x1='14' y1='19' x2='52' y2='57'/><line x1='52' y1='19' x2='14' y2='57'/><rect x='52' y='19' width='38' height='38'/><line x1='52' y1='19' x2='90' y2='57'/><line x1='90' y1='19' x2='52' y2='57'/><rect x='90' y='19' width='38' height='38'/><line x1='90' y1='19' x2='128' y2='57'/><line x1='128' y1='19' x2='90' y2='57'/><rect x='128' y='19' width='38' height='38'/><line x1='128' y1='19' x2='166' y2='57'/><line x1='166' y1='19' x2='128' y2='57'/></g></svg>` },
+        { id:'gb24_97', paper:'GB24', qno:'Q97', ans:3, q:'If + means −, − means ×, ÷ means + and × means ÷, then 15 − 3 + 10 × 5 ÷ 5 = ?', opts:['42','44','48','None of these'] },
+        { id:'gb24_98', paper:'GB24', qno:'Q98', ans:3, q:'In a certain code language, BREAKTHROUGH is written as EAOUHRBRGHKT. How is DISTRIBUTION written?', opts:['TISTBUONDIRI','SITIBUONRIDI','STTIBUDIONRI','RISTTIBUDION'] },
+        { id:'gb24_99', paper:'GB24', qno:'Q99', ans:3, q:"Rohan is the son of Ramu. Ramu's father picked up Rohan from school and went to Sachin uncle's house. Sachin's wife is sister of Rohan's mother. What is the relation of Sachin's wife with Rohan's father?", opts:['Sister','Daughter','Sister-in-law','Mother-in-law'] },
+        { id:'gb24_100', paper:'GB24', qno:'Q100', ans:2, q:'Six students A, B, C, D, E, F evaluated Maths & Science. A just above C in Maths, just above F in Science. B just above C in Science, less than D in Maths. F > D, E in Science. None between C&D in Maths, C&A in Science. Who got highest in Science?', opts:['A','B','C','D'] },
+
+        { id:'gb25_81', paper:'GB25', qno:'Q81', ans:1, q:'The sum of the first 15 terms of the series 1/(2×3) + 1/(3×4) + 1/(4×5) + ... is:', opts:['15/34','14/17','34/15','17/14'] },
+        { id:'gb25_82', paper:'GB25', qno:'Q82', ans:3, q:'The sum of six consecutive even numbers A, B, C, D, E, F is 150. What is the sum of the next three consecutive even numbers?', opts:['90','100','102','80'] },
+        { id:'gb25_83', paper:'GB25', qno:'Q83', ans:2, q:'An empty pool being filled at a constant rate takes 8 hours to fill 3/5 of its capacity. How much more time will it take to fill completely?', opts:['5 hrs 30 min','5 hrs 20 min','13 hrs 20 min','6 hrs 20 min'] },
+        { id:'gb25_84', paper:'GB25', qno:'Q84', ans:2, q:'In measuring the sides of a rectangle, there is an increase of 5% on one side and 10% decrease on the other. Absolute error % in area is:', opts:['5.1%','5.5%','7.5%','10%'] },
+        { id:'gb25_85', paper:'GB25', qno:'Q85', ans:1, q:'The curved surface of a cylindrical pillar is 352 m² and its volume is 2464 m³. What is the height of the pillar?', opts:['4 m','3 m','2 m','5 m'] },
+        { id:'gb25_86', paper:'GB25', qno:'Q86', ans:3, q:'Company includes 10% profit for itself, 20% for wholesaler and 30% for retailer. By what % is decided price more than manufacturing cost?', opts:['60','70.6','71.6','75'] },
+        { id:'gb25_87', paper:'GB25', qno:'Q87', ans:3, note:'Note: this official answer looks wrong. 52:13 means states are 300% more, which is not among the options.', q:'In a country the ratio of number of states to union territories is 52 : 13. By how much percentage is the number of states more than union territories?', opts:['20','40','60','80'] },
+        { id:'gb25_88', paper:'GB25', qno:'Q88', ans:3, q:'Mobile users percentage increased from 43% to 65% in 2024. What is the percentage increase relative to 43%?', opts:['22.12','45.27','51.16','80.30'] },
+        { id:'gb25_89', paper:'GB25', qno:'Q89', ans:1, q:'Work of 3 men = 5 boys; 5 women = 8 boys. If 12 men + 14 boys require 24 days, how many days for 9 men + 15 women + 12 boys?', opts:['16','18','20','26'] },
+        { id:'gb25_90', paper:'GB25', qno:'Q90', ans:1, q:'Average price of 10 books is 16 while average of 8 books is 9.5. Of remaining two, one is 40% more than the other. Prices of the two books:', opts:['35 and 49','40 and 24','25 and 12','30 and 18'] },
+        { id:'gb25_91', paper:'GB25', qno:'Q91', ans:1, q:"How many numbers from 1 to 100 are exactly divisible by 4 and also have '4' as a digit in them?", opts:['7','10','16','20'] },
+        { id:'gb25_92', paper:'GB25', qno:'Q92', ans:4, q:'In a row of 21 girls, when Monika was shifted 4 places right, she became 12th from left end. Her earlier position from right end:', opts:['9th','10th','11th','14th'] },
+        { id:'gb25_93', paper:'GB25', qno:'Q93', ans:3, q:'In the following diagram, what is the correct figure at question mark?', opts:['18','45','196','190'], svg:`<svg viewBox='0 0 240 88' class='w-full max-w-xs h-auto my-2'><rect width='240' height='88' rx='8' class='svg-card'/><g font-size='11' font-weight='700' text-anchor='middle'><rect x='20' y='12' width='38' height='24' rx='4' fill='#4f46e5'/><text x='39' y='28' fill='#fff'>5</text><rect x='74' y='12' width='38' height='24' rx='4' fill='#4f46e5'/><text x='93' y='28' fill='#fff'>1</text><rect x='128' y='12' width='38' height='24' rx='4' fill='#4f46e5'/><text x='147' y='28' fill='#fff'>8</text><rect x='182' y='12' width='38' height='24' rx='4' fill='#4f46e5'/><text x='201' y='28' fill='#fff'>6</text><rect x='44' y='52' width='44' height='24' rx='4' fill='#059669'/><text x='66' y='68' fill='#fff'>36</text><rect x='100' y='52' width='44' height='24' rx='4' fill='#059669'/><text x='122' y='68' fill='#fff'>81</text><rect x='156' y='52' width='44' height='24' rx='4' fill='#ef4444'/><text x='178' y='68' fill='#fff'>?</text></g></svg>` },
+        { id:'gb25_94', paper:'GB25', qno:'Q94', ans:1, q:'Sanvi is taller than Yuvika but not as tall as Nilaksh. Chaitali is taller than Namita but not as tall as Yuvika. Who is the tallest?', opts:['Nilaksh','Yuvika','Namita','Sanvi'] },
+        { id:'gb25_95', paper:'GB25', qno:'Q95', ans:3, q:"Find out the value of 'x' in the triangle.", opts:['72','38','02','71'], svg:`<svg viewBox='0 0 220 105' class='w-full max-w-[220px] h-auto my-2'><rect width='220' height='105' rx='8' class='svg-card'/><polygon points='110,14 30,90 190,90' fill='none' stroke='#4f46e5' stroke-width='2'/><text x='110' y='40' text-anchor='middle' class='svg-ink' font-size='9.5' font-weight='700'>30x°</text><text x='58' y='82' class='svg-ink' font-size='9.5' font-weight='700'>40x°</text><text x='134' y='82' class='svg-ink' font-size='9.5' font-weight='700'>38+x°</text></svg>` },
+        { id:'gb25_96', paper:'GB25', qno:'Q96', ans:3, q:'Find out the wrong number in the series: 2, 12, 66, 297, 1485, 5940, 20790', opts:['12','66','297','1485'] },
+        { id:'gb25_97', paper:'GB25', qno:'Q97', ans:4, q:'Observe the figures below and identify which figure should come in place of the question mark.', opts:['Figure (1)','Figure (2)','Figure (3)','Figure (4)'], svg:`<svg viewBox='0 0 240 60' class='w-full max-w-[240px] h-auto my-2'><rect width='240' height='60' rx='8' class='svg-card'/><text x='120' y='34' text-anchor='middle' class='svg-muted' font-size='10' font-weight='600'>Visual Rotation / Reflection Analogy → Option (4)</text></svg>` },
+        { id:'gb25_98', paper:'GB25', qno:'Q98', ans:4, q:'Find the number of triangles in the following figure.', opts:['18','17','23','21'], svg:`<svg viewBox='0 0 200 95' class='w-full max-w-[200px] h-auto my-2'><rect width='200' height='95' rx='8' class='svg-card'/><polygon points='100,10 20,84 180,84' fill='none' stroke='#4f46e5' stroke-width='2'/><line x1='100' y1='10' x2='46' y2='84' stroke='#4f46e5'/><line x1='100' y1='10' x2='73' y2='84' stroke='#4f46e5'/><line x1='100' y1='10' x2='100' y2='84' stroke='#4f46e5'/><line x1='100' y1='10' x2='127' y2='84' stroke='#4f46e5'/><line x1='100' y1='10' x2='154' y2='84' stroke='#4f46e5'/></svg>` },
+        { id:'gb25_99', paper:'GB25', qno:'Q99', ans:2, q:'The product of two numbers is 50 and those numbers are in ratio 1 : 2. What is the sum of those numbers?', opts:['10','15','20','25'] },
+        { id:'gb25_100', paper:'GB25', qno:'Q100', ans:4, q:'COUPLE = 312611125 then, DOUGHT = ?', opts:['41267820','2212619187','412678711','4126787'] },
+
+        { id:'gb26_81', paper:'GB26', qno:'Q81', ans:1, q:'A shopkeeper sells an item on 10% discount, still gets 25% profit. If printed price is Rs. 750, on what price did he purchase it?', opts:['Rs. 540','Rs. 450','Rs. 520','Rs. 480'] },
+        { id:'gb26_82', paper:'GB26', qno:'Q82', ans:4, q:'Simplify: (√45 + √245) ÷ (√320 − √180)', opts:['68','44','10','05'] },
+        { id:'gb26_83', paper:'GB26', qno:'Q83', ans:4, q:'A rectangular strip has larger side 40 cm and diagonal 1 cm more than it. What is perimeter of that strip?', opts:['90 cm','82 cm','92 cm','98 cm'] },
+        { id:'gb26_84', paper:'GB26', qno:'Q84', ans:2, q:'Two numbers are in ratio 5 : 7. If 12 is added to both, ratio becomes 7 : 9. Difference between the two numbers:', opts:['10','12','14','16'] },
+        { id:'gb26_85', paper:'GB26', qno:'Q85', ans:2, q:'Two trains moving in same direction at 112 km/hr and 76 km/hr. Faster crosses a person sitting in slower in 20 seconds. Length of faster train:', opts:['100 meters','200 meters','250 meters','150 meters'] },
+        { id:'gb26_86', paper:'GB26', qno:'Q86', ans:2, q:'A shopkeeper buys an article for Rs. 1,200 and earns 20% profit while offering 10% discount on marked price. Marked price:', opts:['Rs. 1,500','Rs. 1,600','Rs. 1,650','Rs. 1,700'] },
+        { id:'gb26_87', paper:'GB26', qno:'Q87', ans:4, q:'Two persons together complete a work in 24 hours. If one is 3 times faster than the other, time required by faster alone:', opts:['72 hours','48 hours','36 hours','32 hours'] },
+        { id:'gb26_88', paper:'GB26', qno:'Q88', ans:4, q:'Out of Rs. 10,000, Randhir invests some in scheme A at 5% SI and remaining in scheme B at 8% SI. After 1 yr total interest = Rs. 710. Investment in scheme B:', opts:['Rs. 3,000','Rs. 5,500','Rs. 6,500','Rs. 7,000'] },
+        { id:'gb26_89', paper:'GB26', qno:'Q89', ans:2, q:'The length of a rectangle is increased by 40%. By what % must breadth be decreased to maintain the same area?', opts:['25 3/4%','28 4/7%','30 4/5%','22 3/4%'] },
+        { id:'gb26_90', paper:'GB26', qno:'Q90', ans:2, q:'Teena bought some mangoes of which 10% got rotten. She gave 80% of remaining to friends. If left with 45 mangoes, how many did she buy?', opts:['120','250','200','320'] },
+        { id:'gb26_91', paper:'GB26', qno:'Q91', ans:3, q:'If + means ×, × means ÷, ÷ means −, and − means +, value of (231 × 11 + 23 − 82 ÷ 40)?', opts:['520','425','525','516'] },
+        { id:'gb26_92', paper:'GB26', qno:'Q92', ans:3, q:'Which Venn diagram best illustrates: Square, Quadrilaterals, Rhombus?', opts:['(1) 2 concentric + 1 separate','(2) 2 concentric overlapping 1','(3) 3 concentric circles','(4) 3 mutually overlapping'], svg:`<svg viewBox='0 0 220 82' class='w-full max-w-[220px] h-auto my-2'><rect width='220' height='82' rx='8' class='svg-card'/><circle cx='110' cy='41' r='31' fill='#4f46e5' fill-opacity='0.14' stroke='#4f46e5' stroke-width='1.5'/><circle cx='110' cy='41' r='20' fill='#6366f1' fill-opacity='0.2' stroke='#6366f1' stroke-width='1.5'/><circle cx='110' cy='41' r='9' fill='#059669' fill-opacity='0.35' stroke='#059669' stroke-width='1.5'/></svg>` },
+        { id:'gb26_93', paper:'GB26', qno:'Q93', ans:4, q:'Every time number of letters skipped between adjacent letters decreases by one. Which series observes this rule?', opts:['BHMQSU','CHMQTV','FJNQST','FLQUXZ'] },
+        { id:'gb26_94', paper:'GB26', qno:'Q94', ans:3, q:"When Pradya's bus reached school, it was facing South. After leaving home, she turned left twice and right once. Which direction was she facing leaving home?", opts:['East','North','West','South'] },
+        { id:'gb26_95', paper:'GB26', qno:'Q95', ans:1, q:'Which number will come in the place of question mark (?) in the square?', opts:['48','24','44','42'], svg:`<svg viewBox='0 0 180 105' class='w-full max-w-[180px] h-auto my-2'><rect width='180' height='105' rx='8' class='svg-card'/><g font-size='12' font-weight='700' text-anchor='middle'><text x='45' y='30' class='svg-ink'>68</text><text x='90' y='30' class='svg-ink'>38</text><text x='135' y='30' class='svg-ink'>72</text><text x='45' y='60' class='svg-ink'>100</text><text x='90' y='60' class='svg-ink'>87</text><text x='135' y='60' class='svg-ink'>137</text><text x='45' y='90' fill='#ef4444'>?</text><text x='90' y='90' class='svg-ink'>30</text><text x='135' y='90' class='svg-ink'>54</text></g></svg>` },
+        { id:'gb26_96', paper:'GB26', qno:'Q96', ans:3, q:'Find out the missing number: 14, 27, 44, ?, 90, 119, 152', opts:['57','63','65','84'] },
+        { id:'gb26_97', paper:'GB26', qno:'Q97', ans:1, q:'Assertion (A): Cotton is grown in alluvial soils.\nReason (R): Alluvial soils are very fertile.', opts:['Both (A) and (R) are true and (R) is the correct explanation of (A)','Both (A) and (R) are true and (R) is not the correct explanation of (A)','(A) is true but (R) is false','(A) is false but (R) is true'] },
+        { id:'gb26_98', paper:'GB26', qno:'Q98', ans:1, q:"Six teachers A–F teach one compulsory & one optional subject. D's optional is History; 3 others have History compulsory. E & F have Physics. F's compulsory is Maths (optional for C & E). History & English are A's (reverse of D's). Chemistry optional for one. Only female has English compulsory. C's compulsory subject:", opts:['History','Physics','Chemistry','English'] },
+        { id:'gb26_99', paper:'GB26', qno:'Q99', ans:4, q:"If 2x + 3y = 118 and 2x − 3y = −62, what is the value of 'y'?", opts:['56','180','90','30'] },
+        { id:'gb26_100', paper:'GB26', qno:'Q100', ans:2, q:'A thief runs 2 km West, right 2 km, right 7 km, then two right turns of 2 km each. Distance to cover to reach the house where loot is hidden:', opts:['2 kms','3 kms','4 kms','1 km'] },
+
+        { id:'gc21_86', paper:'GC21', qno:'Q86', ans:2, q:'If HJLN is coded as ILOR, then by the same principle DFHJ is coded as:', opts:['FHJN','EHKN','EGIL','FHIN'] },
+        { id:'gc21_87', paper:'GC21', qno:'Q87', ans:2, q:"Valid argument (3rd is conclusion from first 2):\n(a) Modern industry is research driven. (b) 'Impro' is a modern industry. (c) 'Impro' is research driven. (d) 'Impro' may be research driven. (e) Research driven industry is modern.", opts:['(b), (e), (c)','(b), (c), (e)','(c), (a), (d)','(b), (d), (a)'] },
+        { id:'gc21_88', paper:'GC21', qno:'Q88', ans:4, q:'(a) Anu heavier than Bano. (b) Cynthia taller than Dina. (c) Bano same height as Dina but heavier than her. (d) Dina taller than Anu. Correct conclusion:', opts:['Cynthia is heaviest and Anu shortest.','Anu is definitely heaviest and shortest.','Cynthia is heaviest; tallest impossible to conclude.','Impossible to conclude who is heaviest, but Anu is definitely shortest.'] },
+        { id:'gc21_89', paper:'GC21', qno:'Q89', ans:4, q:'A, B, C, D have 3, 6, 9, 12 books (total 30). B < C, D > A, C < D. Not necessarily true:\n(a) A+B ≥ 12 (b) D+A ≥ 15 (c) C+D ≥ 18 (d) C+B ≥ 9', opts:['All but (a)','All of the above','None of the above','Only (a)'] },
+        { id:'gc21_90', paper:'GC21', qno:'Q90', ans:4, q:'Which is the most thickly populated State?', opts:['A','B','C','D'], svg:`<div class='overflow-x-auto my-2'><table class='w-full text-xs border-collapse border border-slate-300 dark:border-slate-700 text-center'><thead class='bg-indigo-100 dark:bg-indigo-950'><tr><th class='border border-slate-300 dark:border-slate-700 px-2 py-1.5'>State</th><th class='border border-slate-300 dark:border-slate-700 px-2 py-1.5'>A</th><th class='border border-slate-300 dark:border-slate-700 px-2 py-1.5'>B</th><th class='border border-slate-300 dark:border-slate-700 px-2 py-1.5'>C</th><th class='border border-slate-300 dark:border-slate-700 px-2 py-1.5'>D</th></tr></thead><tbody><tr><td class='border border-slate-300 dark:border-slate-700 px-2 py-1 font-semibold'>Area (sq km)</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>80,000</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>50,000</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>10,000</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>5,000</td></tr><tr><td class='border border-slate-300 dark:border-slate-700 px-2 py-1 font-semibold'>Pop. (Lakh)</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>16</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>10</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>4</td><td class='border border-slate-300 dark:border-slate-700 px-2 py-1'>3</td></tr></tbody></table></div>` },
+        { id:'gc21_91', paper:'GC21', qno:'Q91', ans:2, q:'10 workers deployed. 2 left on 2nd day, 2 more on 3rd day and so on. As a result 2 more days needed. Days if all 10 worked every day:', opts:['2','3','4','5'] },
+        { id:'gc21_92', paper:'GC21', qno:'Q92', ans:3, q:'The price of sugar is increased by 60%. How much % should a householder reduce consumption so as not to increase expenditure?', opts:['25%','30%','37½%','40%'] },
+        { id:'gc21_93', paper:'GC21', qno:'Q93', ans:3, q:'Facing north: B is 40 m right of D, A is 60 m south of B, C is 50 m west of D, E is 70 m north of A. Approximate minimum distance between C and E:', opts:['> 90 m','> 91 m and < 92 m','> 90 m and < 91 m','< 91 m'] },
+        { id:'gc21_94', paper:'GC21', qno:'Q94', ans:1, cancelled:true, q:'Identify odd element:', opts:['24-21','44-22','62-23','84-24'] },
+        { id:'gc21_95', paper:'GC21', qno:'Q95', ans:3, q:'Strings of pebbles: X = GGBRBRRBBR, Y = GBRRBRBBRG, Z = RBBRGGBRBR. Which two give identical necklaces?', opts:['X and Y','Y and Z','X and Z','None'] },
+        { id:'gc21_96', paper:'GC21', qno:'Q96', ans:3, q:'Denominator of a fraction is greater than numerator by 5. Adding 8 to num & subtracting 1 from denom gives 15/11. Original fraction:', opts:['3/8','11/15','7/12','1/6'] },
+        { id:'gc21_97', paper:'GC21', qno:'Q97', ans:3, q:"Sum of ages of father & son is 50 yrs. Four years ago, father's age was 6× son's. Present ages:", opts:['35, 15','38, 12','40, 10','42, 8'] },
+        { id:'gc21_98', paper:'GC21', qno:'Q98', ans:2, q:'In a school, ratio of girls to boys is 4 : 5. If 76 girls, find number of boys:', opts:['85','95','105','115'] },
+        { id:'gc21_99', paper:'GC21', qno:'Q99', ans:4, q:'Ratio between speeds of two trains is 2 : 5. First train runs 350 km in 5 hrs. Difference between speeds (km/h):', opts:['165','180','350','105'] },
+        { id:'gc21_100', paper:'GC21', qno:'Q100', ans:2, q:'In an examination, 35% passed and 455 failed. How many students appeared?', opts:['490','700','845','1300'] },
+
+        { id:'gc22_86', paper:'GC22', qno:'Q86', ans:4, q:'Private four wheelers cause max pollution, followed by buses, trucks and two wheelers.\n(a) Number of two wheelers < four wheelers.\n(b) Single private vehicle pollutes more than single bus.', opts:['Both (a) and (b) can be drawn.','Only (a)','Only (b)','Neither (a) nor (b) can be drawn.'] },
+        { id:'gc22_87', paper:'GC22', qno:'Q87', ans:2, q:'A person took 6 minutes to walk from 1st to 4th lamp post. At which lamp post after walking continuously for 20 minutes?', opts:['10th','11th','12th','9th'] },
+        { id:'gc22_88', paper:'GC22', qno:'Q88', ans:2, q:'70% marine fish stocks overfished; predator fish like tuna farmed using wild-caught fish put pressure on oceans. Most appropriate conclusion:', opts:['Adopt total vegan diet.','Ban aquaculture of predator fishes until eco-friendly method is designed.','Eat freshwater fish only.','Farming harms biodiversity.'] },
+        { id:'gc22_89', paper:'GC22', qno:'Q89', ans:3, q:'Ashok jumped higher than Mohan but not higher than Chetan. Naresh > Krishna but not as high as Mohan. Descending order:', opts:['Mohan, Chetan, Ashok, Naresh, Krishna','Chetan, Mohan, Ashok, Naresh, Krishna','Chetan, Ashok, Mohan, Naresh, Krishna','Chetan, Naresh, Mohan, Ashok, Krishna'] },
+        { id:'gc22_90', paper:'GC22', qno:'Q90', ans:2, q:'Bench: V next to An, S next to G, G not with Aj, Aj left end, S 2nd from right, V right of An & Aj, V & S together. If G & V swap, which statement is NOT true?', opts:['Positions cannot be ascertained as direction they face is unknown.','G occupies middle position.','V occupies end position.','An occupies 2nd position from one end.'] },
+        { id:'gc22_91', paper:'GC22', qno:'Q91', ans:3, q:'10 people do work in 5 days working 2 hrs/day. How long will 2 people take working 5 hrs/day?', opts:['8','5','10','12'] },
+        { id:'gc22_92', paper:'GC22', qno:'Q92', ans:2, q:'Valid argument:\n(a) Some vehicles not hazardous. (b) Vehicular traffic emits CO2 & GHGs. (c) CO2 & GHGs are hazardous. (d) Some traffic does not emit CO2. (e) Vehicular traffic is hazardous.', opts:['(b), (e), (c)','(c), (b), (e)','(c), (a), (d)','(b), (d), (a)'] },
+        { id:'gc22_93', paper:'GC22', qno:'Q93', ans:2, q:'Replace the question mark: 32, 33, 37, 46, 62, ?', opts:['83','87','94','98'] },
+        { id:'gc22_94', paper:'GC22', qno:'Q94', ans:3, q:'Average age of 3 persons is 60 yrs, ratio 2 : 3 : 4. Difference between youngest and eldest:', opts:['25 years','30 years','40 years','45 years'] },
+        { id:'gc22_95', paper:'GC22', qno:'Q95', ans:1, q:'Vendor sold 2 more than half dolls on day 1, and 2 less than half remaining on day 2. Left with 26 dolls. Initial count:', opts:['100','96','104','92'] },
+        { id:'gc22_96', paper:'GC22', qno:'Q96', ans:1, q:'Ratio of two numbers is 3 : 4 and sum of their squares is 400. The numbers are:', opts:['12, 16','9, 12','6, 8','15, 20'] },
+        { id:'gc22_97', paper:'GC22', qno:'Q97', ans:1, q:"Neha's salary was first reduced by 10% and then increased by 30%. Net % increase in original salary:", opts:['17','20','19','18'] },
+        { id:'gc22_98', paper:'GC22', qno:'Q98', ans:1, q:'Soma moves 10 km East, 2 km South, 2 km East, 7 km North. Distance from starting point:', opts:['13 km','18 km','20 km','Cannot be determined'] },
+        { id:'gc22_99', paper:'GC22', qno:'Q99', ans:1, q:'Difference between SI and CI for 2 years at 10% p.a. is ₹750. What is the sum?', opts:['₹75,000','₹60,000','₹15,000','₹90,000'] },
+        { id:'gc22_100', paper:'GC22', qno:'Q100', ans:3, q:'The value of 1/(856×592) + 1/(856×264) − 1/(592×264) is:', opts:['1/(856×592)','1/(856×92)','0','1'] },
+
+        { id:'gc24_81', paper:'GC24', qno:'Q81', ans:3, q:'Solid sphere r = 30 cm melted & recast into cylinders r = 10 cm, h = 4 cm. Number formed:', opts:['100','95','90','85'] },
+        { id:'gc24_82', paper:'GC24', qno:'Q82', ans:1, q:'Train travels 480 km at uniform speed. If speed had been 8 km/hr less, takes 3 hrs more. Initial speed:', opts:['40 km/hr','32 km/hr','48 km/hr','36 km/hr'] },
+        { id:'gc24_83', paper:'GC24', qno:'Q83', ans:1, q:'The perimeter of the rectilinear shape given in the figure is:', opts:['42 cm','21 cm','23 cm','32 cm'], svg:`<svg viewBox='0 0 220 95' class='w-full max-w-[220px] h-auto my-2'><rect width='220' height='95' rx='8' class='svg-card'/><path d='M55,12 L115,12 L115,34 L85,34 L85,56 L165,56 L165,82 L55,82 Z' fill='#4f46e5' fill-opacity='0.18' stroke='#4f46e5' stroke-width='2'/><text x='38' y='50' class='svg-ink' font-size='9' font-weight='700'>9 cm</text><text x='80' y='25' class='svg-ink' font-size='9' font-weight='700'>5 cm</text><text x='92' y='47' class='svg-ink' font-size='8' font-weight='700'>2 cm</text><text x='122' y='72' class='svg-ink' font-size='9' font-weight='700'>7 cm</text></svg>` },
+        { id:'gc24_84', paper:'GC24', qno:'Q84', ans:3, q:'A 21 m tall tree broken at height x m; top strikes ground 7√3 m from tree. Find x:', opts:['5√3 meter','5 meter','7 meter','9 meter'] },
+        { id:'gc24_85', paper:'GC24', qno:'Q85', ans:4, q:'Ratio of income and expenditure is 11 : 9. Annual saving = ₹36,000. Monthly income:', opts:['₹16,000','₹20,000','₹18,000','₹16,500'] },
+        { id:'gc24_86', paper:'GC24', qno:'Q86', ans:2, q:'In a class 40% of boys got scholarship. If 50% of students got scholarship and girls are 60% of strength, % of girls with scholarship:', opts:['60.1%','56.67%','30%','55.6%'] },
+        { id:'gc24_87', paper:'GC24', qno:'Q87', ans:3, q:'Average marks of class is 13. Avg of 25 boys is 10, avg of girls is 18. Number of girls:', opts:['10','5','15','20'] },
+        { id:'gc24_88', paper:'GC24', qno:'Q88', ans:3, q:'Work of Arun = ½ Sachin, Sachin = ½ Rahul. Rahul alone takes 14 days. Together they take:', opts:['4','6','8','5'] },
+        { id:'gc24_89', paper:'GC24', qno:'Q89', ans:1, q:'Shopkeeper sells two mobile phones for ₹3,600 each (+20% & −20%). Net profit/loss:', opts:['₹300 loss','₹400 loss','₹250 profit','₹200 profit'] },
+        { id:'gc24_90', paper:'GC24', qno:'Q90', ans:3, q:'What was the day of the week on 14th August 1947?', opts:['Monday','Wednesday','Thursday','Friday'] },
+        { id:'gc24_91', paper:'GC24', qno:'Q91', ans:4, q:'Observe the numbers in the circles and find the number replacing the question mark.', opts:['17','21','15','22'], svg:`<svg viewBox='0 0 200 116' class='w-full max-w-[200px] h-auto my-2'><rect width='200' height='116' rx='8' class='svg-card'/><circle cx='100' cy='58' r='48' fill='none' stroke='#4f46e5' stroke-width='2'/><circle cx='100' cy='58' r='31' fill='none' stroke='#6366f1' stroke-width='2'/><circle cx='100' cy='58' r='14' fill='#4f46e5'/><g font-size='9.5' font-weight='700' text-anchor='middle'><text x='100' y='62' fill='#fff'>70</text><text x='100' y='20' class='svg-ink'>16</text><text x='100' y='39' class='svg-ink'>17</text><text x='100' y='82' class='svg-ink'>15</text><text x='100' y='101' class='svg-ink'>19</text><text x='62' y='61' class='svg-ink'>13 | 18</text><text x='136' y='61' fill='#ef4444'>20 | ?</text></g></svg>` },
+        { id:'gc24_92', paper:'GC24', qno:'Q92', ans:3, q:"It is 9 a.m. in Rinku's watch. If hour hand is in West direction, what direction is minute hand?", opts:['South','West','North','East'] },
+        { id:'gc24_93', paper:'GC24', qno:'Q93', ans:1, q:'Monthly income = ₹46,800. How much more expense on food grains than on clothing?', opts:['₹8,840','₹8,820','₹4,820','₹8,440'], svg:`<svg viewBox='0 0 270 90' class='w-full max-w-xs h-auto my-2'><rect width='270' height='90' rx='8' class='svg-card'/><circle cx='50' cy='45' r='32' fill='#e0e7ff' stroke='#4f46e5' stroke-width='1.5'/><text x='172' y='30' text-anchor='middle' class='svg-ink' font-size='9.5' font-weight='700'>Food grains: 144° • Clothing: 76°</text><text x='172' y='50' text-anchor='middle' class='svg-muted' font-size='9'>Education: 50° • Misc: 90°</text><text x='172' y='68' text-anchor='middle' fill='#059669' font-size='9' font-weight='700'>Diff = 68° / 360° × 46,800</text></svg>` },
+        { id:'gc24_94', paper:'GC24', qno:'Q94', ans:4, q:"In a code language 'UNNATI' = 79. How will 'UTKARSH' be written?", opts:['80','90','97','98'] },
+        { id:'gc24_95', paper:'GC24', qno:'Q95', ans:4, q:'A 20% reduction in price of sugar gives 2.5 kg more for ₹160. Original cost per kg:', opts:['₹15','₹20','₹12','₹16'] },
+        { id:'gc24_96', paper:'GC24', qno:'Q96', ans:3, q:'If A = 4, B = 6, C = 8, find the missing part of the 4×4 diagram.', opts:['(J,K) / (G,F)','(K,J) / (G,F)','(G,J) / (K,F)','(G,F) / (K,J)'], svg:`<svg viewBox='0 0 180 95' class='w-full max-w-[180px] h-auto my-2'><rect width='180' height='95' rx='8' class='svg-card'/><g font-size='10' font-weight='700' text-anchor='middle'><text x='30' y='24' class='svg-ink'>P</text><text x='70' y='24' class='svg-ink'>B</text><text x='110' y='24' class='svg-ink'>C</text><text x='150' y='24' class='svg-ink'>M</text><text x='30' y='46' class='svg-ink'>E</text><text x='90' y='46' fill='#ef4444'>? ?</text><text x='150' y='46' class='svg-ink'>H</text><text x='30' y='66' class='svg-ink'>I</text><text x='90' y='66' fill='#ef4444'>? ?</text><text x='150' y='66' class='svg-ink'>L</text><text x='30' y='86' class='svg-ink'>D</text><text x='70' y='86' class='svg-ink'>N</text><text x='110' y='86' class='svg-ink'>O</text><text x='150' y='86' class='svg-ink'>A</text></g></svg>` },
+        { id:'gc24_97', paper:'GC24', qno:'Q97', ans:2, q:'What will be the number in place of question mark? Y² : 4 :: V² : ?', opts:['49','25','16','9'] },
+        { id:'gc24_98', paper:'GC24', qno:'Q98', ans:2, q:'N ranks 5th. S is 8th from last. T is 6th after N and just in middle of N and S. Total students:', opts:['23','24','25','26'] },
+        { id:'gc24_99', paper:'GC24', qno:'Q99', ans:2, q:'Mangoes divided among 12 boys leaves 8; among 14 boys leaves 10. Total mangoes:', opts:['84','80','76','74'] },
+        { id:'gc24_100', paper:'GC24', qno:'Q100', ans:4, q:'M and N are brothers, Q and R are sisters. Son of M is brother of R. Relation of N with Q:', opts:['Brother','Grandfather','Father','Uncle'] },
+
+        { id:'gc25_81', paper:'GC25', qno:'Q81', ans:3, q:'If four-fifth of a number is greater than 60% of that number by 10, what is that number?', opts:['10','40','50','60'] },
+        { id:'gc25_82', paper:'GC25', qno:'Q82', ans:2, q:'Alloys A (4:3) and B (9:5) of copper & zinc mixed in equal parts. Ratio of copper to zinc in C:', opts:['11:14','17:11','14:11','17:14'] },
+        { id:'gc25_83', paper:'GC25', qno:'Q83', ans:4, q:'Rs. 5,000 amounts to Rs. 5,600 in 3 years at SI. If rate increased by 3%, new amount in 3 years:', opts:['Rs. 5950','Rs. 5800','Rs. 6000','Rs. 6050'] },
+        { id:'gc25_84', paper:'GC25', qno:'Q84', ans:2, q:'10 women take 7 days; 10 children take 14 days. How many days will 5 women + 10 children take?', opts:['8 days','7 days','9 days','10 days'] },
+        { id:'gc25_85', paper:'GC25', qno:'Q85', ans:2, q:'Difference between squares of two consecutive odd numbers is 112. Square of smaller number:', opts:['625','729','900','784'] },
+        { id:'gc25_86', paper:'GC25', qno:'Q86', ans:1, q:'Find the value of: [(0.11)² − (0.01)²] / 1.2', opts:['0.01','0.09','0.10','0.12'] },
+        { id:'gc25_87', paper:'GC25', qno:'Q87', ans:2, q:'From the Histogram, what % decrease in production occurs from 1976 to 1980?', opts:['75%','83.33%','80%','60.66%'], svg:`<svg viewBox='0 0 260 100' class='w-full max-w-xs h-auto my-2'><rect width='260' height='100' rx='8' class='svg-card'/><line x1='28' y1='80' x2='240' y2='80' stroke='#64748b'/><rect x='40' y='16' width='28' height='64' fill='#4f46e5'/><rect x='78' y='27' width='28' height='53' fill='#6366f1'/><rect x='116' y='38' width='28' height='42' fill='#818cf8'/><rect x='154' y='59' width='28' height='21' fill='#a5b4fc'/><rect x='192' y='70' width='28' height='10' fill='#ef4444'/><g font-size='8' font-weight='700' text-anchor='middle'><text x='54' y='12' class='svg-ink'>3000</text><text x='206' y='66' fill='#ef4444'>500</text><text x='54' y='92' class='svg-muted'>1976</text><text x='92' y='92' class='svg-muted'>1977</text><text x='130' y='92' class='svg-muted'>1978</text><text x='168' y='92' class='svg-muted'>1979</text><text x='206' y='92' class='svg-muted'>1980</text></g></svg>` },
+        { id:'gc25_88', paper:'GC25', qno:'Q88', ans:3, q:'If the side of a square is increased by 25%, its area will increase by what percentage?', opts:['25','50','56.25','37.50'] },
+        { id:'gc25_89', paper:'GC25', qno:'Q89', ans:4, q:'Mumbai–Goa = 540 km. Two trains start at 7:30 a.m. opposite at 60 & 75 km/hr. Time they cross:', opts:['12:30 pm','12:00 noon','1:30 pm','11:30 am'] },
+        { id:'gc25_90', paper:'GC25', qno:'Q90', ans:3, q:'25% discount on printed price ₹23,000, yet 15% profit. Purchase price:', opts:['₹16,000','₹20,000','₹15,000','₹18,000'] },
+        { id:'gc25_91', paper:'GC25', qno:'Q91', ans:4, q:'Aadit walks north, turns right, then left, then left again. Which direction is he moving now?', opts:['North','South','East','West'] },
+        { id:'gc25_92', paper:'GC25', qno:'Q92', ans:3, q:'Average age of Ram, Sham and John 5 years ago was 16 years. Average age after 5 years:', opts:['21 years','22 years','26 years','30 years'] },
+        { id:'gc25_93', paper:'GC25', qno:'Q93', ans:4, q:'Complete the letter series: aaaaaaa_aaaa_b__aa', opts:['baaa','bbaa','bbbb','bbba'] },
+        { id:'gc25_94', paper:'GC25', qno:'Q94', ans:4, q:'Complete the number series: 3.75, 5.00, 6.25, 7.50, 8.75, ?', opts:['9.50','9.00','10.75','10.00'] },
+        { id:'gc25_95', paper:'GC25', qno:'Q95', ans:2, q:'A student collects old data, compares with new findings, identifies errors and proposes new conclusion. Mental process:', opts:['Observation','Evaluation (Critical Thinking)','Imitation','Memorization'] },
+        { id:'gc25_96', paper:'GC25', qno:'Q96', ans:2, q:'Which number replaces the question mark? 170, 197, 226, 257, ?', opts:['289','290','291','292'] },
+        { id:'gc25_97', paper:'GC25', qno:'Q97', ans:2, q:'How many triangles are in the following figure?', opts:['10','15','20','12'], svg:`<svg viewBox='0 0 200 95' class='w-full max-w-[200px] h-auto my-2'><rect width='200' height='95' rx='8' class='svg-card'/><polygon points='100,10 20,84 180,84' fill='none' stroke='#4f46e5' stroke-width='2'/><line x1='100' y1='10' x2='52' y2='84' stroke='#4f46e5'/><line x1='100' y1='10' x2='84' y2='84' stroke='#4f46e5'/><line x1='100' y1='10' x2='116' y2='84' stroke='#4f46e5'/><line x1='100' y1='10' x2='148' y2='84' stroke='#4f46e5'/></svg>` },
+        { id:'gc25_98', paper:'GC25', qno:'Q98', ans:2, q:'If Spandan has read 3/6 part of a book of 120 pages, how many pages did he NOT read?', opts:['40','60','80','20'] },
+        { id:'gc25_99', paper:'GC25', qno:'Q99', ans:2, q:"In a certain code language, 'THANKS' is written as 'SKNTHA'. How will you write 'STUPID'?", opts:['DIPUTS','DIPSTU','DISPUT','DIPUST'] },
+        { id:'gc25_100', paper:'GC25', qno:'Q100', ans:2, q:"Rani & Suresh have daughters Medha & Deepti. Deepti married Anurag (son of Garima & Tushar). Komal (Anurag's sister) married Harshit. Relation between Deepti and Komal:", opts:["Aunt & Brother's daughter","Sister-in-law & Brother's wife",'Sister–Sister','Daughter–Mother'] }
+      ].map(item => ({
+        ...item,
+        ans: item.cancelled ? 0 : Math.max(0, item.ans - 1),
+        typeTag: item.cancelled ? 'Cancelled PYQ' : 'Official PYQ',
+        sol: item.cancelled
+          ? 'Cancelled officially by MPSC (excluded from scoring and negative marking).'
+          : `Official Set A Answer: (${item.ans}).${item.note ? ' ' + item.note : ''}`
+      }));
+
+    const CBT_KEY = 'mpsc_mr_cbt_v4';
+    const PYQ_KEY = 'mpsc_mr_pyq_v4';
+    let cbtState = JSON.parse(localStorage.getItem(CBT_KEY) || '{"ans":{},"review":{},"visited":{}}');
+    let pyqState = JSON.parse(localStorage.getItem(PYQ_KEY) || '{"ans":{},"review":{},"visited":{}}');
+    const saveCBT = () => localStorage.setItem(CBT_KEY, JSON.stringify(cbtState));
+    const savePYQ = () => localStorage.setItem(PYQ_KEY, JSON.stringify(pyqState));
+
+    const ENGINE_CFG = {
+      m1: { el:'cbt-m1', qs: () => CBT_QS.filter(q=>q.mod==='m1'), state: () => cbtState, save: saveCBT, idx:0, neg:true, flagOnly:false, label:'Tab 1 Practice (12 Qs)' },
+      m2: { el:'cbt-m2', qs: () => CBT_QS.filter(q=>q.mod==='m2'), state: () => cbtState, save: saveCBT, idx:0, neg:true, flagOnly:false, label:'Tab 2 Practice (12 Qs)' },
+      m3: { el:'cbt-m3', qs: () => CBT_QS.filter(q=>q.mod==='m3'), state: () => cbtState, save: saveCBT, idx:0, neg:true, flagOnly:false, label:'Tab 3 Practice (12 Qs)' },
+      m4: { el:'cbt-m4', qs: () => CBT_QS.filter(q=>q.mod==='m4'), state: () => cbtState, save: saveCBT, idx:0, neg:true, flagOnly:false, label:'Tab 4 Practice (12 Qs)' },
+      m5: { el:'cbt-m5', qs: () => CBT_QS.filter(q=>q.mod==='m5'), state: () => cbtState, save: saveCBT, idx:0, neg:true, flagOnly:false, label:'Tab 5 Practice (12 Qs)' },
+      grand: { el:'cbt-grand', qs: () => CBT_QS, state: () => cbtState, save: saveCBT, idx:0, neg:true, flagOnly:false, filter:'all', label:'Grand Mock (60 Qs)' },
+      pyq: { el:'cbt-pyq', qs: () => PYQ_QS, state: () => pyqState, save: savePYQ, idx:0, neg:true, flagOnly:false, filter:'all', label:'Official PYQ Vault (195 Qs)' }
+    };
+
+    function renderMasteryBars() {
+      const el = document.getElementById('masteryBars');
+      if (!el) return;
+      const mods = [
+        ['m1','1. %, P&L, SI/CI'],
+        ['m2','2. Ratio, Avg, Ages'],
+        ['m3','3. Work, Speed, Mens.'],
+        ['m4','4. Verbal Reasoning'],
+        ['m5','5. Non-Verbal & DI']
+      ];
+      el.innerHTML = mods.map(([m, label]) => {
+        const list = CBT_QS.filter(q => q.mod === m);
+        const cor = list.filter(q => cbtState.ans[q.id] === q.ans).length;
+        const pct = Math.round((cor / list.length) * 100);
+        return `<div>
+          <div class="flex justify-between text-[10px] font-bold mb-1"><span class="truncate">${label}</span><span class="text-indigo-600 dark:text-violet-300">${cor}/${list.length}</span></div>
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-indigo-600 dark:bg-violet-500 transition-all" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderEngine(key) {
+      const cfg = ENGINE_CFG[key];
+      const container = document.getElementById(cfg.el);
+      if (!container) return;
+      const st = cfg.state();
+      let pool = cfg.qs();
+      if (key === 'grand' && cfg.filter && cfg.filter !== 'all') pool = pool.filter(q => q.mod === cfg.filter);
+      if (key === 'pyq' && cfg.filter && cfg.filter !== 'all') pool = pool.filter(q => q.paper === cfg.filter);
+      const viewPool = cfg.flagOnly ? pool.filter(q => st.review[q.id]) : pool;
+
+      if (cfg.idx >= viewPool.length) cfg.idx = Math.max(0, viewPool.length - 1);
+      const q = viewPool[cfg.idx];
+      if (q) st.visited[q.id] = true;
+
+      const scoreable = pool.filter(x => !x.cancelled);
+      let att = 0, cor = 0, wrg = 0;
+      scoreable.forEach(x => {
+        const a = st.ans[x.id];
+        if (a !== undefined) { att++; if (a === x.ans) cor++; else wrg++; }
+      });
+      const net = (cor - wrg * (cfg.neg ? 0.25 : 0)).toFixed(2);
+      const acc = att ? Math.round((cor / att) * 100) + '%' : '—';
+
+      const paletteHtml = viewPool.map((item, i) => {
+        const isCur = i === cfg.idx;
+        const isRev = !!st.review[item.id];
+        const isAns = st.ans[item.id] !== undefined;
+        const isVis = !!st.visited[item.id];
+        let bg = 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        if (item.cancelled) bg = 'bg-amber-200 text-amber-900';
+        else if (isRev) bg = 'bg-purple-600 text-white';
+        else if (isAns) bg = 'bg-emerald-600 text-white';
+        else if (isVis) bg = 'bg-rose-500 text-white';
+        const ring = isCur ? 'ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-slate-900 scale-105' : '';
+        return `<button type="button" onclick="jumpEngine('${key}',${i})" class="w-8 h-8 rounded-lg text-[11px] font-bold transition ${bg} ${ring}">${i+1}</button>`;
+      }).join('');
+
+      let filterHtml = '';
+      if (key === 'pyq') {
+        const opts = [['all','All Papers (2020–2026)'],['GB20','GB 2020'],['GB21','GB 2021'],['GB22','GB 2022'],['CB23','Comb 2023'],['GB24','GB 2024'],['GB25','GB 2025'],['GB26','GB 2026'],['GC21','GC 2021'],['GC22','GC 2022'],['GC24','GC 2024'],['GC25','GC 2025']];
+        filterHtml = `<select onchange="setFilter('${key}',this.value)" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 font-medium">${opts.map(([v,l])=>`<option value="${v}" ${cfg.filter===v?'selected':''}>${l}</option>`).join('')}</select>`;
+      } else if (key === 'grand') {
+        const opts = [['all','All 5 Modules'],['m1','1. %, P&L, SI/CI'],['m2','2. Ratio, Avg, Ages'],['m3','3. Work, Speed, Mens.'],['m4','4. Verbal Reasoning'],['m5','5. Non-Verbal & DI']];
+        filterHtml = `<select onchange="setFilter('${key}',this.value)" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 font-medium">${opts.map(([v,l])=>`<option value="${v}" ${cfg.filter===v?'selected':''}>${l}</option>`).join('')}</select>`;
+      }
+
+      let cardHtml = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-500">No questions match this filter.</div>`;
+      if (q) {
+        const picked = st.ans[q.id];
+        const answered = picked !== undefined;
+        const isCorrect = answered && picked === q.ans;
+        const optsHtml = q.opts.map((o, i) => {
+          let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:bg-indigo-50/60 dark:hover:bg-indigo-950/40';
+          if (answered && !q.cancelled) {
+            if (i === q.ans) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold';
+            else if (i === picked && i !== q.ans) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+          }
+          return `<button type="button" onclick="pickEngine('${key}','${q.id}',${i})" class="w-full text-left text-xs sm:text-sm px-4 py-3 rounded-xl border-2 transition flex items-start gap-2.5 ${cls}">
+            <span class="font-bold shrink-0">(${i+1})</span><span>${o}</span>
+          </button>`;
+        }).join('');
+
+        cardHtml = `<article class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col justify-between min-h-[340px]">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-violet-300 px-2.5 py-1 rounded-full">Question ${cfg.idx+1} of ${viewPool.length}</span>
+                ${q.type ? `<span class="text-[11px] font-bold bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-200 px-2.5 py-0.5 rounded-full">${q.type}</span>` : ''}
+                ${q.typeTag ? `<span class="text-[11px] font-bold bg-indigo-600/15 dark:bg-violet-500/25 text-indigo-800 dark:text-violet-200 border border-indigo-300/60 dark:border-violet-400/40 px-2.5 py-0.5 rounded-full">🧩 ${q.typeTag}</span>` : ''}
+                ${q.paper ? `<span class="text-[11px] font-bold bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-200 px-2.5 py-0.5 rounded-full">${q.paper} • ${q.qno}</span>` : ''}
+                ${q.cancelled ? `<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">CANCELLED BY MPSC</span>` : ''}
+              </div>
+              <span class="text-[11px] font-semibold text-slate-500">${cfg.neg ? '−0.25 Neg Marking' : 'No Neg Marking'}</span>
+            </div>
+            <p class="text-sm sm:text-base font-medium leading-relaxed whitespace-pre-line mb-3">${q.q}</p>
+            ${q.svg || ''}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">${optsHtml}</div>
+            ${answered || q.cancelled ? `<div class="mt-4 rounded-xl p-3.5 text-xs sm:text-sm border ${q.cancelled ? 'bg-amber-50 border-amber-200 dark:bg-amber-950/30 dark:border-amber-800' : isCorrect ? 'bg-emerald-50 border-emerald-200 dark:bg-emerald-950/30 dark:border-emerald-800' : 'bg-rose-50 border-rose-200 dark:bg-rose-950/30 dark:border-rose-800'}">
+              <div class="font-bold mb-1">${q.cancelled ? 'ℹ️ Excluded from Scoring' : isCorrect ? '✅ Correct!' : '❌ Incorrect — Official Answer: ('+(q.ans+1)+')'}</div>
+              <div class="text-slate-700 dark:text-slate-200 leading-relaxed">${q.sol}</div>
+              ${q.trap ? `<div class="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70 text-rose-700 dark:text-rose-300 font-medium"><b>⚠️ Trap to Watch:</b> ${q.trap}</div>` : ''}
+            </div>` : ''}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-5 mt-5 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="navEngine('${key}',-1)" ${cfg.idx===0?'disabled':''} class="px-3 py-2 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40">← Previous</button>
+              <button type="button" onclick="clearOne('${key}','${q.id}')" class="px-3 py-2 rounded-lg text-xs font-semibold text-rose-600 border border-rose-200 dark:border-rose-900 hover:bg-rose-50 dark:hover:bg-rose-950/40">Clear Response</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleReview('${key}','${q.id}')" class="px-3 py-2 rounded-lg text-xs font-bold border ${st.review[q.id]?'bg-purple-600 text-white border-purple-600':'border-purple-300 text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/40'}">${st.review[q.id]?'★ Marked':'Mark for Review'}</button>
+              <button type="button" onclick="navEngine('${key}',1)" ${cfg.idx>=viewPool.length-1?'disabled':''} class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-40">Next →</button>
+            </div>
+          </div>
+        </article>`;
+      }
+
+      container.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-8">${cardHtml}</div>
+        <aside class="lg:col-span-4 lg:sticky lg:top-28 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-900 dark:text-violet-300">${cfg.label}</h3>
+            <button type="button" onclick="resetEngine('${key}')" class="text-[11px] font-semibold text-rose-600 hover:underline">Reset</button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center">
+            <div class="bg-slate-100 dark:bg-slate-800 rounded-lg p-1.5"><div class="text-[9px] uppercase text-slate-500">Total</div><div class="text-xs font-extrabold">${scoreable.length}</div></div>
+            <div class="bg-slate-100 dark:bg-slate-800 rounded-lg p-1.5"><div class="text-[9px] uppercase text-slate-500">Att</div><div class="text-xs font-extrabold">${att}</div></div>
+            <div class="bg-emerald-50 dark:bg-emerald-950/50 rounded-lg p-1.5"><div class="text-[9px] uppercase text-emerald-600">Cor</div><div class="text-xs font-extrabold text-emerald-600">${cor}</div></div>
+            <div class="bg-rose-50 dark:bg-rose-950/50 rounded-lg p-1.5"><div class="text-[9px] uppercase text-rose-600">Wrg</div><div class="text-xs font-extrabold text-rose-600">${wrg}</div></div>
+            <div class="bg-indigo-50 dark:bg-indigo-950/50 rounded-lg p-1.5"><div class="text-[9px] uppercase text-indigo-600">Net</div><div class="text-xs font-extrabold text-indigo-600 dark:text-violet-300">${net}</div></div>
+            <div class="bg-violet-50 dark:bg-violet-950/50 rounded-lg p-1.5"><div class="text-[9px] uppercase text-violet-600">Acc</div><div class="text-xs font-extrabold text-violet-600 dark:text-violet-300">${acc}</div></div>
+          </div>
+          ${filterHtml}
+          <div class="flex items-center justify-between text-[11px]">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" ${cfg.neg?'checked':''} onchange="toggleNeg('${key}',this.checked)" class="rounded"/> −0.25 Neg</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" ${cfg.flagOnly?'checked':''} onchange="toggleFlagOnly('${key}',this.checked)" class="rounded"/> Flagged Only</label>
+          </div>
+          <div class="flex flex-wrap gap-1.5 max-h-60 overflow-y-auto pr-1 pt-1">${paletteHtml}</div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <span><i class="inline-block w-2.5 h-2.5 rounded bg-emerald-600 mr-1"></i>Answered</span>
+            <span><i class="inline-block w-2.5 h-2.5 rounded bg-purple-600 mr-1"></i>Review</span>
+            <span><i class="inline-block w-2.5 h-2.5 rounded bg-rose-500 mr-1"></i>Visited</span>
+            <span><i class="inline-block w-2.5 h-2.5 rounded bg-slate-300 dark:bg-slate-700 mr-1"></i>Not Visited</span>
+          </div>
+        </aside>
+      </div>`;
+
+      if (key === 'grand') renderMasteryBars();
+    }
+
+    function jumpEngine(k, i) { ENGINE_CFG[k].idx = i; renderEngine(k); }
+    function navEngine(k, d) { ENGINE_CFG[k].idx += d; renderEngine(k); }
+    function pickEngine(k, id, opt) { const cfg = ENGINE_CFG[k]; const st = cfg.state(); st.ans[id] = opt; st.visited[id] = true; cfg.save(); renderEngine(k); }
+    function clearOne(k, id) { const cfg = ENGINE_CFG[k]; delete cfg.state().ans[id]; cfg.save(); renderEngine(k); }
+    function toggleReview(k, id) { const cfg = ENGINE_CFG[k]; const st = cfg.state(); st.review[id] = !st.review[id]; cfg.save(); renderEngine(k); }
+    function toggleNeg(k, v) { ENGINE_CFG[k].neg = v; renderEngine(k); }
+    function toggleFlagOnly(k, v) { ENGINE_CFG[k].flagOnly = v; ENGINE_CFG[k].idx = 0; renderEngine(k); }
+    function setFilter(k, v) { ENGINE_CFG[k].filter = v; ENGINE_CFG[k].idx = 0; renderEngine(k); }
+    function resetEngine(k) {
+      const cfg = ENGINE_CFG[k];
+      const st = cfg.state();
+      cfg.qs().forEach(q => { delete st.ans[q.id]; delete st.review[q.id]; delete st.visited[q.id]; });
+      cfg.idx = 0; cfg.save(); renderEngine(k);
+    }
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    function switchTab(id) {
+      tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== id));
+      tabBtns.forEach(b => {
+        const active = b.dataset.tab === id;
+        b.className = active
+          ? 'tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-500 text-white shadow transition'
+          : 'tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-indigo-100 hover:bg-indigo-800 transition';
+      });
+      const map = { 'tab-1':'m1','tab-2':'m2','tab-3':'m3','tab-4':'m4','tab-5':'m5','tab-7':'grand','tab-8':'pyq' };
+      if (map[id]) renderEngine(map[id]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    switchTab('tab-1');
+
+    let gSec = 45*60, gInt = null, pSec = 90*60, pInt = null;
+    const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    function grandTimerStart(){ if(gInt) return; gInt = setInterval(()=>{ if(gSec>0){ gSec--; document.getElementById('grandTimer').textContent=fmt(gSec); } },1000); }
+    function grandTimerPause(){ clearInterval(gInt); gInt=null; }
+    function grandTimerReset(){ grandTimerPause(); gSec=45*60; document.getElementById('grandTimer').textContent=fmt(gSec); }
+    function pyqTimerStart(){ if(pInt) return; pInt = setInterval(()=>{ if(pSec>0){ pSec--; document.getElementById('pyqTimer').textContent=fmt(pSec); } },1000); }
+    function pyqTimerPause(){ clearInterval(pInt); pInt=null; }
+    function pyqTimerReset(){ pyqTimerPause(); pSec=90*60; document.getElementById('pyqTimer').textContent=fmt(pSec); }
+  </script>
+</body>
+</html>
