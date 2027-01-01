@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPSC Group C Prelims — Maharashtra, India & World Geography Atlas + Mock PYQ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .svg-map-container svg { width: 100%; height: auto; max-height: 520px; display: block; }
+    .map-feature { transition: opacity 0.2s ease, filter 0.2s ease, stroke-width 0.2s ease; cursor: pointer; }
+    .map-feature:hover { filter: brightness(1.07); }
+    .map-feature.dimmed { opacity: 0.32; }
+    .map-feature.active { stroke: #0f172a; stroke-width: 3px; opacity: 1 !important; filter: drop-shadow(0 0 6px rgba(15, 23, 42, 0.28)); }
+    .labels-hidden .map-label { opacity: 0; pointer-events: none; }
+    .map-label { transition: opacity 0.2s ease; pointer-events: none; user-select: none; }
+    .district-pin { cursor: pointer; transition: transform 0.15s ease; }
+    .district-pin:hover circle { fill: #dc2626; r: 5.5; }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.95; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+    .pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 1.4s ease-out infinite; }
+    body.dark-mode .card-surface { background-color: #0f172a; border-color: #334155; color: #f1f5f9; }
+    body.dark-mode .card-surface h2, body.dark-mode .card-surface h3, body.dark-mode .card-surface h4 { color: #f8fafc; }
+    body.dark-mode .card-surface p, body.dark-mode .card-surface li, body.dark-mode .card-surface td { color: #cbd5e1; }
+    body.dark-mode .card-surface input, body.dark-mode .card-surface select { background-color: #1e293b; border-color: #475569; color: #f8fafc; }
+    body.dark-mode .card-surface .quiz-opt { background-color: #1e293b; border-color: #334155; color: #e2e8f0; }
+    body.dark-mode .card-surface .quiz-opt:hover:not(:disabled) { background-color: #334155; }
+    body.dark-mode .map-bg { background-color: #1e293b; border-color: #334155; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; break-after: page; margin-bottom: 14px; }
+      .tab-panel:last-child { page-break-after: auto; break-after: auto; }
+      .svg-map-container svg { max-height: 350px !important; }
+      .card-surface { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen transition-colors duration-200">
+
+  <header class="bg-emerald-950 text-white shadow-md sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="../" class="text-xs font-semibold text-white underline underline-offset-2">All subjects</a>
+          <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-full">MPSC Group C Prelims</span>
+          <span class="text-xs text-emerald-200/80">Atlas + Module Quizzes + Mock PYQ Bank</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight mt-0.5">Maharashtra, India &amp; World Geography Atlas</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="toggle-labels-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-800 hover:bg-emerald-700 border border-emerald-600/50 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-300"></span> Labels: ON
+        </button>
+        <button id="toggle-theme-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600/50 transition">🌙 Dark Mode</button>
+        <button id="print-btn" type="button" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 shadow transition">🖨️ Print / Save as PDF</button>
+      </div>
+    </div>
+
+    <nav class="bg-emerald-900/90 border-t border-emerald-800 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 py-1.5 min-w-max">
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-emerald-950 shadow-sm" data-tab="tab-admin">1. Divisions &amp; 36 Districts</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-emerald-100 hover:bg-emerald-800/60" data-tab="tab-physio">2. Mountains, Peaks &amp; Ghats</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-emerald-100 hover:bg-emerald-800/60" data-tab="tab-rivers">3. River Systems &amp; Basins</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-emerald-100 hover:bg-emerald-800/60" data-tab="tab-climate">4. Soils, Rain &amp; Parks</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-emerald-100 hover:bg-emerald-800/60" data-tab="tab-notes">5. Exam Notes &amp; Census 2011</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-emerald-100 hover:bg-emerald-800/60" data-tab="tab-economy">6. Economy, Energy &amp; Transport</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-emerald-100 hover:bg-emerald-800/60" data-tab="tab-india-world">7. India &amp; World Atlas</button>
+        <button type="button" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-amber-200 hover:bg-emerald-800/60 border border-amber-400/30" data-tab="tab-pyq">8. Mock PYQ Test (2020–2026)</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
+    <!-- TAB 1 -->
+    <section id="tab-admin" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Map 1: Administrative (6) vs. Regional (5) Divisions</h2>
+              <p class="text-xs text-slate-500">Khandesh (3 districts only: Nandurbar, Dhule, Jalgaon) is separated from Nashik &amp; Ahilyanagar.</p>
+            </div>
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 no-print">
+              <button id="mode-admin-btn" type="button" class="px-3 py-1 rounded-md text-[11px] font-bold bg-emerald-900 text-white transition">Administrative (6)</button>
+              <button id="mode-regional-btn" type="button" class="px-3 py-1 rounded-md text-[11px] font-semibold text-slate-700 hover:bg-slate-200 transition">Regional (5)</button>
+            </div>
+          </div>
+          <div id="region-pills" class="flex flex-wrap gap-1.5 mb-3 no-print"></div>
+          <div class="mb-3 flex flex-col sm:flex-row gap-2 no-print">
+            <div class="relative flex-1">
+              <input id="district-search" type="text" placeholder="Search any of the 36 districts..." class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              <div id="district-search-results" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg z-20 max-h-56 overflow-y-auto"></div>
+            </div>
+            <button id="reset-map-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 transition shrink-0">Reset Map</button>
+          </div>
+          <div class="svg-map-container map-bg bg-sky-50/50 rounded-xl border border-slate-200 p-2">
+            <svg viewBox="0 0 800 490" id="svg-admin" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="800" height="490" fill="#f0f9ff" />
+              <text x="52" y="305" font-size="10.5" font-weight="700" fill="#0284c7" transform="rotate(-78 52 305)" letter-spacing="2" class="map-label">ARABIAN SEA (720 km)</text>
+              <text x="135" y="92" font-size="11" font-weight="700" fill="#64748b" class="map-label">GUJARAT (4)</text>
+              <text x="395" y="55" font-size="12" font-weight="700" fill="#64748b" class="map-label">MADHYA PRADESH (8)</text>
+              <text x="710" y="205" font-size="10.5" font-weight="700" fill="#64748b" class="map-label">CHHATTIS-</text>
+              <text x="710" y="218" font-size="10.5" font-weight="700" fill="#64748b" class="map-label">GARH (2)</text>
+              <text x="530" y="385" font-size="11" font-weight="700" fill="#64748b" class="map-label">TELANGANA (4)</text>
+              <text x="275" y="455" font-size="11" font-weight="700" fill="#64748b" class="map-label">KARNATAKA (7)</text>
+              <text x="145" y="468" font-size="10.5" font-weight="700" fill="#64748b" class="map-label">GOA (1)</text>
+              <path id="poly-konkan" class="map-feature zone-path" data-admin="konkan" data-regional="konkan" fill="#0ea5e9" fill-opacity="0.82" stroke="#ffffff" stroke-width="2" d="M122,162 L146,168 L154,202 L158,245 L164,288 L168,335 L178,385 L186,426 L195,442 L170,446 L152,412 L138,365 L126,315 L116,265 L108,215 L112,174 Z" />
+              <path id="poly-khandesh" class="map-feature zone-path" data-admin="nashik" data-regional="khandesh" fill="#f59e0b" fill-opacity="0.85" stroke="#ffffff" stroke-width="2" d="M158,125 L218,112 L285,108 L334,116 L338,162 L292,166 L232,164 L162,166 L146,168 Z" />
+              <path id="poly-nashik-nagar" class="map-feature zone-path" data-admin="nashik" data-regional="western" fill="#f59e0b" fill-opacity="0.85" stroke="#ffffff" stroke-width="2" d="M146,168 L162,166 L232,164 L292,166 L338,162 L338,185 L302,218 L272,256 L228,262 L195,248 L158,245 L154,202 Z" />
+              <path id="poly-pune" class="map-feature zone-path" data-admin="pune" data-regional="western" fill="#10b981" fill-opacity="0.82" stroke="#ffffff" stroke-width="2" d="M158,245 L195,248 L228,262 L272,256 L305,274 L338,318 L342,358 L295,388 L252,418 L215,436 L195,442 L186,426 L178,385 L168,335 L164,288 Z" />
+              <path id="poly-marathwada" class="map-feature zone-path" data-admin="marathwada" data-regional="marathwada" fill="#8b5cf6" fill-opacity="0.82" stroke="#ffffff" stroke-width="2" d="M302,218 L338,185 L388,182 L438,205 L455,242 L462,282 L455,328 L412,355 L368,368 L342,358 L338,318 L305,274 L272,256 Z" />
+              <path id="poly-amravati" class="map-feature zone-path" data-admin="amravati" data-regional="vidarbha" fill="#ec4899" fill-opacity="0.82" stroke="#ffffff" stroke-width="2" d="M334,116 L385,102 L442,96 L495,106 L532,126 L515,172 L505,212 L462,242 L455,242 L438,205 L388,182 L338,185 L338,162 Z" />
+              <path id="poly-nagpur" class="map-feature zone-path" data-admin="nagpur" data-regional="vidarbha" fill="#f97316" fill-opacity="0.82" stroke="#ffffff" stroke-width="2" d="M532,126 L588,105 L645,108 L688,125 L698,175 L692,235 L685,295 L642,315 L598,302 L565,275 L515,245 L505,212 L515,172 Z" />
+              <g id="svg-zone-labels" class="map-label" font-weight="800" text-anchor="middle" fill="#0f172a"></g>
+              <g id="all-36-pins"></g>
+              <g id="district-highlight-group" class="hidden" pointer-events="none">
+                <circle id="district-pulse" class="pulse-ring" cx="0" cy="0" r="9" fill="none" stroke="#dc2626" stroke-width="2.5" />
+                <circle id="district-highlight-ring" cx="0" cy="0" r="9" fill="none" stroke="#dc2626" stroke-width="2.5" />
+              </g>
+            </svg>
+          </div>
+          <div id="map-legend" class="mt-3 flex flex-wrap gap-3 text-[11px] font-semibold text-slate-700"></div>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-4">
+          <div id="info-panel-admin" class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Click Region or District</span>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">Division &amp; District Inspector</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Click any polygon or pill to highlight districts.</p>
+            <div class="mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-950">
+              <strong>Key Traps:</strong> Khandesh = 3 districts; Pune borders <strong>5</strong> districts (Raigad, Thane, Ahilyanagar, Solapur, Satara).
+            </div>
+          </div>
+          <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">6 Dual-Border Districts Trap</h4>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">Sindhudurg (GA+KA) • Nanded (KA+TS) • Gadchiroli (TS+CG) • Gondia (CG+MP) • Nandurbar (GJ+MP) • Dhule (GJ+MP).</p>
+          </div>
+        </aside>
+      </div>
+      <div id="quiz-tab-admin" class="no-print"></div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab-physio" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Map 2: Mountain Ranges, Highest Peaks &amp; Passes (Ghats)</h2>
+          <div class="svg-map-container map-bg bg-amber-50/40 rounded-xl border border-slate-200 p-2 mt-3">
+            <svg viewBox="0 0 800 490" id="svg-physio" xmlns="http://www.w3.org/2000/svg">
+              <path d="M122,162 L158,125 L218,112 L285,108 L334,116 L385,102 L442,96 L495,106 L532,126 L588,105 L645,108 L688,125 L698,175 L692,235 L685,295 L642,315 L598,302 L565,275 L515,245 L462,282 L455,328 L412,355 L342,358 L295,388 L252,418 L215,436 L195,442 L170,446 L152,412 L138,365 L126,315 L116,265 L108,215 L112,174 Z" fill="#fef3c7" fill-opacity="0.45" stroke="#94a3b8" stroke-width="1.5" />
+              <path class="map-feature" data-info="satpuda" d="M168,120 Q315,108 465,106" fill="none" stroke="#92400e" stroke-width="10" stroke-linecap="round" />
+              <path class="map-feature" data-info="sahyadri" d="M150,170 Q158,285 192,438" fill="none" stroke="#78350f" stroke-width="12" stroke-linecap="round" />
+              <path class="map-feature" data-info="satmala" d="M168,195 Q295,180 420,205" fill="none" stroke="#b45309" stroke-width="7" stroke-linecap="round" />
+              <path class="map-feature" data-info="harishchandra" d="M168,258 Q285,258 395,282" fill="none" stroke="#b45309" stroke-width="7" stroke-linecap="round" />
+              <path class="map-feature" data-info="shambhu" d="M180,335 Q265,342 342,356" fill="none" stroke="#b45309" stroke-width="7" stroke-linecap="round" />
+              <g class="map-feature" data-info="salher"><polygon points="184,180 176,194 192,194" fill="#dc2626" stroke="#fff" stroke-width="1" /><text x="197" y="191" font-size="9" font-weight="800" fill="#991b1b" class="map-label">Salher (1567m)</text></g>
+              <g class="map-feature" data-info="kalsubai"><polygon points="196,225 186,242 206,242" fill="#b91c1c" stroke="#fef08a" stroke-width="1.5" /><text x="211" y="238" font-size="9.5" font-weight="800" fill="#7f1d1d" class="map-label">★ Kalsubai (1646m)</text></g>
+              <g class="map-feature" data-info="harishchandragad"><polygon points="184,254 176,268 192,268" fill="#dc2626" stroke="#fff" stroke-width="1" /><text x="196" y="274" font-size="8.5" font-weight="700" fill="#991b1b" class="map-label">Harishchandragad (1424m)</text></g>
+              <g class="map-feature" data-info="mahabaleshwar"><polygon points="185,332 177,346 193,346" fill="#dc2626" stroke="#fff" stroke-width="1" /><text x="198" y="346" font-size="9" font-weight="800" fill="#991b1b" class="map-label">Mahabaleshwar (1438m)</text></g>
+              <g class="map-feature" data-info="vairat"><polygon points="445,112 438,125 452,125" fill="#d97706" stroke="#fff" stroke-width="1" /><text x="458" y="124" font-size="8.5" font-weight="700" fill="#78350f" class="map-label">Vairat (1177m)</text></g>
+            </svg>
+          </div>
+        </div>
+        <aside class="lg:col-span-4 space-y-4">
+          <div id="info-panel-physio" class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Forts, Caves &amp; Coastal Terms</span>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">Physiography Inspector</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed"><strong>Forts &amp; Caves:</strong> Raigad (Sahyadri), Verul/Ellora (C. Sambhajinagar), Chambhar (Pune). <strong>Konkan:</strong> Khalati (low-lying coastal plain) &amp; Valati (foothills).</p>
+          </div>
+          <div class="bg-amber-950 text-white rounded-2xl p-4 shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Peak Height Mnemonic</h4>
+            <p class="text-[11px] text-amber-100/90 mt-1">Kalsubai (1646m) &gt; Salher (1567m) &gt; Mahabaleshwar (1438m) &gt; Taramati (1431m) &gt; Harishchandragad (1424m) &gt; Saptashrungi (1416m) &gt; Torna (1404m).</p>
+          </div>
+        </aside>
+      </div>
+      <div id="quiz-tab-physio" class="no-print"></div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab-rivers" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Map 3: River Systems, Basins &amp; Major Dams</h2>
+          <div class="svg-map-container map-bg bg-sky-50/40 rounded-xl border border-slate-200 p-2 mt-3">
+            <svg viewBox="0 0 800 490" id="svg-rivers" xmlns="http://www.w3.org/2000/svg">
+              <path d="M122,162 L158,125 L218,112 L285,108 L334,116 L385,102 L442,96 L495,106 L532,126 L588,105 L645,108 L688,125 L698,175 L692,235 L685,295 L642,315 L598,302 L565,275 L515,245 L462,282 L455,328 L412,355 L342,358 L295,388 L252,418 L215,436 L195,442 L170,446 L152,412 L138,365 L126,315 L116,265 L108,215 L112,174 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+              <path class="map-feature" data-info="narmada" d="M222,102 Q185,105 148,124" fill="none" stroke="#e11d48" stroke-width="5" stroke-linecap="round" />
+              <path class="map-feature" data-info="tapi" d="M430,125 Q300,145 142,146" fill="none" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round" />
+              <path class="map-feature" data-info="konkan-rivers" d="M152,210 L114,212 M156,265 L120,268 M164,332 L130,335 M176,392 L145,395" fill="none" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round" />
+              <path class="map-feature" data-info="godavari" d="M182,202 Q315,248 452,312 L595,318 L665,302" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" />
+              <path class="map-feature" data-info="pranhita" d="M512,135 L558,215 L608,295 M638,125 L622,225 L608,295 L635,318" fill="none" stroke="#0284c7" stroke-width="5.5" stroke-linecap="round" />
+              <path class="map-feature" data-info="bhima" d="M182,272 Q265,315 345,356" fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" />
+              <path class="map-feature" data-info="krishna" d="M185,342 Q235,392 292,420" fill="none" stroke="#1e40af" stroke-width="6.5" stroke-linecap="round" />
+              <g class="map-feature" data-info="dam-gangapur"><circle cx="195" cy="206" r="5" fill="#facc15" stroke="#0f172a" stroke-width="1.5" /></g>
+              <g class="map-feature" data-info="dam-jayakwadi"><circle cx="332" cy="242" r="5.5" fill="#facc15" stroke="#0f172a" stroke-width="1.5" /></g>
+              <g class="map-feature" data-info="dam-ujani"><circle cx="298" cy="330" r="5" fill="#facc15" stroke="#0f172a" stroke-width="1.5" /></g>
+              <g class="map-feature" data-info="dam-koyna"><circle cx="198" cy="360" r="5.5" fill="#facc15" stroke="#0f172a" stroke-width="1.5" /></g>
+              <g class="map-feature" data-info="dam-gosikhurd"><circle cx="626" cy="185" r="5" fill="#facc15" stroke="#0f172a" stroke-width="1.5" /></g>
+            </svg>
+          </div>
+        </div>
+        <aside class="lg:col-span-4 space-y-4">
+          <div id="info-panel-rivers" class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full">PYQ Sub-Projects</span>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">Drainage Inspector</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed"><strong>Shahanur</strong> (Amravati), <strong>Aandhali</strong> (Satara), <strong>Savali</strong> (Hingoli), <strong>Natuwadi</strong> (Ratnagiri), <strong>Vishnupuri</strong> (Nanded), <strong>Bembala</strong> (Yavatmal), <strong>Mukane</strong> (Nashik).</p>
+          </div>
+        </aside>
+      </div>
+      <div id="quiz-tab-rivers" class="no-print"></div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="tab-climate" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Map 4: Soils, Rainfall Zones &amp; Tiger Reserves / National Parks</h2>
+          <div class="svg-map-container map-bg bg-emerald-50/30 rounded-xl border border-slate-200 p-2 mt-3">
+            <svg viewBox="0 0 800 490" id="svg-climate" xmlns="http://www.w3.org/2000/svg">
+              <path class="map-feature" data-info="laterite" d="M122,162 L154,172 L168,335 L195,442 L170,446 L138,365 L108,215 Z" fill="#dc2626" fill-opacity="0.72" stroke="#fff" stroke-width="1.5" />
+              <path class="map-feature" data-info="rainshadow" d="M180,225 L268,235 L338,358 L252,418 L195,380 Z" fill="#fde047" fill-opacity="0.78" stroke="#fff" stroke-width="1.5" />
+              <path class="map-feature" data-info="regur" d="M158,125 L334,116 L515,106 L532,245 L455,328 L342,358 L268,235 L180,225 L154,172 Z" fill="#475569" fill-opacity="0.72" stroke="#fff" stroke-width="1.5" />
+              <path class="map-feature" data-info="vidarbha-soil" d="M515,106 L688,125 L698,235 L685,295 L598,302 L532,245 Z" fill="#ea580c" fill-opacity="0.75" stroke="#fff" stroke-width="1.5" />
+              <g class="map-feature" data-info="tr-melghat"><circle cx="432" cy="122" r="7" fill="#14532d" stroke="#fff" stroke-width="1.5" /></g>
+              <g class="map-feature" data-info="tr-pench"><circle cx="578" cy="138" r="7" fill="#14532d" stroke="#fff" stroke-width="1.5" /></g>
+              <g class="map-feature" data-info="tr-navegaon"><circle cx="655" cy="162" r="7" fill="#14532d" stroke="#fff" stroke-width="1.5" /></g>
+              <g class="map-feature" data-info="tr-bor"><circle cx="535" cy="182" r="6.5" fill="#14532d" stroke="#fff" stroke-width="1.5" /></g>
+              <g class="map-feature" data-info="tr-tadoba"><circle cx="605" cy="242" r="7" fill="#14532d" stroke="#fff" stroke-width="1.5" /></g>
+              <g class="map-feature" data-info="tr-sahyadri"><circle cx="195" cy="378" r="7" fill="#14532d" stroke="#fff" stroke-width="1.5" /></g>
+            </svg>
+          </div>
+        </div>
+        <aside class="lg:col-span-4 space-y-4">
+          <div id="info-panel-climate" class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Forestry Scheme</span>
+            <h3 class="text-base font-extrabold text-slate-900 mt-2">Soils, Rain &amp; Parks Inspector</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed"><strong>Sant Tukaram Vanagram Yojana (2006)</strong> supports village-level forest conservation alongside Melghat, Pench, Tadoba, Bor, Navegaon-Nagzira, and Sahyadri.</p>
+          </div>
+        </aside>
+      </div>
+      <div id="quiz-tab-climate" class="no-print"></div>
+    </section>
+
+    <!-- TAB 5 -->
+    <section id="tab-notes" class="tab-panel hidden space-y-5">
+      <div class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">Census 2011 — Maharashtra vs. India</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="bg-emerald-900 text-white">
+                <th class="p-2.5 border border-emerald-800">Parameter</th>
+                <th class="p-2.5 border border-emerald-800">India</th>
+                <th class="p-2.5 border border-emerald-800">Maharashtra</th>
+                <th class="p-2.5 border border-emerald-800">MH Highest / Lowest &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-2.5 font-semibold">Population</td><td class="p-2.5">121 Crore</td><td class="p-2.5 font-semibold">11.24 Crore</td><td class="p-2.5">Max: Thane • Min: Sindhudurg</td></tr>
+              <tr><td class="p-2.5 font-semibold">Decadal Growth</td><td class="p-2.5">17.7%</td><td class="p-2.5 font-semibold">15.99%</td><td class="p-2.5">1911–21 negative due to epidemics; 2001–11 negative in Mumbai City, Sindhudurg, Ratnagiri</td></tr>
+              <tr><td class="p-2.5 font-semibold">Density (/km²)</td><td class="p-2.5">382</td><td class="p-2.5 font-semibold">365</td><td class="p-2.5">Max: Mumbai Sub • Min: Gadchiroli (74)</td></tr>
+              <tr><td class="p-2.5 font-semibold">Child Sex Ratio (0–6)</td><td class="p-2.5">919</td><td class="p-2.5 font-semibold">894</td><td class="p-2.5">Max: Gadchiroli (961) • Min: Beed (807; verify 801 in summary)</td></tr>
+              <tr><td class="p-2.5 font-semibold">Literacy Rate</td><td class="p-2.5">74.0%</td><td class="p-2.5 font-semibold">82.34%</td><td class="p-2.5">Max: Mumbai Sub (89.6%) • Min: Nandurbar (64.4%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Tribal Belts:</strong> Katkari, Bhil, Korkoo, Gond (Nandurbar, Palghar, Amravati, Gadchiroli).</div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><strong>Urban Agglomeration:</strong> Mumbai–Navi Mumbai; criteria: statutory body/pop &gt;5,000, density &gt;400/km², non-agri share.</div>
+        </div>
+      </div>
+      <div id="quiz-tab-notes" class="no-print"></div>
+    </section>
+
+    <!-- TAB 6 -->
+    <section id="tab-economy" class="tab-panel hidden space-y-5">
+      <div class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white rounded-2xl p-5 shadow-sm">
+        <h2 class="text-lg sm:text-xl font-extrabold">Economy, Energy, Minerals, Transport &amp; Handicrafts</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+        <div class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-2">
+          <h3 class="text-sm font-extrabold text-slate-900">Minerals &amp; Energy Classics</h3>
+          <p><strong>Iron:</strong> Surjagad (Gadchiroli), Redi (Sindhudurg) • <strong>Manganese:</strong> Chikhala (Bhandara) • <strong>Bauxite:</strong> Udgiri (Kolhapur) • <strong>Chromite:</strong> Janoli (Sindhudurg).</p>
+          <p><strong>Oil &amp; Tunnels:</strong> Bombay High (1974 offshore oil) • Karbude tunnel (longest on Konkan Railway).</p>
+        </div>
+        <div class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-2">
+          <h3 class="text-sm font-extrabold text-slate-900">Handicrafts, Clusters &amp; Policy</h3>
+          <p><strong>Handicrafts:</strong> Himroo (C. Sambhajinagar), Nagpur silk, Solapur chadar, Sawantwadi wooden toys.</p>
+          <p><strong>EV Policy 2025:</strong> Chargers every 25 km • <strong>Blue Revolution (MH):</strong> 2017.</p>
+        </div>
+      </div>
+      <div id="quiz-tab-economy" class="no-print"></div>
+    </section>
+
+    <!-- TAB 7: NEW INDIA & WORLD ATLAS -->
+    <section id="tab-india-world" class="tab-panel hidden space-y-5">
+      <div class="bg-gradient-to-r from-sky-900 to-indigo-900 text-white rounded-2xl p-5 shadow-sm">
+        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 rounded-full">Gap Closure Module</span>
+        <h2 class="text-lg sm:text-xl font-extrabold mt-2">India &amp; World Geography (Associated PYQ Anchors)</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+        <div class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-2.5">
+          <h3 class="text-sm font-extrabold text-slate-900">Himalayas, Passes &amp; Drainage</h3>
+          <p><strong>W-to-E Passes:</strong> Zojila (Ladakh/J&amp;K–Leh), Shipkila (HP–Tibet; Sutlej enters), Mana &amp; Niti (Uttarakhand–Tibet); Eastern neighbors: <strong>Nathu La</strong> &amp; <strong>Jelep La</strong> (Sikkim), <strong>Bomdi La</strong> (Arunachal).</p>
+          <p><strong>River Traps:</strong> Indus Treaty (1960) grants eastern rivers (Ravi, Beas, Sutlej) to India; Rimo glacier drains into Shyok; Yamuna right-bank order (E→W): Ken, Betwa, Sindh, Chambal.</p>
+        </div>
+
+        <div class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-2.5">
+          <h3 class="text-sm font-extrabold text-slate-900">Location, Borders &amp; Steel Belts</h3>
+          <p><strong>Borders:</strong> Longest with Bangladesh; 2-country traps include Mizoram, Sikkim, Arunachal, WB.</p>
+          <p><strong>Coordinates:</strong> Tropic of Cancer crosses 8 states; IST (82°30'E) passes through 5 states (UP, MP, CG, Odisha, AP).</p>
+          <p><strong>Industrial Belts:</strong> Ruhr of India = Chota Nagpur Plateau; Bhilai (CG, USSR), Rourkela (Odisha, Germany), Durgapur (WB, UK), Bokaro (Jharkhand, USSR).</p>
+        </div>
+      </div>
+
+      <div class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <h3 class="text-sm font-extrabold text-slate-900 mb-3">Channels, Straits &amp; Köppen Quick Matrix</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <table class="w-full text-left border-collapse">
+            <thead><tr class="bg-slate-900 text-white"><th class="p-2">Waterway</th><th class="p-2">Separates</th></tr></thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-2 font-semibold">8° Channel</td><td class="p-2">Maldives &amp; Minicoy</td></tr>
+              <tr><td class="p-2 font-semibold">9° Channel</td><td class="p-2">Laccadive/Lakshadweep &amp; Minicoy</td></tr>
+              <tr><td class="p-2 font-semibold">10° Channel</td><td class="p-2">Andaman &amp; Nicobar</td></tr>
+              <tr><td class="p-2 font-semibold">Duncan Passage</td><td class="p-2">South Andaman &amp; Little Andaman</td></tr>
+            </tbody>
+          </table>
+          <table class="w-full text-left border-collapse">
+            <thead><tr class="bg-indigo-950 text-white"><th class="p-2">Code</th><th class="p-2">Broad Zone / Trap</th></tr></thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="p-2 font-semibold">Amw</td><td class="p-2">Monsoon w/ short dry season (W. coast south of Mumbai)</td></tr>
+              <tr><td class="p-2 font-semibold">Aw / BShw</td><td class="p-2">Tropical savanna / Semi-arid steppe (rain-shadow)</td></tr>
+              <tr><td class="p-2 font-semibold">Cwg / BWhw</td><td class="p-2">Ganga plain dry-winter / Hot desert (NW India)</td></tr>
+              <tr><td class="p-2 font-semibold">Dfc</td><td class="p-2">Cold short-summer subarctic (Arunachal high belt)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-600 mt-3"><strong>Climate, Agri &amp; Global Goals:</strong> Loo winds (NW summer), environmental lapse rate (~6.5°C/km), White Revolution (1970s), PMMSY 2025, 17 UN SDGs, Bundelkhand dispersed/semi-compact settlements.</p>
+      </div>
+    </section>
+    <!-- TAB 8: MOCK-TEST PYQ BANK -->
+    <section id="tab-pyq" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-2 sm:grid-cols-6 gap-3">
+        <div class="card-surface bg-white rounded-xl border border-slate-200 p-3 text-center shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Attempted</div>
+          <div id="pyq-stat-attempted" class="text-xl font-extrabold text-slate-900 mt-0.5">0</div>
+        </div>
+        <div class="card-surface bg-white rounded-xl border border-emerald-200 p-3 text-center shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Correct</div>
+          <div id="pyq-stat-correct" class="text-xl font-extrabold text-emerald-700 mt-0.5">0</div>
+        </div>
+        <div class="card-surface bg-white rounded-xl border border-rose-200 p-3 text-center shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-rose-600">Wrong</div>
+          <div id="pyq-stat-wrong" class="text-xl font-extrabold text-rose-700 mt-0.5">0</div>
+        </div>
+        <div class="card-surface bg-white rounded-xl border border-purple-200 p-3 text-center shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-purple-600">Reviewed</div>
+          <div id="pyq-stat-reviewed" class="text-xl font-extrabold text-purple-700 mt-0.5">0</div>
+        </div>
+        <div class="card-surface bg-white rounded-xl border border-amber-200 p-3 text-center shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-amber-600">Cancelled</div>
+          <div id="pyq-stat-cancelled" class="text-xl font-extrabold text-amber-700 mt-0.5">0</div>
+        </div>
+        <div class="card-surface bg-emerald-950 text-white rounded-xl border border-emerald-800 p-3 text-center shadow-sm">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Accuracy</div>
+          <div id="pyq-stat-accuracy" class="text-xl font-extrabold mt-0.5">0%</div>
+        </div>
+      </div>
+
+      <div class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3 no-print">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-4">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Exam / Year</label>
+            <select id="pyq-filter-exam" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900">
+              <option value="all">All Exams (11 Papers)</option>
+              <option value="Group B Prelims 2020 (4 Sep 2021)">Group B Prelims 2020 (4 Sep 2021)</option>
+              <option value="Group B Prelims 2021 (26 Feb 2022)">Group B Prelims 2021 (26 Feb 2022)</option>
+              <option value="Group B Prelims 2022 (8 Oct 2022)">Group B Prelims 2022 (8 Oct 2022)</option>
+              <option value="Group B & C Combined 2023 (30 Apr 2023)">Group B & C Combined 2023 (30 Apr 2023)</option>
+              <option value="Group B Prelims 2024 (2 Feb 2025)">Group B Prelims 2024 (2 Feb 2025)</option>
+              <option value="Group B Prelims 2025 (4 Jan 2026)">Group B Prelims 2025 (4 Jan 2026)</option>
+              <option value="Group B Prelims 2026 (14 Jun 2026)">Group B Prelims 2026 (14 Jun 2026)</option>
+              <option value="Group C Prelims 2021 (3 Apr 2022)">Group C Prelims 2021 (3 Apr 2022)</option>
+              <option value="Group C Prelims 2022 (5 Nov 2022)">Group C Prelims 2022 (5 Nov 2022)</option>
+              <option value="Group C Prelims 2024 (1 Jun 2025)">Group C Prelims 2024 (1 Jun 2025)</option>
+              <option value="Group C Prelims 2025 (11 Jan 2026)">Group C Prelims 2025 (11 Jan 2026)</option>
+            </select>
+          </div>
+          <div class="md:col-span-4">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Topic</label>
+            <select id="pyq-filter-topic" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900">
+              <option value="all">All Topics</option>
+              <option value="Physiography & Peaks">Physiography &amp; Peaks</option>
+              <option value="Rivers & Dams">Rivers &amp; Dams</option>
+              <option value="Soils, Climate & Forests">Soils, Climate &amp; Forests</option>
+              <option value="Census & Settlements">Census &amp; Settlements</option>
+              <option value="Minerals & Energy">Minerals &amp; Energy</option>
+              <option value="Transport, Industry & Agri">Transport, Industry &amp; Agri</option>
+              <option value="India Geography">India Geography</option>
+            </select>
+          </div>
+          <div class="md:col-span-4">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Search</label>
+            <input id="pyq-search" type="text" placeholder="e.g. Salher, Jayakwadi, Koppen..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <div id="pyq-count-label" class="text-xs font-semibold text-slate-600">Loading...</div>
+          <div class="flex items-center gap-2">
+            <button id="pyq-show-all-btn" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 transition">Reveal Answer</button>
+            <button id="pyq-reset-btn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Reset Test</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-8 space-y-4">
+          <div id="pyq-stage"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+            <button id="pyq-prev-btn" type="button" class="px-4 py-2 text-xs font-bold rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 transition">← Previous</button>
+            <button id="pyq-review-btn" type="button" class="px-4 py-2 text-xs font-bold rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300 transition">Mark for Review</button>
+            <button id="pyq-next-btn" type="button" class="px-4 py-2 text-xs font-bold rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white transition">Next →</button>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-4 lg:sticky lg:top-28">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Question Palette</h3>
+            <span id="pyq-palette-meta" class="text-[11px] font-semibold text-slate-500">0/0</span>
+          </div>
+          <div class="flex flex-wrap gap-2 text-[10px] font-semibold text-slate-600 mb-3">
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-emerald-600 inline-block"></i>Correct</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-rose-600 inline-block"></i>Wrong</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-purple-600 inline-block"></i>Review</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></i>Cancelled</span>
+          </div>
+          <div id="pyq-palette" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5 max-h-96 overflow-y-auto pr-1"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // ============================================================
+      // 1. COMPLETE 36-DISTRICT DATASET & MAPS 1–4 LOGIC
+      // ============================================================
+      const districts36 = [
+        { name: "Palghar", admin: "konkan", regional: "konkan", x: 130, y: 185, labelPos: "left", note: "36th district (2014); borders GJ & UT." },
+        { name: "Thane", admin: "konkan", regional: "konkan", x: 142, y: 215, labelPos: "left", note: "Max population (2011 incl. Palghar)." },
+        { name: "Mumbai Sub.", admin: "konkan", regional: "konkan", x: 138, y: 235, labelPos: "left", note: "Highest literacy (89.6%)." },
+        { name: "Mumbai City", admin: "konkan", regional: "konkan", x: 132, y: 250, labelPos: "left", note: "Smallest district (157 km²)." },
+        { name: "Raigad", admin: "konkan", regional: "konkan", x: 148, y: 282, labelPos: "left", note: "Khopoli hydro (1915); Alibag." },
+        { name: "Ratnagiri", admin: "konkan", regional: "konkan", x: 158, y: 345, labelPos: "left", note: "Largest in Konkan division." },
+        { name: "Sindhudurg", admin: "konkan", regional: "konkan", x: 174, y: 422, labelPos: "left", note: "Borders GA+KA; Amboli & Tarkarli." },
+        { name: "Nandurbar", admin: "nashik", regional: "khandesh", x: 185, y: 140, labelPos: "top", note: "Narmada river; lowest literacy (64.4%); GJ+MP border." },
+        { name: "Dhule", admin: "nashik", regional: "khandesh", x: 242, y: 138, labelPos: "top", note: "Borders GJ+MP; Khandesh region." },
+        { name: "Jalgaon", admin: "nashik", regional: "khandesh", x: 298, y: 142, labelPos: "top", note: "TRAP: Khandesh (Regional) & Nashik (Admin) — NOT Vidarbha!" },
+        { name: "Nashik", admin: "nashik", regional: "western", x: 196, y: 202, labelPos: "right", note: "Admin: Nashik | Regional: Western MH (NOT Khandesh!). Godavari origin." },
+        { name: "Ahilyanagar", admin: "nashik", regional: "western", x: 266, y: 230, labelPos: "right", note: "Largest in MH (17,048 km²); Kalsubai (1646m). Western MH region." },
+        { name: "Pune", admin: "pune", regional: "western", x: 208, y: 295, labelPos: "right", note: "Borders 5 districts (Raigad, Thane, Ahilyanagar, Solapur, Satara)." },
+        { name: "Solapur", admin: "pune", regional: "western", x: 302, y: 342, labelPos: "right", note: "Rain-shadow belt; Maldhok sanctuary." },
+        { name: "Satara", admin: "pune", regional: "western", x: 215, y: 345, labelPos: "right", note: "Krishna origin; Koyna dam; Mhaswad." },
+        { name: "Sangli", admin: "pune", regional: "western", x: 245, y: 388, labelPos: "right", note: "Khillar cattle; Jath plateau." },
+        { name: "Kolhapur", admin: "pune", regional: "western", x: 202, y: 412, labelPos: "right", note: "Panchganga; Chandgad southernmost taluka." },
+        { name: "C. Sambhajinagar", admin: "marathwada", regional: "marathwada", x: 350, y: 222, labelPos: "top", note: "Jayakwadi (Nathsagar) dam." },
+        { name: "Jalna", admin: "marathwada", regional: "marathwada", x: 392, y: 236, labelPos: "top", note: "Created 1 May 1981." },
+        { name: "Beed", admin: "marathwada", regional: "marathwada", x: 352, y: 285, labelPos: "top", note: "Lowest Child Sex Ratio (807 in table; verify 801 in summary)." },
+        { name: "Parbhani", admin: "marathwada", regional: "marathwada", x: 415, y: 268, labelPos: "top", note: "Yeldari dam." },
+        { name: "Hingoli", admin: "marathwada", regional: "marathwada", x: 445, y: 252, labelPos: "top", note: "Smallest in Marathwada; Aundha Nagnath." },
+        { name: "Dharashiv", admin: "marathwada", regional: "marathwada", x: 358, y: 336, labelPos: "bottom", note: "Tuljabhavani Shaktipeeth." },
+        { name: "Latur", admin: "marathwada", regional: "marathwada", x: 405, y: 332, labelPos: "bottom", note: "Deoni cattle; created 1982." },
+        { name: "Nanded", admin: "marathwada", regional: "marathwada", x: 446, y: 308, labelPos: "bottom", note: "Borders KA+TS; Sahasrakund waterfall." },
+        { name: "Buldhana", admin: "amravati", regional: "vidarbha", x: 365, y: 156, labelPos: "top", note: "Gateway of Vidarbha; Lonar Lake (Ramsar)." },
+        { name: "Akola", admin: "amravati", regional: "vidarbha", x: 402, y: 145, labelPos: "top", note: "Paras thermal plant; Narnala." },
+        { name: "Amravati", admin: "amravati", regional: "vidarbha", x: 442, y: 132, labelPos: "top", note: "Longest MP border; Melghat/Gugamal." },
+        { name: "Washim", admin: "amravati", regional: "vidarbha", x: 415, y: 185, labelPos: "bottom", note: "Smallest in Amravati div." },
+        { name: "Yavatmal", admin: "amravati", regional: "vidarbha", x: 478, y: 192, labelPos: "bottom", note: "Largest in Amravati div; limestone." },
+        { name: "Wardha", admin: "nagpur", regional: "vidarbha", x: 535, y: 185, labelPos: "bottom", note: "Bor Tiger Reserve; Gaolao cattle." },
+        { name: "Nagpur", admin: "nagpur", regional: "vidarbha", x: 575, y: 152, labelPos: "top", note: "Pench TR; Koradi & Khaparkheda." },
+        { name: "Bhandara", admin: "nagpur", regional: "vidarbha", x: 618, y: 148, labelPos: "top", note: "Lake district; tank irrigation." },
+        { name: "Gondia", admin: "nagpur", regional: "vidarbha", x: 658, y: 155, labelPos: "top", note: "Navegaon-Nagzira; borders CG+MP." },
+        { name: "Chandrapur", admin: "nagpur", regional: "vidarbha", x: 595, y: 245, labelPos: "bottom", note: "Tadoba-Andhari TR; Gondwana coal." },
+        { name: "Gadchiroli", admin: "nagpur", regional: "vidarbha", x: 658, y: 270, labelPos: "bottom", note: "Lowest density (74); borders TS+CG; Chaprala." }
+      ];
+
+      const groupMeta = {
+        admin: {
+          konkan: { name: "Konkan", count: 7, area: "30,728 km²", color: "#0ea5e9" },
+          nashik: { name: "Nashik", count: 5, area: "57,493 km²", color: "#f59e0b" },
+          pune: { name: "Pune", count: 5, area: "57,275 km²", color: "#10b981" },
+          marathwada: { name: "C. Sambhajinagar", count: 8, area: "64,813 km²", color: "#8b5cf6" },
+          amravati: { name: "Amravati", count: 5, area: "46,027 km²", color: "#ec4899" },
+          nagpur: { name: "Nagpur", count: 6, area: "51,377 km²", color: "#f97316" }
+        },
+        regional: {
+          konkan: { name: "Konkan", count: 7, area: "30,728 km²", color: "#0ea5e9" },
+          khandesh: { name: "Khandesh (3 Only)", count: 3, area: "24,915 km²", color: "#eab308" },
+          western: { name: "Western MH / Desh", count: 7, area: "89,853 km²", color: "#10b981" },
+          marathwada: { name: "Marathwada", count: 8, area: "64,813 km²", color: "#8b5cf6" },
+          vidarbha: { name: "Vidarbha", count: 11, area: "97,404 km²", color: "#f97316" }
+        }
+      };
+
+      const featureFacts = {
+        satpuda: { badge: "Northern Block Mtn", title: "Satpuda Range", body: "Runs through Nandurbar and Amravati in MH. Separates Narmada valley from Tapi valley." },
+        sahyadri: { badge: "440 km in MH", title: "Sahyadri (Western Ghats)", body: "Block mountain from Navapur to Chandgad; water divide between East and West flowing rivers." },
+        satmala: { badge: "Eastward Spur", title: "Satmala–Ajanta Range", body: "Separates Tapi basin from Godavari basin." },
+        harishchandra: { badge: "Eastward Spur", title: "Harishchandra–Balaghat Range", body: "Separates Godavari basin from Bhima basin." },
+        shambhu: { badge: "Eastward Spur", title: "Shambhu Mahadev Range", body: "Separates Bhima basin from Krishna basin." },
+        kalsubai: { badge: "Highest Peak", title: "Kalsubai (1,646 m)", body: "Ahilyanagar district; 'Everest of Maharashtra'." },
+        salher: { badge: "2nd Highest Peak", title: "Salher (1,567 m)", body: "Nashik district; highest fort-peak in MH." },
+        harishchandragad: { badge: "Ahilyanagar", title: "Harishchandragad (1,424 m)", body: "Historic hill fort peak in Ahilyanagar." },
+        mahabaleshwar: { badge: "Satara", title: "Mahabaleshwar (1,438 m)", body: "Origin of Krishna, Koyna, Venna, Savitri & Gayatri." },
+        vairat: { badge: "Amravati / Satpuda", title: "Vairat Peak (1,177 m)", body: "Highest peak of Gawilgad hills in Amravati." },
+        narmada: { badge: "West-Flowing", title: "Narmada (54 km in MH)", body: "Flows through Nandurbar in a rift valley." },
+        tapi: { badge: "Longest West-Flowing", title: "Tapi–Purna (208 km in MH)", body: "Rift valley river; deepest black cotton soil." },
+        "konkan-rivers": { badge: "Parallel Drainage", title: "Konkan Rivers", body: "Vaitarna, Ulhas, Savitri, Vashishti, Shastri, Terekhol." },
+        godavari: { badge: "49.5% of MH", title: "Godavari (668 km in MH)", body: "Origin: Trimbakeshwar; longest river in MH." },
+        pranhita: { badge: "Vidarbha Drainage", title: "Wardha–Wainganga–Pranhita", body: "Confluence at Chaprala; joins Godavari at Sironcha." },
+        bhima: { badge: "Chandrabhaga", title: "Bhima (451 km in MH)", body: "Origin: Bhimashankar; major tributary of Krishna." },
+        krishna: { badge: "East-Flowing", title: "Krishna (282 km in MH)", body: "Origin: Mahabaleshwar; Koyna, Warna, Panchganga." },
+        "dam-gangapur": { badge: "Nashik • Godavari", title: "Gangapur Dam", body: "First earthen dam in India." },
+        "dam-jayakwadi": { badge: "C. Sambhajinagar", title: "Jayakwadi (Nathsagar)", body: "Major earthen reservoir on Godavari at Paithan." },
+        "dam-ujani": { badge: "Solapur • Bhima", title: "Ujani Dam", body: "Built on Bhima river in Solapur." },
+        "dam-koyna": { badge: "Satara • Koyna", title: "Koyna Dam", body: "Largest hydroelectric project in Maharashtra." },
+        "dam-gosikhurd": { badge: "Bhandara • Wainganga", title: "Gosikhurd Dam", body: "Major irrigation project on Wainganga." },
+        laterite: { badge: "Heavy Rain", title: "Laterite (Jambhi) Soil", body: "Konkan leaching belt; rice, cashew, mango." },
+        rainshadow: { badge: "30–60 cm Rain", title: "Rain-Shadow Belt", body: "Leeward east of Sahyadri." },
+        regur: { badge: "Deccan Plateau", title: "Black Cotton (Regur) Soil", body: "Basalt weathering; cotton, jowar, sugarcane." },
+        "vidarbha-soil": { badge: "Eastern Vidarbha", title: "Red Soil & Allapalli", body: "Chandrapur & Gadchiroli teak forests." },
+        "tr-melghat": { badge: "Amravati", title: "Melghat TR / Gugamal NP", body: "Core NP of Melghat Tiger Reserve." },
+        "tr-pench": { badge: "Nagpur", title: "Pench Tiger Reserve", body: "Shared with Madhya Pradesh." },
+        "tr-navegaon": { badge: "Gondia", title: "Navegaon–Nagzira TR", body: "Gondia & Bhandara corridor." },
+        "tr-bor": { badge: "Wardha", title: "Bor Tiger Reserve", body: "Smallest tiger reserve in Maharashtra." },
+        "tr-tadoba": { badge: "Chandrapur", title: "Tadoba–Andhari TR", body: "Oldest and largest tiger reserve in MH." },
+        "tr-sahyadri": { badge: "Western Ghats", title: "Sahyadri TR / Chandoli NP", body: "Spans southern Sahyadri districts." }
+      };
+
+      const pinsLayer = document.getElementById("all-36-pins");
+      function renderPins() {
+        pinsLayer.innerHTML = districts36.map(d => {
+          const dx = d.labelPos === "left" ? -7 : d.labelPos === "right" ? 7 : 0;
+          const dy = d.labelPos === "top" ? -6 : d.labelPos === "bottom" ? 11 : 3;
+          const anchor = d.labelPos === "left" ? "end" : d.labelPos === "right" ? "start" : "middle";
+          return `<g class="district-pin" data-dname="${d.name}">
+            <circle cx="${d.x}" cy="${d.y}" r="3.6" fill="#0f172a" stroke="#ffffff" stroke-width="1.2" />
+            <text x="${d.x + dx}" y="${d.y + dy}" font-size="7.5" font-weight="800" fill="#0f172a" text-anchor="${anchor}" class="map-label">${d.name}</text>
+          </g>`;
+        }).join("");
+        pinsLayer.querySelectorAll(".district-pin").forEach(pin => {
+          pin.addEventListener("click", e => {
+            e.stopPropagation();
+            highlightDistrict(districts36.find(item => item.name === pin.dataset.dname));
+          });
+        });
+      }
+      renderPins();
+
+      // ============================================================
+      // 1B. AUTO-LABELS FOR MAPS 2, 3 & 4 (TOGGLES WITH "LABELS: ON/OFF")
+      // ============================================================
+      const extraMapLabels = {
+        "svg-physio": [
+          { x: 265, y: 103, text: "Satpuda Range", fill: "#78350f", size: 9.5 },
+          { x: 132, y: 315, text: "Sahyadri (440 km)", fill: "#78350f", size: 9, rotate: "rotate(-78 132 315)" },
+          { x: 295, y: 184, text: "Satmala–Ajanta", fill: "#92400e", size: 8.5 },
+          { x: 288, y: 263, text: "Harishchandra–Balaghat", fill: "#92400e", size: 8.5 },
+          { x: 270, y: 336, text: "Shambhu Mahadev", fill: "#92400e", size: 8.5 }
+        ],
+        "svg-rivers": [
+          { x: 185, y: 95, text: "Narmada", fill: "#be123c", size: 8.5 },
+          { x: 295, y: 134, text: "Tapi–Purna", fill: "#b91c1c", size: 9 },
+          { x: 112, y: 205, text: "Konkan Rivers", fill: "#0f766e", size: 8, rotate: "rotate(-78 112 205)" },
+          { x: 430, y: 296, text: "Godavari", fill: "#1d4ed8", size: 10 },
+          { x: 585, y: 215, text: "Wardha–Wainganga–Pranhita", fill: "#0369a1", size: 8 },
+          { x: 278, y: 318, text: "Bhima", fill: "#2563eb", size: 8.5 },
+          { x: 245, y: 405, text: "Krishna", fill: "#1e3a8a", size: 8.5 },
+          { x: 204, y: 204, text: "Gangapur", fill: "#0f172a", size: 7.5, anchor: "start" },
+          { x: 341, y: 240, text: "Jayakwadi", fill: "#0f172a", size: 7.5, anchor: "start" },
+          { x: 307, y: 329, text: "Ujani", fill: "#0f172a", size: 7.5, anchor: "start" },
+          { x: 207, y: 360, text: "Koyna", fill: "#0f172a", size: 7.5, anchor: "start" },
+          { x: 635, y: 184, text: "Gosikhurd", fill: "#0f172a", size: 7.5, anchor: "start" }
+        ],
+        "svg-climate": [
+          { x: 122, y: 315, text: "Laterite Soil", fill: "#7f1d1d", size: 8.5, rotate: "rotate(-78 122 315)" },
+          { x: 258, y: 315, text: "Rain-Shadow (30–60 cm)", fill: "#713f12", size: 8.5 },
+          { x: 390, y: 225, text: "Black Cotton / Regur", fill: "#f8fafc", size: 10 },
+          { x: 615, y: 205, text: "Red Soil / Allapalli", fill: "#fff7ed", size: 9 },
+          { x: 432, y: 112, text: "Melghat TR", fill: "#14532d", size: 8 },
+          { x: 578, y: 128, text: "Pench TR", fill: "#14532d", size: 8 },
+          { x: 655, y: 150, text: "Navegaon–Nagzira", fill: "#14532d", size: 7.5 },
+          { x: 535, y: 171, text: "Bor TR", fill: "#14532d", size: 7.5 },
+          { x: 605, y: 260, text: "Tadoba TR", fill: "#14532d", size: 8 },
+          { x: 206, y: 382, text: "Sahyadri TR", fill: "#14532d", size: 8, anchor: "start" }
+        ]
+      };
+
+      Object.entries(extraMapLabels).forEach(([svgId, items]) => {
+        const svg = document.getElementById(svgId);
+        if (!svg) return;
+        const ns = "http://www.w3.org/2000/svg";
+        const g = document.createElementNS(ns, "g");
+        g.setAttribute("class", "map-label");
+        g.setAttribute("pointer-events", "none");
+
+        items.forEach(item => {
+          const t = document.createElementNS(ns, "text");
+          t.setAttribute("x", item.x);
+          t.setAttribute("y", item.y);
+          t.setAttribute("fill", item.fill);
+          t.setAttribute("font-size", item.size || 8);
+          t.setAttribute("font-weight", "800");
+          t.setAttribute("text-anchor", item.anchor || "middle");
+          if (item.rotate) t.setAttribute("transform", item.rotate);
+          t.textContent = item.text;
+          g.appendChild(t);
+        });
+
+        svg.appendChild(g);
+      });
+
+      let currentMode = "admin";
+      const modeAdminBtn = document.getElementById("mode-admin-btn");
+      const modeRegionalBtn = document.getElementById("mode-regional-btn");
+      const pillsContainer = document.getElementById("region-pills");
+      const legendContainer = document.getElementById("map-legend");
+      const highlightGroup = document.getElementById("district-highlight-group");
+      const highlightRing = document.getElementById("district-highlight-ring");
+      const pulseRing = document.getElementById("district-pulse");
+      const infoAdmin = document.getElementById("info-panel-admin");
+
+      function updateZoneLabels() {
+        const g = document.getElementById("svg-zone-labels");
+        g.innerHTML = currentMode === "admin"
+          ? `<text x="142" y="315" font-size="9" transform="rotate(-78 142 315)" fill="#fff">KONKAN (7)</text><text x="238" y="188" font-size="9.5">NASHIK DIV (5)</text><text x="242" y="355" font-size="9.5" fill="#fff">PUNE DIV (5)</text><text x="388" y="295" font-size="9.5" fill="#fff">C. SAMBHAJINAGAR (8)</text><text x="438" y="168" font-size="9.5" fill="#fff">AMRAVATI (5)</text><text x="605" y="205" font-size="9.5" fill="#fff">NAGPUR (6)</text>`
+          : `<text x="142" y="315" font-size="9" transform="rotate(-78 142 315)" fill="#fff">KONKAN (7)</text><text x="242" y="122" font-size="9">KHANDESH (3 ONLY)</text><text x="238" y="268" font-size="9.5" fill="#fff">WESTERN MH (7)</text><text x="388" y="295" font-size="9.5" fill="#fff">MARATHWADA (8)</text><text x="530" y="205" font-size="10.5" fill="#fff">VIDARBHA (11)</text>`;
+      }
+
+      function applyMode(mode) {
+        currentMode = mode;
+        highlightGroup.classList.add("hidden");
+        modeAdminBtn.className = mode === "admin" ? "px-3 py-1 rounded-md text-[11px] font-bold bg-emerald-900 text-white transition" : "px-3 py-1 rounded-md text-[11px] font-semibold text-slate-700 hover:bg-slate-200 transition";
+        modeRegionalBtn.className = mode === "regional" ? "px-3 py-1 rounded-md text-[11px] font-bold bg-emerald-900 text-white transition" : "px-3 py-1 rounded-md text-[11px] font-semibold text-slate-700 hover:bg-slate-200 transition";
+        document.querySelectorAll(".zone-path").forEach(p => {
+          const k = mode === "admin" ? p.dataset.admin : p.dataset.regional;
+          p.setAttribute("fill", groupMeta[mode][k].color);
+          p.classList.remove("active", "dimmed");
+        });
+        const entries = Object.entries(groupMeta[mode]);
+        pillsContainer.innerHTML = entries.map(([k, v]) => `<button type="button" class="region-pill px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition flex items-center gap-1.5" data-key="${k}"><span class="w-2.5 h-2.5 rounded-full" style="background:${v.color}"></span>${v.name} (${v.count})</button>`).join("");
+        pillsContainer.querySelectorAll(".region-pill").forEach(btn => btn.addEventListener("click", () => selectGroup(btn.dataset.key)));
+        legendContainer.innerHTML = entries.map(([, v]) => `<span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded inline-block" style="background:${v.color}"></i>${v.name} (${v.count})</span>`).join("");
+        updateZoneLabels();
+      }
+
+      function selectGroup(key) {
+        const meta = groupMeta[currentMode][key];
+        if (!meta) return;
+        document.querySelectorAll(".zone-path").forEach(p => {
+          const pk = currentMode === "admin" ? p.dataset.admin : p.dataset.regional;
+          p.classList.toggle("active", pk === key);
+          p.classList.toggle("dimmed", pk !== key);
+        });
+        const list = districts36.filter(d => (currentMode === "admin" ? d.admin : d.regional) === key);
+        infoAdmin.innerHTML = `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full text-white" style="background:${meta.color}">${meta.area}</span><h3 class="text-base font-extrabold text-slate-900 mt-2">${meta.name} (${list.length})</h3><div class="flex flex-wrap gap-1.5 mt-2">${list.map(d => `<button type="button" class="d-chip px-2 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-800 border border-slate-200 transition" data-dname="${d.name}">${d.name}</button>`).join("")}</div>`;
+        infoAdmin.querySelectorAll(".d-chip").forEach(chip => chip.addEventListener("click", () => highlightDistrict(districts36.find(item => item.name === chip.dataset.dname))));
+      }
+
+      function highlightDistrict(d) {
+        if (!d) return;
+        highlightRing.setAttribute("cx", d.x); highlightRing.setAttribute("cy", d.y);
+        pulseRing.setAttribute("cx", d.x); pulseRing.setAttribute("cy", d.y);
+        highlightGroup.classList.remove("hidden");
+        infoAdmin.innerHTML = `<span class="text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">District Spotlight</span><h3 class="text-base font-extrabold text-slate-900 mt-2">${d.name}</h3><div class="mt-2 grid grid-cols-2 gap-2 text-[11px]"><div class="p-2 rounded-lg bg-slate-100"><strong>Admin:</strong><br>${groupMeta.admin[d.admin].name}</div><div class="p-2 rounded-lg bg-emerald-50"><strong>Regional:</strong><br>${groupMeta.regional[d.regional].name}</div></div><p class="text-xs text-slate-700 mt-2.5">${d.note}</p>`;
+      }
+
+      modeAdminBtn.addEventListener("click", () => applyMode("admin"));
+      modeRegionalBtn.addEventListener("click", () => applyMode("regional"));
+      document.querySelectorAll(".zone-path").forEach(p => p.addEventListener("click", () => selectGroup(currentMode === "admin" ? p.dataset.admin : p.dataset.regional)));
+      document.getElementById("reset-map-btn").addEventListener("click", () => {
+        document.getElementById("district-search").value = "";
+        document.getElementById("district-search-results").classList.add("hidden");
+        applyMode(currentMode);
+      });
+
+      const searchInput = document.getElementById("district-search");
+      const searchResults = document.getElementById("district-search-results");
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) { searchResults.classList.add("hidden"); return; }
+        const matches = districts36.filter(d => d.name.toLowerCase().includes(q));
+        searchResults.innerHTML = matches.length
+          ? matches.map(d => `<button type="button" class="w-full text-left px-3 py-2 text-xs hover:bg-emerald-50 flex justify-between border-b border-slate-100" data-dname="${d.name}"><span class="font-bold text-slate-900">${d.name}</span><span class="text-[10px] text-slate-500">${groupMeta.regional[d.regional].name}</span></button>`).join("")
+          : `<div class="px-3 py-2 text-xs text-slate-500">No district found</div>`;
+        searchResults.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+          const found = districts36.find(item => item.name === b.dataset.dname);
+          searchInput.value = found.name; searchResults.classList.add("hidden"); highlightDistrict(found);
+        }));
+        searchResults.classList.remove("hidden");
+      });
+
+      applyMode("admin");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.tab;
+          document.querySelectorAll(".tab-panel").forEach(panel => panel.classList.toggle("hidden", panel.id !== targetId));
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            const isActive = b === btn;
+            b.className = isActive
+              ? "tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-emerald-950 shadow-sm"
+              : b.dataset.tab === "tab-pyq"
+                ? "tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-amber-200 hover:bg-emerald-800/60 border border-amber-400/30"
+                : "tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-emerald-100 hover:bg-emerald-800/60";
+          });
+        });
+      });
+
+      document.querySelectorAll("#svg-physio .map-feature, #svg-rivers .map-feature, #svg-climate .map-feature").forEach(el => {
+        el.addEventListener("click", () => {
+          const data = featureFacts[el.dataset.info];
+          if (!data) return;
+          const svg = el.closest("svg");
+          svg.querySelectorAll(".map-feature").forEach(f => f.classList.remove("active"));
+          el.classList.add("active");
+          const panelId = svg.id === "svg-physio" ? "info-panel-physio" : svg.id === "svg-rivers" ? "info-panel-rivers" : "info-panel-climate";
+          document.getElementById(panelId).innerHTML = `<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${data.badge}</span><h3 class="text-base font-extrabold text-slate-900 mt-2">${data.title}</h3><p class="text-xs text-slate-700 mt-1.5 leading-relaxed">${data.body}</p>`;
+        });
+      });
+
+      let labelsOn = true;
+      document.getElementById("toggle-labels-btn").addEventListener("click", function () {
+        labelsOn = !labelsOn;
+        document.querySelectorAll(".svg-map-container").forEach(c => c.classList.toggle("labels-hidden", !labelsOn));
+        this.innerHTML = `<span class="w-2 h-2 rounded-full ${labelsOn ? "bg-emerald-300" : "bg-slate-400"}"></span> Labels: ${labelsOn ? "ON" : "OFF"}`;
+      });
+
+      document.getElementById("toggle-theme-btn").addEventListener("click", function () {
+        const isDark = document.body.classList.toggle("dark-mode");
+        document.body.classList.toggle("bg-slate-950", isDark);
+        document.body.classList.toggle("bg-slate-50", !isDark);
+        this.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+      });
+
+      document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+      // ============================================================
+      // 2. MODULE QUIZZES (TABS 1–6)
+      // ============================================================
+      const moduleQuizzes = {
+        "quiz-tab-admin": {
+          title: "Module 1 Quiz: Divisions & 36 Districts",
+          questions: [
+            { q: "Administrative divisions in MH during 1960 and 2020 were ___ and ___.", opts: ["4 and 8", "4 and 6", "5 and 7", "5 and 8"], ans: 2, exp: "4 in 1960 → 6 later." },
+            { q: "How many districts share a border with Karnataka?", opts: ["5", "6", "7", "8"], ans: 3, exp: "7 districts." },
+            { q: "Which districts form Khandesh regionally?", opts: ["Nashik, Dhule, Jalgaon", "Nandurbar, Dhule, Jalgaon", "Jalgaon, Buldhana, Akola", "Nandurbar, Nashik, Ahilyanagar"], ans: 2, exp: "Nandurbar, Dhule, Jalgaon." }
+          ]
+        },
+        "quiz-tab-physio": {
+          title: "Module 2 Quiz: Peaks & Ghats",
+          questions: [
+            { q: "Second tallest peak in Maharashtra?", opts: ["Kalsubai", "Torna", "Salher", "Ghodav"], ans: 3, exp: "Salher (1567 m)." },
+            { q: "North-to-South ghat sequence:", opts: ["Thal, Kumbharli, Amba, Amboli", "Amboli, Amba, Kumbharli, Thal", "Thal, Kumbharli, Amboli, Amba", "Thal, Amba, Amboli, Kumbharli"], ans: 1, exp: "Thal → Kumbharli → Amba → Amboli." }
+          ]
+        },
+        "quiz-tab-rivers": {
+          title: "Module 3 Quiz: Rivers & Dams",
+          questions: [
+            { q: "Wilson Dam & Arthur Lake belong to:", opts: ["Upper Wardha", "Lower Wardha", "Ujjani", "Bhandardara"], ans: 4, exp: "Bhandardara on Pravara." },
+            { q: "Ukai project is on which river?", opts: ["Sabarmati", "Tapti", "Mahi", "Narmada"], ans: 2, exp: "Tapi/Tapti." }
+          ]
+        },
+        "quiz-tab-climate": {
+          title: "Module 4 Quiz: Soils & Parks",
+          questions: [
+            { q: "Melghat core National Park:", opts: ["Gugamal", "Sanjay Gandhi", "Chandoli", "Pench"], ans: 1, exp: "Gugamal NP." },
+            { q: "Saline/alkaline soil in MH:", opts: ["Desert", "Chopan", "Marshy", "Chestnut"], ans: 2, exp: "Chopan soil." }
+          ]
+        },
+        "quiz-tab-notes": {
+          title: "Module 5 Quiz: Census 2011",
+          questions: [
+            { q: "Gadchiroli density (2011):", opts: ["163", "193", "74", "93"], ans: 3, exp: "74 /km²." },
+            { q: "Negative growth (2001–11) districts:", opts: ["Mumbai Sub, Sindhudurg, Ratnagiri", "Mumbai City, Sindhudurg, Ratnagiri", "Mumbai Sub, Sindhudurg, Palghar", "Mumbai City, Sindhudurg, Palghar"], ans: 2, exp: "Mumbai City, Sindhudurg, Ratnagiri." }
+          ]
+        },
+        "quiz-tab-economy": {
+          title: "Module 6 Quiz: Energy & Transport",
+          questions: [
+            { q: "First hydroelectric station in MH:", opts: ["Veer", "Radhanagari", "Koyna", "Khopoli"], ans: 4, exp: "Khopoli (1915)." },
+            { q: "EV Policy 2025 highway charger spacing:", opts: ["25 km", "40 km", "50 km", "100 km"], ans: 1, exp: "Every 25 km." }
+          ]
+        }
+      };
+
+      Object.entries(moduleQuizzes).forEach(([containerId, quiz]) => {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        let score = 0, attempted = 0;
+        container.innerHTML = `<div class="card-surface bg-white rounded-2xl border border-emerald-200 shadow-sm p-5"><div class="flex items-center justify-between mb-3"><h3 class="text-sm font-extrabold text-slate-900">${quiz.title}</h3><span id="${containerId}-score" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-950 text-white">Score: 0 / ${quiz.questions.length}</span></div><div class="space-y-3">${quiz.questions.map((item, qi) => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200" data-qbox="${containerId}-${qi}"><p class="text-xs font-bold text-slate-900 mb-2">Q${qi + 1}. ${item.q}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${item.opts.map((opt, oi) => `<button type="button" class="quiz-opt text-left px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white" data-qi="${qi}" data-oi="${oi + 1}">(${oi + 1}) ${opt}</button>`).join("")}</div><div class="quiz-feedback hidden mt-2 text-[11px] font-medium p-2 rounded-lg"></div></div>`).join("")}</div></div>`;
+        container.querySelectorAll(".quiz-opt").forEach(btn => btn.addEventListener("click", () => {
+          const qi = Number(btn.dataset.qi), chosen = Number(btn.dataset.oi), qItem = quiz.questions[qi];
+          const box = container.querySelector(`[data-qbox="${containerId}-${qi}"]`);
+          if (box.dataset.answered) return;
+          box.dataset.answered = "1"; attempted++;
+          const ok = chosen === qItem.ans; if (ok) score++;
+          box.querySelectorAll(".quiz-opt").forEach(b => {
+            b.disabled = true; const n = Number(b.dataset.oi);
+            if (n === qItem.ans) b.className = "quiz-opt text-left px-3 py-2 text-xs rounded-lg border-2 border-emerald-600 bg-emerald-100 text-emerald-950 font-bold";
+            else if (n === chosen && !ok) b.className = "quiz-opt text-left px-3 py-2 text-xs rounded-lg border-2 border-rose-500 bg-rose-100 text-rose-950 font-bold";
+            else b.classList.add("opacity-60");
+          });
+          const fb = box.querySelector(".quiz-feedback");
+          fb.classList.remove("hidden");
+          fb.className = `quiz-feedback mt-2 text-[11px] font-medium p-2 rounded-lg ${ok ? "bg-emerald-50 text-emerald-900" : "bg-rose-50 text-rose-900"}`;
+          fb.textContent = `${ok ? "✅ Correct!" : "❌ Answer: (" + qItem.ans + ")"} — ${qItem.exp}`;
+          document.getElementById(`${containerId}-score`).textContent = `Score: ${score} / ${quiz.questions.length} (Attempted: ${attempted})`;
+        }));
+      });
+
+      // ============================================================
+      // 3. COMPLETE PYQ BANK (2020–2026) FROM PDF
+      // ============================================================
+      const pyqData = [
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q16", topic: "India Geography", q: "As per the 'Indus Water Treaty 1960' between India and Pakistan, on which rivers water does India have absolute claim?", opts: ["Indus, Chenab and Jhelum", "Ravi, Beas and Sutlej", "Jhelum, Sutlej and Chenab", "Chenab, Beas and Jhelum"], ans: 2 },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q17", topic: "Minerals & Energy", q: "Which of the following is the best quality iron ore?", opts: ["Hematite", "Limonite", "Magnetite", "None of the above"], ans: "cancelled" },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q18", topic: "India Geography", q: "Correctly arrange the following passes in India from west to east:", opts: ["Mana, Shipkila, Niti, Zojila", "Zojila, Shipkila, Mana, Niti", "Shipkila, Niti, Mana, Zojila", "Niti, Mana, Zojila, Shipkila"], ans: 2 },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q19", topic: "Soils, Climate & Forests", q: "Saline and Alkaline soils are also known by another name.", opts: ["Desert soil", "Chopan soil", "Wet and Marshy soils", "Chestnut or grey brown soil"], ans: 2 },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q20", topic: "Soils, Climate & Forests", q: "Which States are associated with Pench Tiger Reserve?", opts: ["Maharashtra - Chhattisgarh", "Maharashtra - Madhya Pradesh", "Madhya Pradesh - Chhattisgarh", "Maharashtra - Karnataka"], ans: 2 },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q21", topic: "Census & Settlements", q: "As per 2001 Census, which State has the highest population of Scheduled Tribes in India?", opts: ["Odisha", "Maharashtra", "Rajasthan", "Madhya Pradesh"], ans: 4 },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q22", topic: "Census & Settlements", q: "As per 2011 Census, first five districts by population density in Maharashtra:", opts: ["Mumbai Sub, Thane, Mumbai City, Kolhapur, Pune", "Mumbai City, Mumbai Sub, Pune, Kolhapur, Thane", "Mumbai Sub, Mumbai City, Thane, Pune, Kolhapur", "Thane, Mumbai City, Kolhapur, Pune, Mumbai Sub"], ans: 3 },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q23", topic: "Census & Settlements", q: "Difference in sex ratio of Maharashtra as per Census 2001 and 2011?", opts: ["09", "90", "19", "29"], ans: "cancelled" },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q24", topic: "Soils, Climate & Forests", q: "Observe: a. Maval not in rain shadow. b. Maval known for climate. c. Kasheli connects Poladpur & Mahabaleshwar.", opts: ["Only a", "Only b", "a and b", "b and c"], ans: 2 },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q25", topic: "Physiography & Peaks", q: "In which district of Maharashtra are the Darekasa Hills located?", opts: ["Nagpur", "Chandrapur", "Gondia", "Gadchiroli"], ans: 3 },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q26", topic: "Census & Settlements", q: "Population density of Gadchiroli district (Census 2011)?", opts: ["163 sq.km", "193 sq.km", "74 sq.km", "93 sq.km"], ans: 3 },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q27", topic: "Physiography & Peaks", q: "Verul caves, Chambhar caves, Chikhaldara, Gautala NP statements.", opts: ["Only a", "Only b and c", "Only a and d", "All"], ans: "cancelled" },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q28", topic: "Minerals & Energy", q: "Match Thermal Power House & District: a. Chola, b. Turbhe, c. Fekari, d. Paras.", opts: ["III, I, IV, II", "I, II, III, IV", "III, I, II, IV", "IV, I, III, II"], ans: 3 },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q29", topic: "Physiography & Peaks", q: "Ghats in Maharashtra from North to South:", opts: ["Thal, Kumbharli, Amba, Amboli", "Amboli, Amba, Kumbharli, Thal", "Thal, Kumbharli, Amboli, Amba", "Thal, Amba, Amboli, Kumbharli"], ans: 1 },
+        { exam: "Group B Prelims 2020 (4 Sep 2021)", qno: "Q30", topic: "Rivers & Dams", q: "Tapi Purna basin rivers North to South:", opts: ["Girna, Bori, Panzara, Burai, Gomati", "Gomati, Burai, Panzara, Bori, Girna", "Gomati, Burai, Girna, Bori, Panzara", "Gomati, Panzara, Girna, Burai, Bori"], ans: 2 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q26", topic: "Transport, Industry & Agri", q: "Longest National Highway in India:", opts: ["NH 44", "NH 01", "NH 48", "NH 06"], ans: 1 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q27", topic: "Transport, Industry & Agri", q: "Match Industrial Areas: a. Nashik, b. Kolhapur, c. Nagpur, d. Aurangabad.", opts: ["IV, III, II, I", "III, I, II, IV", "III, I, IV, II", "III, IV, I, II"], ans: 4 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q28", topic: "Transport, Industry & Agri", q: "Salient features of Aurangabad Industrial City (AURIC).", opts: ["Only a", "Only a and b", "Only a, b and c", "Only a, b and d"], ans: 4 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q29", topic: "Census & Settlements", q: "India's population growth 1981–2011 transition stage:", opts: ["High growth with declining trend", "Rapid growth", "Steady growth", "Stagnant growth"], ans: 1 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q30", topic: "Transport, Industry & Agri", q: "Second rank in NH length (Basic Road Statistics 2017):", opts: ["Maharashtra", "Rajasthan", "Madhya Pradesh", "Uttar Pradesh"], ans: 4 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q31", topic: "India Geography", q: "High intensity earthquake zone in India:", opts: ["Peninsula", "Himalayan Belt (Kashmir–Assam)", "Central Zone", "Ganga Plain"], ans: 2 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q32", topic: "Census & Settlements", q: "False statement(s) on urbanization in Maharashtra (2011).", opts: ["Only a and b", "Only c", "Only a and c", "Only d"], ans: "cancelled" },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q33", topic: "Rivers & Dams", q: "Match Irrigation Schemes: a. Satara, b. Nashik, c. Nanded, d. Yavatmal.", opts: ["II, III, IV, I", "III, I, II, IV", "III, IV, I, II", "IV, II, III, I"], ans: 2 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q34", topic: "Minerals & Energy", q: "State producing natural gas and mineral oil in India:", opts: ["Kerala", "Himachal Pradesh", "Goa", "Assam"], ans: 4 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q35", topic: "Rivers & Dams", q: "Ascending order of Godavari tributaries by length.", opts: ["Pranhita, Pravara, Wardha, Manjra", "Manjra, Wardha, Pravara, Pranhita", "Pranhita, Wardha, Pravara, Manjra", "Manjra, Pravara, Wardha, Pranhita"], ans: "cancelled" },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q36", topic: "Soils, Climate & Forests", q: "First scientific soil classification of Maharashtra (1938):", opts: ["Dr. D. Smith", "Dr. Kellogg & Dr. Thorp", "Dr. Dokuchaev", "Dr. Basu & Dr. Shirur"], ans: 4 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q37", topic: "Physiography & Peaks", q: "Creeks in Central Konkan:", opts: ["Deogarh, Achara, Karli", "Rajapuri, Bankot, Kelshi", "Dharamtar, Kalawal, Terekhol", "Dahanu, Vasai, Datiware"], ans: 2 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q38", topic: "India Geography", q: "Laccadive and Minicoy islands are separated by:", opts: ["Eight Degree Channel", "Nine Degree Channel", "Ten Degree Channel", "Zero Degree Channel"], ans: 2 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q39", topic: "Soils, Climate & Forests", q: "Trewartha climate of Western Coastal Plain & Tripura:", opts: ["Humid Mountain", "Tropical Arid", "Tropical Monsoon", "Humid Sub-tropical"], ans: 3 },
+        { exam: "Group B Prelims 2021 (26 Feb 2022)", qno: "Q40", topic: "Soils, Climate & Forests", q: "Proportion of rain in Maharashtra from monsoon:", opts: ["58%", "65%", "85%", "95%"], ans: 3 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q41", topic: "Census & Settlements", q: "1911–1921 negative growth in Maharashtra due to:", opts: ["Low birth rate", "High death due to epidemic", "Floods", "Lack of industrialisation"], ans: 2 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q42", topic: "Transport, Industry & Agri", q: "Maharashtra State Agricultural Marketing Board established in:", opts: ["1986", "1987", "1988", "1983"], ans: "cancelled" },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q43", topic: "Transport, Industry & Agri", q: "'Golden Fiber' crop in India:", opts: ["Jute", "Wool", "Cotton", "Silk"], ans: 1 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q44", topic: "Physiography & Peaks", q: "North-South mountain range of western Maharashtra:", opts: ["Satpura", "Shambhu Mahadev", "Satmala", "Sahyadri"], ans: 4 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q45", topic: "Transport, Industry & Agri", q: "Commercialisation of agriculture statements.", opts: ["Both true", "Both false", "a false, b true", "a true, b false"], ans: 2 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q46", topic: "Minerals & Energy", q: "Iron ore reserves in Maharashtra:", opts: ["Wardha", "Nashik", "Buldhana", "Sindhudurg"], ans: 4 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q47", topic: "Transport, Industry & Agri", q: "Social problem in MH agriculture:", opts: ["Weather", "Research", "Capital", "Fragmentation of farmland"], ans: 4 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q48", topic: "Transport, Industry & Agri", q: "Tourism share in India's domestic income (2019):", opts: ["9.0%", "8.4%", "7.3%", "9.34%"], ans: 4 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q49", topic: "Transport, Industry & Agri", q: "West coast port of India:", opts: ["Chennai", "Haldia", "Kandla", "Kolkata"], ans: 3 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q50", topic: "Soils, Climate & Forests", q: "Highest May average temperature in MH:", opts: ["Coastal", "Western MH", "Marathwada", "Eastern Vidarbha"], ans: 4 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q51", topic: "Minerals & Energy", q: "Bhilai Steel Plant is in:", opts: ["West Bengal", "Odisha", "Chhattisgarh", "Madhya Pradesh"], ans: 3 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q52", topic: "Transport, Industry & Agri", q: "Blue Revolution Mission declared by MH:", opts: ["2017", "2018", "2019", "2020"], ans: 1 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q53", topic: "Census & Settlements", q: "Rural population decreasing due to:", opts: ["(b) and (c)", "only (b)", "(a) and (d)", "only (d)"], ans: 1 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q54", topic: "Soils, Climate & Forests", q: "Predominant physiographic influence on MH climate:", opts: ["Deccan plateau", "Sahyadri & Satpuda", "Coastal plains", "Mudkhed hills"], ans: 2 },
+        { exam: "Group B Prelims 2022 (8 Oct 2022)", qno: "Q55", topic: "Rivers & Dams", q: "Ukai project is on which river?", opts: ["Sabarmati", "Tapti", "Mahi", "Narmada"], ans: 2 },
+        { exam: "Group B & C Combined 2023 (30 Apr 2023)", qno: "Q11", topic: "Transport, Industry & Agri", q: "White revolution started in India from:", opts: ["1971", "1972", "1973", "1974"], ans: 1 },
+        { exam: "Group B & C Combined 2023 (30 Apr 2023)", qno: "Q12", topic: "Physiography & Peaks", q: "Rural house rock on Deccan Plateau:", opts: ["Laterite", "Marble", "Granite", "Basalt"], ans: 4 },
+        { exam: "Group B & C Combined 2023 (30 Apr 2023)", qno: "Q13", topic: "Census & Settlements", q: "Match State & Density (2011): Haryana, HP, Jharkhand, Bihar.", opts: ["ii, i, iii, iv", "iii, i, ii, iv", "iii, ii, iv, i", "i, iii, ii, iv"], ans: 2 },
+        { exam: "Group B & C Combined 2023 (30 Apr 2023)", qno: "Q14", topic: "Physiography & Peaks", q: "Match Peak & Height: Mangi-Tungi, Trimbakeshwar, Saptashringi, Salher.", opts: ["iv, iii, ii, i", "iii, ii, i, iv", "ii, i, iii, iv", "i, ii, iii, iv"], ans: 1 },
+        { exam: "Group B & C Combined 2023 (30 Apr 2023)", qno: "Q15", topic: "Transport, Industry & Agri", q: "Ro-Ro transportation started first on:", opts: ["NE border", "Southern railway", "Konkan railway", "Eastern railway"], ans: 3 },
+        { exam: "Group B & C Combined 2023 (30 Apr 2023)", qno: "Q16", topic: "India Geography", q: "Match State & Tourist Centre: J&K, HP, Punjab, Haryana.", opts: ["iv, iii, ii, i", "iii, iv, i, ii", "iii, iv, ii, i", "iv, iii, i, ii"], ans: 2 },
+        { exam: "Group B & C Combined 2023 (30 Apr 2023)", qno: "Q17", topic: "Soils, Climate & Forests", q: "Champion & Seth forest types in MH:", opts: ["6", "5", "4", "3"], ans: 1 },
+        { exam: "Group B & C Combined 2023 (30 Apr 2023)", qno: "Q18", topic: "India Geography", q: "Cleanest city (2019–2021):", opts: ["Indore", "Pune", "Mumbai", "Surat"], ans: 1 },
+        { exam: "Group B & C Combined 2023 (30 Apr 2023)", qno: "Q19", topic: "Minerals & Energy", q: "Match Thermal Power Station & District.", opts: ["i, ii, iii, iv", "iv, ii, iii, i", "ii, iv, iii, i", "ii, iv, i, iii"], ans: "cancelled" },
+        { exam: "Group B & C Combined 2023 (30 Apr 2023)", qno: "Q20", topic: "India Geography", q: "Rayalaseema Plateau relative to Karnataka Plateau:", opts: ["North", "West", "South", "East"], ans: 4 },
+        { exam: "Group B Prelims 2024 (2 Feb 2025)", qno: "Q11", topic: "Physiography & Peaks", q: "Match Ghats & Roads: Phonda, Malshej, Hanumante, Thal.", opts: ["II, III, IV, I", "IV, III, II, I", "III, II, IV, I", "IV, III, II, I"], ans: 4 },
+        { exam: "Group B Prelims 2024 (2 Feb 2025)", qno: "Q12", topic: "Physiography & Peaks", q: "Shambhu Mahadev lies between:", opts: ["Tapi–Godavari", "Godavari–Bhima", "Bhima–Krishna", "Koyna–Krishna"], ans: 3 },
+        { exam: "Group B Prelims 2024 (2 Feb 2025)", qno: "Q13", topic: "Minerals & Energy", q: "Rocks & minerals statements.", opts: ["a and c", "a, b and c", "a and b", "only b"], ans: 3 },
+        { exam: "Group B Prelims 2024 (2 Feb 2025)", qno: "Q14", topic: "Rivers & Dams", q: "River basin statements.", opts: ["only a and b", "only b", "c and d", "a, b and c"], ans: 1 },
+        { exam: "Group B Prelims 2024 (2 Feb 2025)", qno: "Q15", topic: "Physiography & Peaks", q: "Administrative divisions in 1960 and 2020:", opts: ["4 and 8", "4 and 6", "5 and 7", "5 and 8"], ans: 2 },
+        { exam: "Group B Prelims 2024 (2 Feb 2025)", qno: "Q16", topic: "Soils, Climate & Forests", q: "Match Soil & Region.", opts: ["iii, ii, iv, i", "iii, i, ii, iv", "ii, iv, i, iii", "i, ii, iv, iii"], ans: 2 },
+        { exam: "Group B Prelims 2024 (2 Feb 2025)", qno: "Q17", topic: "India Geography", q: "Punjab Himalayas lie between:", opts: ["Indus–Sutlej", "Sutlej–Ganga", "Chenab–Yamuna", "Kali–Tista"], ans: 1 },
+        { exam: "Group B Prelims 2024 (2 Feb 2025)", qno: "Q18", topic: "Soils, Climate & Forests", q: "Hot dry dusty winds in NW India:", opts: ["Norwester", "Loo winds", "Kalbaisakhi", "Tea winds"], ans: 2 },
+        { exam: "Group B Prelims 2024 (2 Feb 2025)", qno: "Q19", topic: "Soils, Climate & Forests", q: "Dry farming rainfall (Swaminathan 1970):", opts: ["100–120 cm", "a and b", ">200 cm", "40–100 cm"], ans: 4 },
+        { exam: "Group B Prelims 2024 (2 Feb 2025)", qno: "Q20", topic: "Census & Settlements", q: "Urban settlement criteria (Census).", opts: ["a, b and c", "b, c and d", "a, b and d", "All"], ans: 3 },
+        { exam: "Group B Prelims 2025 (4 Jan 2026)", qno: "Q11", topic: "Physiography & Peaks", q: "Mountain ranges & river divides.", opts: ["Only (a)", "(a) and (b)", "(a), (b) and (c)", "All"], ans: 4 },
+        { exam: "Group B Prelims 2025 (4 Jan 2026)", qno: "Q12", topic: "Census & Settlements", q: "Three districts with negative growth (2011):", opts: ["Mumbai Sub, Sindhudurg, Ratnagiri", "Mumbai City, Sindhudurg, Ratnagiri", "Mumbai Sub, Sindhudurg, Palghar", "Mumbai City, Sindhudurg, Palghar"], ans: 2 },
+        { exam: "Group B Prelims 2025 (4 Jan 2026)", qno: "Q13", topic: "Minerals & Energy", q: "More iron ore deposits (2014):", opts: ["Bhandara", "Sindhudurg", "Gadchiroli", "Chandrapur"], ans: 3 },
+        { exam: "Group B Prelims 2025 (4 Jan 2026)", qno: "Q14", topic: "Soils, Climate & Forests", q: "Match Köppen: Cwg, BWhw, Dfc, Amw.", opts: ["iv, i, ii, iii", "i, iv, iii, ii", "ii, iii, i, iv", "iii, ii, iv, i"], ans: 1 },
+        { exam: "Group B Prelims 2025 (4 Jan 2026)", qno: "Q15", topic: "India Geography", q: "Chenab, Ravi, Sutlej sources.", opts: ["(a) and (c)", "(a) and (b)", "(b) and (c)", "Only (c)"], ans: 3 },
+        { exam: "Group B Prelims 2025 (4 Jan 2026)", qno: "Q16", topic: "Soils, Climate & Forests", q: "Rainfall statements in Maharashtra.", opts: ["Only (a)", "(a) and (b)", "(b) and (c)", "(a), (c) and (d)"], ans: 4 },
+        { exam: "Group B Prelims 2025 (4 Jan 2026)", qno: "Q17", topic: "Minerals & Energy", q: "False coal/reactor statements.", opts: ["Only (b)", "Only (a) and (b)", "(a), (c) and (d)", "(a), (b) and (d)"], ans: 3 },
+        { exam: "Group B Prelims 2025 (4 Jan 2026)", qno: "Q18", topic: "Transport, Industry & Agri", q: "Catchment Area Development Program objectives.", opts: ["Only (a)", "(a) and (b)", "Only (b)", "(c) and (b)"], ans: 2 },
+        { exam: "Group B Prelims 2025 (4 Jan 2026)", qno: "Q19", topic: "Transport, Industry & Agri", q: "Mahatma Phule Agricultural University statements.", opts: ["(a) and (b)", "(a) and (c)", "(b) and (c)", "All"], ans: 2 },
+        { exam: "Group B Prelims 2025 (4 Jan 2026)", qno: "Q20", topic: "Rivers & Dams", q: "Basin & tributary statements.", opts: ["Only (a)", "(a) and (b)", "All", "(b) and (c)"], ans: 4 },
+        { exam: "Group B Prelims 2026 (14 Jun 2026)", qno: "Q11", topic: "India Geography", q: "Glacier draining into Shyok:", opts: ["Hispar", "Rimo", "Zemu", "Drang-Drung"], ans: 2 },
+        { exam: "Group B Prelims 2026 (14 Jun 2026)", qno: "Q12", topic: "Census & Settlements", q: "2011 Census statements.", opts: ["a, b and d", "b, c and d", "a and c", "All"], ans: 3 },
+        { exam: "Group B Prelims 2026 (14 Jun 2026)", qno: "Q13", topic: "Rivers & Dams", q: "Incorrect Division–District–Lake pair(s).", opts: ["Only A", "A and B", "B and D", "B, C and D"], ans: 2 },
+        { exam: "Group B Prelims 2026 (14 Jun 2026)", qno: "Q14", topic: "Rivers & Dams", q: "Match Rivers & Tributaries: Tapi, Purna, Sindhphana, Manjra.", opts: ["iv, iii, i, ii", "ii, iv, iii, i", "ii, iii, i, iv", "iv, ii, i, iii"], ans: 3 },
+        { exam: "Group B Prelims 2026 (14 Jun 2026)", qno: "Q15", topic: "Transport, Industry & Agri", q: "District with city of lakes & Mushi grass:", opts: ["Raigarh", "Pune", "Thane", "Amravati"], ans: 3 },
+        { exam: "Group B Prelims 2026 (14 Jun 2026)", qno: "Q16", topic: "Physiography & Peaks", q: "North-eastern MH hills:", opts: ["a and b", "b and c", "only c", "only d"], ans: 4 },
+        { exam: "Group B Prelims 2026 (14 Jun 2026)", qno: "Q17", topic: "Census & Settlements", q: "Urban agglomeration pair:", opts: ["Thane–Nashik", "Mumbai–Navi Mumbai", "Satara–Sangli", "Nagpur–Chandrapur"], ans: 2 },
+        { exam: "Group B Prelims 2026 (14 Jun 2026)", qno: "Q18", topic: "Minerals & Energy", q: "150 MW solar project in North MH:", opts: ["Dhule", "Jalgaon", "Nashik", "Nandurbar"], ans: 1 },
+        { exam: "Group B Prelims 2026 (14 Jun 2026)", qno: "Q19", topic: "Physiography & Peaks", q: "Low-lying flat Konkan coast along Arabian Sea:", opts: ["Khalati", "Valati", "Bhabar", "Khavlati plain"], ans: 1 },
+        { exam: "Group B Prelims 2026 (14 Jun 2026)", qno: "Q20", topic: "Transport, Industry & Agri", q: "DBSKKV mango varieties & release years.", opts: ["iv, ii, iii, i", "ii, iii, i, iv", "i, iv, iii, ii", "iii, i, ii, iv"], ans: 4 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q41", topic: "Census & Settlements", q: "0–6 child sex ratio of MH (2011):", opts: ["894", "864", "854", "898"], ans: 1 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q42", topic: "Physiography & Peaks", q: "Second tallest peak in MH:", opts: ["Kalsubai", "Torna", "Salher", "Ghodav"], ans: 3 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q43", topic: "Census & Settlements", q: "Highest female literacy (2011):", opts: ["Amravati", "Beed", "Jalna", "Nandurbar"], ans: 1 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q44", topic: "Minerals & Energy", q: "First hydel power station in MH:", opts: ["Veer", "Radhanagari", "Koyna", "Khopoli"], ans: 4 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q45", topic: "India Geography", q: "'Ruhr of India':", opts: ["Kolkata Hooghly", "Ahmedabad Vadodara", "Madurai Coimbatore", "Chota Nagpur Plateau"], ans: 4 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q46", topic: "Rivers & Dams", q: "Match District & Project: Satara, Amravati, Hingoli, Ratnagiri.", opts: ["iii, iv, ii, i", "iii, ii, i, iv", "iv, i, ii, iii", "ii, iii, iv, i"], ans: 1 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q47", topic: "Soils, Climate & Forests", q: "Match Sanctuary: Tansa, Yawal, Maldhok, Nagzira.", opts: ["ii, i, iii, iv", "iv, i, iii, ii", "iii, ii, i, iv", "iv, iii, ii, i"], ans: 1 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q48", topic: "Census & Settlements", q: "High population district among options (2011):", opts: ["Aurangabad", "Jalgaon", "Nanded", "Yavatmal"], ans: 2 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q49", topic: "Soils, Climate & Forests", q: "Descending rainfall order:", opts: ["Amboli, Lonavala, Mahabaleshwar, Matheran", "Amboli, Mahabaleshwar, Matheran, Lonavala", "Lonavala, Amboli, Mahabaleshwar, Matheran", "Amboli, Lonavala, Matheran, Mahabaleshwar"], ans: 2 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q50", topic: "Census & Settlements", q: "Rural settlements in Bundelkhand:", opts: ["Circular", "Dispersed", "Compact", "Semi-compact"], ans: 2 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q51", topic: "Soils, Climate & Forests", q: "Melghat core National Park:", opts: ["Gugamal", "Sanjay Gandhi", "Chandoli", "Priyadarshini"], ans: 1 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q52", topic: "Rivers & Dams", q: "Wilson Dam & Arthur Lake:", opts: ["Upper Wardha", "Lower Wardha", "Ujjani", "Bhandardara"], ans: 4 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q53", topic: "Soils, Climate & Forests", q: "Causes of soil erosion in India:", opts: ["Only (a)", "(a) and (b)", "(b), (c) and (d)", "All"], ans: 4 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q54", topic: "Minerals & Energy", q: "Assam largest reservoirs:", opts: ["Mineral oil", "Iron ore", "Coal", "None"], ans: 1 },
+        { exam: "Group C Prelims 2021 (3 Apr 2022)", qno: "Q55", topic: "Physiography & Peaks", q: "Incorrect statement on Chikhaldara/Gavilgad/Balaghat.", opts: ["(a) and (b)", "(b) and (c)", "Statement (b)", "Statement (c)"], ans: 3 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q41", topic: "India Geography", q: "Largest geographical area:", opts: ["Rajasthan", "Maharashtra", "Uttar Pradesh", "Andhra Pradesh"], ans: 1 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q42", topic: "India Geography", q: "Borders two countries:", opts: ["Tripura", "Manipur", "Mizoram", "Nagaland"], ans: 3 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q43", topic: "Minerals & Energy", q: "Match Steel Plants: Bokaro, Durgapur, Rourkela, Bhadrawati.", opts: ["i, ii, iii, iv", "iv, iii, ii, i", "ii, i, iv, iii", "iii, iv, i, ii"], ans: 2 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q44", topic: "Physiography & Peaks", q: "Descending peak heights in MH:", opts: ["Kalsubai, Salher, Mahabaleshwar, Trimbakeshwar", "Salher, Kalsubai, Mahabaleshwar, Trimbakeshwar", "Kalsubai, Mahabaleshwar, Salher, Trimbakeshwar", "Kalsubai, Mahabaleshwar, Trimbakeshwar, Salher"], ans: 1 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q45", topic: "Census & Settlements", q: "High sex ratio (2011):", opts: ["Satara", "Aurangabad", "Buldhana", "Jalgaon"], ans: 1 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q46", topic: "Physiography & Peaks", q: "Hot springs: Salbardi, Sav, Vajreshwari, Changdev.", opts: ["i, ii, iii, iv", "ii, i, iv, iii", "iii, iv, ii, i", "iv, iii, ii, i"], ans: 4 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q47", topic: "Census & Settlements", q: "Largest & smallest in Aurangabad division:", opts: ["Aurangabad & Parbhani", "Beed & Hingoli", "Nanded & Hingoli", "Osmanabad & Jalna"], ans: 2 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q48", topic: "Physiography & Peaks", q: "Asthamba Peak range:", opts: ["Mahadev", "Harishchandra", "Satpuda", "Sahyadri"], ans: 3 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q49", topic: "India Geography", q: "MH districts bordering Karnataka:", opts: ["5", "6", "7", "8"], ans: 3 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q50", topic: "Soils, Climate & Forests", q: "1 inch air pressure in millibar:", opts: ["3.4", "4.3", "34", "12"], ans: 3 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q51", topic: "Soils, Climate & Forests", q: "Jet streams & continental area monsoon statements.", opts: ["a correct", "b correct", "Both correct", "Neither"], ans: 3 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q52", topic: "Transport, Industry & Agri", q: "Mumbai–Agra highway does NOT pass through:", opts: ["(a) and (b)", "(b) only", "(b) and (d)", "(d) only"], ans: 1 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q53", topic: "Transport, Industry & Agri", q: "First electric railway in MH:", opts: ["Byculla–Thane 1925", "Mumbai–Kurla 1925", "Dadar–Bandra 1918", "Dadar–Borivali 1925"], ans: 2 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q54", topic: "Soils, Climate & Forests", q: "Nannaj Sanctuary bird:", opts: ["Peacock", "Rohit", "Maldhok", "Flamingo"], ans: 3 },
+        { exam: "Group C Prelims 2022 (5 Nov 2022)", qno: "Q55", topic: "Physiography & Peaks", q: "Jyotiba Mountain recognised as:", opts: ["Only (a)", "Only (b)", "(c) and (d)", "(a) and (b)"], ans: 1 },
+        { exam: "Group C Prelims 2024 (1 Jun 2025)", qno: "Q11", topic: "Physiography & Peaks", q: "Extension & area of Maharashtra.", opts: ["Only (a)", "(a) and (b)", "(c) and (b)", "(a), (c) and (d)"], ans: 4 },
+        { exam: "Group C Prelims 2024 (1 Jun 2025)", qno: "Q12", topic: "India Geography", q: "Peaks descending: Makalu, Nandadevi, Annapurna, Badrinath.", opts: ["d, a, b, c", "b, d, c, a", "a, c, b, d", "c, b, a, d"], ans: 3 },
+        { exam: "Group C Prelims 2024 (1 Jun 2025)", qno: "Q13", topic: "India Geography", q: "Longest border with India:", opts: ["Nepal", "Bangladesh", "Pakistan", "Bhutan"], ans: 2 },
+        { exam: "Group C Prelims 2024 (1 Jun 2025)", qno: "Q14", topic: "Census & Settlements", q: "Urban pop % (2011): Ahilyanagar, Yavatmal, Satara, Latur.", opts: ["ii, i, iv, iii", "i, ii, iii, iv", "iv, iii, ii, i", "iii, iv, i, ii"], ans: 3 },
+        { exam: "Group C Prelims 2024 (1 Jun 2025)", qno: "Q15", topic: "India Geography", q: "Santhali script:", opts: ["Billu", "Ol Chiki", "Brail", "Kota"], ans: 2 },
+        { exam: "Group C Prelims 2024 (1 Jun 2025)", qno: "Q16", topic: "India Geography", q: "Match: Bhandara, Nandurbar, Udaipur, C. Sambhajinagar.", opts: ["i, ii, iii, iv", "iii, iv, ii, i", "iv, i, ii, iii", "iv, ii, i, iii"], ans: 3 },
+        { exam: "Group C Prelims 2024 (1 Jun 2025)", qno: "Q17", topic: "Transport, Industry & Agri", q: "Agriculture Dept / Pune office / Krushi Bhushan.", opts: ["Only (a)", "Only (c)", "(a) and (c)", "(b) and (c)"], ans: 2 },
+        { exam: "Group C Prelims 2024 (1 Jun 2025)", qno: "Q18", topic: "Census & Settlements", q: "Sex ratio (2011): Pune, Ratnagiri, Ahilyanagar, Nagpur.", opts: ["i, ii, iii, iv", "ii, i, iii, iv", "iii, iv, i, ii", "iii, iv, ii, i"], ans: 3 },
+        { exam: "Group C Prelims 2024 (1 Jun 2025)", qno: "Q19", topic: "Minerals & Energy", q: "Hydro projects: Solapur, Satara, Raigad, Sangli.", opts: ["i, ii, iii, iv", "iv, ii, iii, i", "iv, i, iii, ii", "iv, i, ii, iii"], ans: 4 },
+        { exam: "Group C Prelims 2024 (1 Jun 2025)", qno: "Q20", topic: "Transport, Industry & Agri", q: "Fishing ports: Dahanu, Mahim, Dabhol, Vijaydurg.", opts: ["ii, i, iv, iii", "i, ii, iii, iv", "ii, iv, i, iii", "iii, ii, i, iv"], ans: 1 },
+        { exam: "Group C Prelims 2025 (11 Jan 2026)", qno: "Q13", topic: "Minerals & Energy", q: "Minerals: Manganese, Iron ore, Bauxite, Chromite.", opts: ["iii, iv, i, ii", "i, iv, ii, iii", "iii, i, iv, ii", "i, ii, iii, iv"], ans: 3 },
+        { exam: "Group C Prelims 2025 (11 Jan 2026)", qno: "Q14", topic: "Transport, Industry & Agri", q: "PMMSY 2025 NOT an objective:", opts: ["All", "Only A, C, D (B not)", "A and B not", "C and D not"], ans: 2 },
+        { exam: "Group C Prelims 2025 (11 Jan 2026)", qno: "Q15", topic: "India Geography", q: "Yamuna tributaries East to West: Sindh, Chambal, Betwa, Ken.", opts: ["Sindh, Chambal, Ken, Betwa", "Ken, Betwa, Sindh, Chambal", "Ken, Sindh, Betwa, Chambal", "Ken, Chambal, Betwa, Sindh"], ans: 2 },
+        { exam: "Group C Prelims 2025 (11 Jan 2026)", qno: "Q16", topic: "Transport, Industry & Agri", q: "EV Policy 2025 highway charger spacing:", opts: ["25 km", "40 km", "50 km", "100 km"], ans: 1 },
+        { exam: "Group C Prelims 2025 (11 Jan 2026)", qno: "Q17", topic: "Soils, Climate & Forests", q: "Köppen climate south of Mumbai:", opts: ["Aw", "As", "Amw", "BShw"], ans: 3 },
+        { exam: "Group C Prelims 2025 (11 Jan 2026)", qno: "Q18", topic: "India Geography", q: "Incorrect statement on Nepal border.", opts: ["a and b", "b and c", "c and a", "Only c"], ans: 3 },
+        { exam: "Group C Prelims 2025 (11 Jan 2026)", qno: "Q19", topic: "Physiography & Peaks", q: "Wrong hill station–district pair:", opts: ["Pal–Jalgaon", "Toranmal–Dhule", "Mahabaleshwar–Satara", "Lonavala–Pune"], ans: 2 },
+        { exam: "Group C Prelims 2025 (11 Jan 2026)", qno: "Q20", topic: "Rivers & Dams", q: "Incorrect statement on Wardha, Wainganga, Manjara.", opts: ["Confluence SW Chandrapur", "Kanha, Pench, Bag", "Poos, Arana left bank", "Manjara tribs"], ans: "cancelled" }
+      ];
+
+      // ============================================================
+      // 4. MOCK-TEST PYQ ENGINE (PALETTE, PREV/NEXT, REVIEW, STORAGE)
+      // ============================================================
+      const STORAGE_KEY = "mpsc_geo_mock_pyq_v2";
+      let pyqProgress = {};
+      let pyqReviewed = {};
+      let currentIndex = 0;
+      let revealCurrent = false;
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object") {
+          pyqProgress = saved.progress || {};
+          pyqReviewed = saved.reviewed || {};
+          if (typeof saved.index === "number") currentIndex = saved.index;
+        }
+      } catch (_) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ progress: pyqProgress, reviewed: pyqReviewed, index: currentIndex }));
+        } catch (_) {}
+      }
+
+      const pyqStageEl = document.getElementById("pyq-stage");
+      const pyqPaletteEl = document.getElementById("pyq-palette");
+      const pyqPaletteMetaEl = document.getElementById("pyq-palette-meta");
+      const pyqExamEl = document.getElementById("pyq-filter-exam");
+      const pyqTopicEl = document.getElementById("pyq-filter-topic");
+      const pyqSearchEl = document.getElementById("pyq-search");
+      const pyqCountEl = document.getElementById("pyq-count-label");
+
+      function getFilteredEntries() {
+        const examVal = pyqExamEl.value;
+        const topicVal = pyqTopicEl.value;
+        const qVal = pyqSearchEl.value.trim().toLowerCase();
+        return pyqData.map((item, idx) => ({ item, idx })).filter(({ item }) => {
+          if (examVal !== "all" && item.exam !== examVal) return false;
+          if (topicVal !== "all" && item.topic !== topicVal) return false;
+          if (qVal && !(item.q.toLowerCase().includes(qVal) || item.opts.join(" ").toLowerCase().includes(qVal) || item.topic.toLowerCase().includes(qVal))) return false;
+          return true;
+        });
+      }
+
+      function updatePyqStats() {
+        const totalCancelled = pyqData.filter(d => d.ans === "cancelled").length;
+        let attempted = 0, correct = 0, wrong = 0;
+        Object.entries(pyqProgress).forEach(([idx, chosen]) => {
+          const item = pyqData[idx];
+          if (!item || item.ans === "cancelled") return;
+          attempted++;
+          if (chosen === item.ans) correct++;
+          else wrong++;
+        });
+        const reviewedCount = Object.values(pyqReviewed).filter(Boolean).length;
+        const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
+        document.getElementById("pyq-stat-attempted").textContent = attempted;
+        document.getElementById("pyq-stat-correct").textContent = correct;
+        document.getElementById("pyq-stat-wrong").textContent = wrong;
+        document.getElementById("pyq-stat-reviewed").textContent = reviewedCount;
+        document.getElementById("pyq-stat-cancelled").textContent = totalCancelled;
+        document.getElementById("pyq-stat-accuracy").textContent = acc + "%";
+      }
+
+      function renderMockTest() {
+        const filtered = getFilteredEntries();
+        pyqCountEl.textContent = `${filtered.length} questions in current filter (Total bank: ${pyqData.length})`;
+
+        if (!filtered.length) {
+          pyqStageEl.innerHTML = `<div class="card-surface bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-500">No questions match your current filters.</div>`;
+          pyqPaletteEl.innerHTML = "";
+          pyqPaletteMetaEl.textContent = "0/0";
+          return;
+        }
+
+        let pos = filtered.findIndex(e => e.idx === currentIndex);
+        if (pos === -1) {
+          pos = 0;
+          currentIndex = filtered[0].idx;
+        }
+
+        const { item, idx } = filtered[pos];
+        const isCancelled = item.ans === "cancelled";
+        const chosen = pyqProgress[idx];
+        const isReviewed = Boolean(pyqReviewed[idx]);
+        const revealed = revealCurrent || chosen !== undefined;
+
+        pyqStageEl.innerHTML = `
+          <div class="card-surface bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-950 text-white">Question ${pos + 1} of ${filtered.length}</span>
+                <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 text-slate-700">${item.qno}</span>
+                <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-sky-50 text-sky-800 border border-sky-200">${item.exam}</span>
+                <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">${item.topic}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${isReviewed ? `<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-purple-100 text-purple-900 border border-purple-300">Marked for Review</span>` : ""}
+                ${isCancelled ? `<span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-amber-100 text-amber-900 border border-amber-300">Cancelled by MPSC</span>` : ""}
+              </div>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-slate-900 mb-4 leading-relaxed">${item.q}</p>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${item.opts.map((opt, oi) => {
+                const optNum = oi + 1;
+                let cls = "quiz-opt text-left px-4 py-3 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white hover:bg-emerald-50 text-slate-800 transition";
+                if (!isCancelled && revealed) {
+                  if (optNum === item.ans) cls = "quiz-opt text-left px-4 py-3 text-xs sm:text-sm rounded-xl border-2 border-emerald-600 bg-emerald-100 text-emerald-950 font-bold";
+                  else if (optNum === chosen && chosen !== item.ans) cls = "quiz-opt text-left px-4 py-3 text-xs sm:text-sm rounded-xl border-2 border-rose-500 bg-rose-100 text-rose-950 font-bold";
+                  else cls += " opacity-65";
+                }
+                return `<button type="button" class="pyq-opt-btn ${cls}" data-idx="${idx}" data-opt="${optNum}" ${isCancelled ? "disabled" : ""}><span class="font-extrabold mr-2">(${optNum})</span>${opt}</button>`;
+              }).join("")}
+            </div>
+            ${revealed && !isCancelled ? `<div class="mt-4 p-3 rounded-xl text-xs font-semibold ${chosen === item.ans ? "bg-emerald-50 text-emerald-900 border border-emerald-200" : chosen ? "bg-rose-50 text-rose-900 border border-rose-200" : "bg-slate-100 text-slate-700"}">Official MPSC Answer Key: <strong>(${item.ans})</strong></div>` : ""}
+          </div>`;
+
+        pyqStageEl.querySelectorAll(".pyq-opt-btn").forEach(btn => btn.addEventListener("click", () => {
+          const qIdx = Number(btn.dataset.idx), opt = Number(btn.dataset.opt);
+          if (pyqProgress[qIdx] !== undefined) return;
+          pyqProgress[qIdx] = opt;
+          saveState();
+          updatePyqStats();
+          renderMockTest();
+        }));
+
+        pyqPaletteMetaEl.textContent = `${pos + 1}/${filtered.length}`;
+        pyqPaletteEl.innerHTML = filtered.map(({ item: pItem, idx: pIdx }, pPos) => {
+          const isCurr = pIdx === idx;
+          const pChosen = pyqProgress[pIdx];
+          let bg = "bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200";
+          if (pItem.ans === "cancelled") bg = "bg-amber-300 text-slate-950 border-amber-500 font-bold";
+          else if (pyqReviewed[pIdx]) bg = "bg-purple-600 text-white border-purple-700 font-bold";
+          else if (pChosen !== undefined) bg = pChosen === pItem.ans ? "bg-emerald-600 text-white border-emerald-700 font-bold" : "bg-rose-600 text-white border-rose-700 font-bold";
+          const ring = isCurr ? "ring-2 ring-slate-950 ring-offset-1" : "";
+          return `<button type="button" class="pyq-pal-btn h-8 text-[11px] rounded-lg border transition ${bg} ${ring}" data-idx="${pIdx}">${pPos + 1}</button>`;
+        }).join("");
+
+        pyqPaletteEl.querySelectorAll(".pyq-pal-btn").forEach(btn => btn.addEventListener("click", () => {
+          currentIndex = Number(btn.dataset.idx);
+          revealCurrent = false;
+          saveState();
+          renderMockTest();
+        }));
+
+        document.getElementById("pyq-prev-btn").disabled = pos === 0;
+        document.getElementById("pyq-next-btn").disabled = pos === filtered.length - 1;
+        document.getElementById("pyq-review-btn").textContent = isReviewed ? "Unmark Review" : "Mark for Review";
+        document.getElementById("pyq-show-all-btn").textContent = revealCurrent ? "Hide Answer" : "Reveal Answer";
+      }
+
+      document.getElementById("pyq-prev-btn").addEventListener("click", () => {
+        const filtered = getFilteredEntries();
+        const pos = filtered.findIndex(e => e.idx === currentIndex);
+        if (pos > 0) { currentIndex = filtered[pos - 1].idx; revealCurrent = false; saveState(); renderMockTest(); }
+      });
+
+      document.getElementById("pyq-next-btn").addEventListener("click", () => {
+        const filtered = getFilteredEntries();
+        const pos = filtered.findIndex(e => e.idx === currentIndex);
+        if (pos < filtered.length - 1) { currentIndex = filtered[pos + 1].idx; revealCurrent = false; saveState(); renderMockTest(); }
+      });
+
+      document.getElementById("pyq-review-btn").addEventListener("click", () => {
+        pyqReviewed[currentIndex] = !pyqReviewed[currentIndex];
+        saveState();
+        updatePyqStats();
+        renderMockTest();
+      });
+
+      document.getElementById("pyq-show-all-btn").addEventListener("click", () => {
+        revealCurrent = !revealCurrent;
+        renderMockTest();
+      });
+
+      document.getElementById("pyq-reset-btn").addEventListener("click", () => {
+        pyqProgress = {};
+        pyqReviewed = {};
+        currentIndex = 0;
+        revealCurrent = false;
+        saveState();
+        updatePyqStats();
+        renderMockTest();
+      });
+
+      [pyqExamEl, pyqTopicEl, pyqSearchEl].forEach(el => el.addEventListener("input", () => {
+        revealCurrent = false;
+        renderMockTest();
+      }));
+
+      updatePyqStats();
+      renderMockTest();
+    });
+  </script>
+</body>
+</html>
