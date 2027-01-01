@@ -32,6 +32,7 @@
       .tab-panel:last-child { page-break-after: auto; break-after: auto; }
       .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; color: #0f172a !important; }
     }
+    @media print { #pyq-question-card { height: auto !important; } }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -740,7 +741,7 @@
           </div>
           <div class="flex flex-wrap items-center gap-2 no-print">
             <select id="pyq-paper-select" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800"></select>
-            <button id="pyq-mode-toggle" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition">Mode: Mock (Exam)</button>
+            <button id="pyq-mode-toggle" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition">Mode: Practice (Instant)</button>
             <span id="pyq-timer" class="px-2.5 py-1.5 rounded-lg bg-indigo-950 text-amber-300 font-mono text-xs font-bold">15:00</span>
             <button id="pyq-timer-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-900 text-white hover:bg-indigo-800">Start Timer</button>
           </div>
@@ -752,7 +753,7 @@
         <!-- Main Mock Workspace: Question Left + Palette Right -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           <div class="lg:col-span-9 space-y-3">
-            <div id="pyq-question-card" class="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 text-xs min-h-[260px]"></div>
+            <div id="pyq-question-card" class="p-4 sm:p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 text-xs overflow-y-auto" style="height: min(520px, 70vh)"></div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 no-print">
               <div class="flex items-center gap-2">
@@ -762,7 +763,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <button id="pyq-next" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-indigo-900 hover:bg-indigo-800 text-white">Next →</button>
-                <button id="pyq-submit-btn" type="button" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow">Submit Mock</button>
+                <button id="pyq-submit-btn" type="button" class="hidden px-4 py-2 rounded-lg text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white shadow">Submit Mock</button>
               </div>
             </div>
           </div>
@@ -772,9 +773,9 @@
               <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">PYQ Palette</div>
               <span id="pyq-palette-stats" class="text-[10px] font-bold text-indigo-700 dark:text-indigo-300">0/0</span>
             </div>
-            <div id="pyq-palette" class="grid grid-cols-5 gap-1.5 max-h-[280px] overflow-y-auto pr-1"></div>
+            <div id="pyq-palette" class="grid grid-cols-5 gap-1.5 max-h-[320px] overflow-y-auto p-1 content-start"></div>
             <div class="pt-2.5 border-t border-slate-200 dark:border-slate-700 grid grid-cols-2 gap-1.5 text-[10px] text-slate-600 dark:text-slate-300">
-              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-600 inline-block"></span>Answered</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-600 inline-block"></span>Correct / Answered</span>
               <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-purple-600 inline-block"></span>Review</span>
               <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-600 inline-block"></span>Wrong (Graded)</span>
               <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-400 inline-block"></span>Cancelled</span>
@@ -1591,7 +1592,8 @@
       let pyqPaperKey = 'all';
       paperSelect.value = 'all';
       let pyqIdx = 0;
-      let pyqMode = 'mock'; // 'mock' | 'practice'
+      let pyqMode = 'practice'; // 'mock' | 'practice'
+      let pyqShownId = null;
       let pyqSubmitted = false;
       const pyqAnswers = new Map();
       const pyqReviews = new Set();
@@ -1606,7 +1608,7 @@
         const q = paper.questions[pyqIdx];
         const card = document.getElementById('pyq-question-card');
         const chosen = pyqAnswers.has(q.id) ? pyqAnswers.get(q.id) : null;
-        const showFeedback = pyqMode === 'practice' || pyqSubmitted || q.cancelled;
+        const showFeedback = (pyqMode === 'practice' && chosen !== null) || pyqSubmitted || q.cancelled;
 
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 pb-2 border-b border-slate-200 dark:border-slate-700">
@@ -1631,9 +1633,11 @@
           ${showFeedback && q.note ? `<div class="mt-3 p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-amber-100"><strong>Verified Key Note:</strong> ${q.note}</div>` : ''}
         `;
 
+        if (pyqShownId !== q.id) { card.scrollTop = 0; pyqShownId = q.id; }
+
         card.querySelectorAll('.pyq-opt').forEach(btn => {
           btn.addEventListener('click', () => {
-            if (pyqSubmitted || q.cancelled) return;
+            if (pyqSubmitted || q.cancelled || (pyqMode === 'practice' && pyqAnswers.has(q.id))) return;
             pyqAnswers.set(q.id, Number(btn.dataset.oi));
             renderPyq();
           });
@@ -1642,17 +1646,27 @@
         // Palette
         const pal = document.getElementById('pyq-palette');
         let answeredCnt = 0;
+        let lastGroup = null;
+        const palTop = pal.scrollTop;
         pal.innerHTML = paper.questions.map((it, i) => {
           if (pyqAnswers.has(it.id)) answeredCnt++;
           let cls = 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600';
           if (it.cancelled) cls = 'bg-slate-400 text-white border-slate-500';
-          else if (pyqSubmitted && pyqAnswers.has(it.id)) {
+          else if ((pyqSubmitted || pyqMode === 'practice') && pyqAnswers.has(it.id)) {
             cls = pyqAnswers.get(it.id) === it.ans ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-rose-600 text-white border-rose-700';
           } else if (pyqReviews.has(it.id)) cls = 'bg-purple-600 text-white border-purple-700';
           else if (pyqAnswers.has(it.id)) cls = 'bg-emerald-600 text-white border-emerald-700';
           if (i === pyqIdx) cls += ' ring-2 ring-indigo-500 ring-offset-1';
-          return `<button type="button" class="pyq-pal-btn h-8 rounded-lg text-[11px] font-bold border transition ${cls}" data-i="${i}">${it.qno.replace('Q', '')}</button>`;
+          const group = it.paperTitle || paper.title;
+          const head = group === lastGroup ? '' : `<div class="col-span-5 text-[10px] font-bold text-slate-500 dark:text-slate-400 pt-1.5 pb-0.5 border-b border-slate-200 dark:border-slate-700">${group}</div>`;
+          lastGroup = group;
+          return `${head}<button type="button" title="${it.qno} in the original paper" class="pyq-pal-btn h-8 rounded-lg text-[11px] font-bold border transition ${cls}" data-i="${i}">${i + 1}</button>`;
         }).join('');
+        pal.scrollTop = palTop;
+        const cur = pal.querySelector(`[data-i="${pyqIdx}"]`);
+        const cr = cur.getBoundingClientRect(), pr = pal.getBoundingClientRect();
+        if (pr.height && cr.top < pr.top) pal.scrollTop -= pr.top - cr.top + 4;
+        else if (pr.height && cr.bottom > pr.bottom) pal.scrollTop += cr.bottom - pr.bottom + 4;
         document.getElementById('pyq-palette-stats').textContent = `${answeredCnt}/${paper.questions.length}`;
         pal.querySelectorAll('.pyq-pal-btn').forEach(b => {
           b.addEventListener('click', () => { pyqIdx = Number(b.dataset.i); renderPyq(); });
@@ -1678,6 +1692,7 @@
       document.getElementById('pyq-mode-toggle').addEventListener('click', e => {
         pyqMode = pyqMode === 'mock' ? 'practice' : 'mock';
         e.target.textContent = pyqMode === 'mock' ? 'Mode: Mock (Exam)' : 'Mode: Practice (Instant)';
+        document.getElementById('pyq-submit-btn').classList.toggle('hidden', pyqMode === 'practice');
         renderPyq();
       });
       document.getElementById('pyq-timer-btn').addEventListener('click', e => {
